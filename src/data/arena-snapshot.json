@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "Arena",
-  "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/e683f4213daea073f981a10437c1cde3a3671e70/text_style_control/latest-00000-of-00001.parquet",
+  "sourceUrl": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e/text_style_control/latest-00000-of-00001.parquet",
   "sourceApiUrl": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=text_style_control&split=latest&offset=0&length=100",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -9,8 +9,8 @@
   "category": "overall",
   "metric": "Bradley-Terry rating",
   "snapshotDate": "2026-11-22",
-  "revision": "e683f4213daea073f981a10437c1cde3a3671e70",
-  "retrievedAt": "2026-11-23T17:40:12.281Z",
+  "revision": "87a0ab6f67ddfbb6b85d9c1e5715c4e5ff94501e",
+  "retrievedAt": "2026-11-30T18:42:33.803Z",
   "rows": [
     {
       "model_name": "GPT-6 Astra (Max)",
