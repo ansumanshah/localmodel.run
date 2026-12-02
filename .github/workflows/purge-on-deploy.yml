@@ -71,8 +71,11 @@ jobs:
       (github.event.check_run.name == 'Cloudflare Pages' &&
        github.event.check_run.conclusion == 'success' &&
        github.event.check_run.check_suite.head_branch == 'main')
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.NOODLE_RUNNER == 'on' && fromJSON('["self-hosted","noodle"]') || 'ubuntu-latest' }}
     steps:
+      - name: Ensure jq on self-hosted runner
+        if: runner.environment != 'github-hosted'
+        run: command -v jq >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends jq)
       # workflow_run.head_sha is the pre-refresh commit; read the updated main.
       - uses: actions/checkout@v7
         with:

@@ -49,7 +49,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ (vars.NOODLE_RUNNER == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","noodle"]') || 'ubuntu-latest' }}
     steps:
       # PRs check out the merge commit; depth 2 reaches its first parent (the
       # base) so the scope step below can diff exactly what the PR changes.
@@ -97,6 +97,15 @@ jobs:
       # cleanly under --frozen-lockfile and builds all 6,972 pages on Linux, so
       # the stripping only bites on regeneration, not on install.
       # Keep this in step with the bun that generates bun.lock.
+      - name: Install self-hosted runtime libs
+        if: runner.environment != 'github-hosted'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libatomic1 unzip
+
+      - uses: actions/setup-node@v4
+        if: runner.environment != 'github-hosted'
+        with:
+          node-version: "22"
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.0
@@ -170,7 +179,12 @@ jobs:
       # Skipped on an exact cache hit (the browser is already on disk).
       - name: Install Playwright Chromium
         if: (steps.scope.outputs.gates == 'true' || github.event_name == 'push') && steps.pwcache.outputs.cache-hit != 'true'
-        run: bunx playwright install chromium
+        run: |
+          if [ "${{ runner.environment }}" != "github-hosted" ]; then
+            bunx playwright install --with-deps chromium
+          else
+            bunx playwright install chromium
+          fi
 
       # Sample caps: every route SHAPE is still tested (the 41 shapes with <= 40
       # pages in full; the 8 big parametric families sampled, biased to the

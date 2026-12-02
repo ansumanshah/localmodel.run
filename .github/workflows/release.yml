@@ -27,11 +27,20 @@ concurrency:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.NOODLE_RUNNER == 'on' && fromJSON('["self-hosted","noodle"]') || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # full history so the notes generator can diff against the last tag
+
+      - name: Install self-hosted runtime libs
+        if: runner.environment != 'github-hosted'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libatomic1 unzip
+
+      - uses: actions/setup-node@v4
+        if: runner.environment != 'github-hosted'
+        with:
+          node-version: "22"
 
       - uses: oven-sh/setup-bun@v2
         with:
