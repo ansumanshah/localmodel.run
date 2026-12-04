@@ -595,6 +595,11 @@
     animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: var(--delay, 0ms);
   }
+  /* Hero text is the LCP element: Chrome does not count a paint at opacity 0,
+     so the fade held LCP back by seconds on throttled mobile. Slide only. */
+  .stagger--paint {
+    animation-name: rise;
+  }
 
   /* ── Coverage strip ─────────────────────────────────────────────────── */
   .strip {
@@ -647,6 +652,14 @@
   }
   50% {
     opacity: 0.3;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
   }
 }
 @keyframes fade-up {

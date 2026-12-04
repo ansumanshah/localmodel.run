@@ -1,9 +1,9 @@
 # localmodel.run, we WANT to be cited by AI answer engines, so AI crawlers are
 # explicitly allowed (most sites block these; being citable is the strategy).
 
-# Content Signals (contentsignals.org): allow search indexing and use as AI
-# answer input. We want our data surfaced and cited.
-Content-Signal: search=yes, ai-input=yes
+# Content Signals (contentsignals.org): allow search indexing, use as AI
+# answer input, and AI training. We want our data surfaced and cited.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 User-agent: *
 Allow: /

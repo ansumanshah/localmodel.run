@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "localmodel-run",
+      "type": "skill-md",
+      "description": "Check whether a computer or phone can run a local AI model, using the free localmodel.run JSON API. Use when asked whether a machine can run a model, which quantization fits, or which runtime to install.",
+      "url": "/.well-known/agent-skills/localmodel-run/SKILL.md",
+      "digest": "sha256:c46ec78a69ce87997eedbc5a59aeae65957c4c790b42bd7264163a4c2fcc4de5"
+    }
+  ]
+}

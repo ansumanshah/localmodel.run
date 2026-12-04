@@ -99,7 +99,9 @@ const shareText = `${s.name} needs ~${sQ4.totalGb} GB at Q4_K_M, ${l.name} needs
 const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
 const redditUrl = `https://www.reddit.com/submit?url=${encodeURIComponent(pageUrl)}&title=${encodeURIComponent(`${s.name} vs ${l.name}: memory requirements compared`)}`;
 
-const title = `${s.name} vs ${l.name}: which runs on your hardware? (${year}) · localmodel.run`;
+const fullTitle = `${s.name} vs ${l.name}: which runs on your hardware? (${year})`;
+// Long model names push the names themselves (the query) past Google's ~60-char cut.
+const title = `${fullTitle.length > 60 ? `${s.name} vs ${l.name}: RAM and VRAM (${year})` : fullTitle} · localmodel.run`;
 const description = truncate(
   `${s.name} needs ~${sQ4.totalGb} GB at Q4_K_M, ${l.name} needs ~${lQ4.totalGb} GB. Side-by-side memory, quant sizes, and which devices run each.`,
 );

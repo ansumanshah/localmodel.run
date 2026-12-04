@@ -27,6 +27,9 @@ const esc = (s: string) =>
 // ~6.6px per char at 11px Verdana + padding; generous so text never clips.
 const segWidth = (s: string) => Math.ceil(s.length * 6.6) + 14;
 
+/** Rendered pixel width of badgeSvg(label, value), for <img width> (no layout shift). */
+export const badgeWidth = (label: string, value: string) => segWidth(label) + segWidth(value);
+
 /** Two-segment flat badge: dark label on the left, coloured value on the right. */
 export function badgeSvg(label: string, value: string, colorHex: string): string {
   const h = 20;

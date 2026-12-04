@@ -64,6 +64,10 @@ const {
   altLocales,
   lang: langProp,
 } = Astro.props;
+// Google shows ~60 chars; when a title runs long, drop the brand suffix first
+// (og:site_name still carries it) so the query-matching words stay visible.
+const BRAND_SUFFIX = " · localmodel.run";
+const pageTitle = title.length > 60 && title.endsWith(BRAND_SUFFIX) ? title.slice(0, -BRAND_SUFFIX.length) : title;
 const site = Astro.site ?? new URL("https://localmodel.run");
 // Absolute URL with the root as the bare origin (no trailing slash) to match
 // trailingSlash:"never" and the sitemap (which strips the slash from every URL
@@ -93,7 +97,7 @@ const cfBeaconToken = import.meta.env.CF_BEACON_TOKEN ?? "e921ccdd27444ebe99d6a8
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title}</title>
+    <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {hreflangs.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}

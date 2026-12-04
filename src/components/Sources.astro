@@ -65,7 +65,7 @@ const groups = [...byHost.entries()]
           <details class="max-w-full rounded-md border border-[var(--lite-rim)] bg-[color-mix(in_oklch,var(--card)_42%,transparent)] px-2 py-1">
             <summary class="cursor-pointer font-mono text-[11px] text-muted-foreground">
               <span class="truncate">{group.host}</span>
-              <span class="shrink-0 opacity-70">· {group.items.length} {group.items.length === 1 ? "source" : "sources"}</span>
+              <span class="shrink-0">· {group.items.length} {group.items.length === 1 ? "source" : "sources"}</span>
             </summary>
             <ul class="mt-1 flex flex-wrap gap-1.5 pl-4">
               {group.items.map((it) => (

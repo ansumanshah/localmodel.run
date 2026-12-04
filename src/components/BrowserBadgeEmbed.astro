@@ -8,6 +8,7 @@
 import type { BrowserModelRow } from "@/data/types";
 import { formatBytes } from "@/lib/data";
 import Command from "@/components/Command.astro";
+import { badgeWidth, browserBadgeContent } from "@/lib/badge";
 
 interface Props {
   model: BrowserModelRow;
@@ -24,7 +25,7 @@ const size = formatBytes(model.headline.webgpu.bytes);
   <p class="eyebrow mb-3"><span class="dot" aria-hidden="true"></span>Embed this</p>
   <div class="panel p-4">
     <div class="flex flex-wrap items-center gap-3">
-      <img src={badgeSrc} alt={`${model.name} in-browser download size badge`} class="h-5 w-auto" loading="lazy" />
+      <img src={badgeSrc} alt={`${model.name} in-browser download size badge`} width={badgeWidth("in browser", browserBadgeContent(model).value)} height="20" class="h-5 w-auto" loading="lazy" />
       <span class="text-sm text-muted-foreground">A live badge for your model card or README: <span class="num">{size}</span> over WebGPU, updated as the data is.</span>
     </div>
     <div class="mt-3">

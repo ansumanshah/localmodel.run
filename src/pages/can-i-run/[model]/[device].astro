@@ -40,6 +40,7 @@ import {
   DEFAULT_CLOUD_USD_PER_MTOK,
 } from "@/lib/compute";
 import { canRunModality, modalitySpec } from "@/lib/compute-mm";
+import { badgeContent, badgeWidth } from "@/lib/badge";
 import {
   breadcrumbLd,
   faqLd,
@@ -687,7 +688,7 @@ if (fits && commands.length > 0) {
         <p class="eyebrow mb-3"><span class="dot" aria-hidden="true"></span>Embed this</p>
         <div class="panel p-4">
           <div class="flex flex-wrap items-center gap-3">
-            <img src={`/badge/${model.id}/${device.id}.svg`} alt={`${model.name} on ${device.name} compatibility badge`} class="h-5 w-auto" loading="lazy" />
+            <img src={`/badge/${model.id}/${device.id}.svg`} alt={`${model.name} on ${device.name} compatibility badge`} width={badgeWidth(device.name, badgeContent(canRun(model, device)).value)} height="20" class="h-5 w-auto" loading="lazy" />
             <span class="text-sm text-muted-foreground">A live badge for your model card or README, updated as the data is.</span>
           </div>
           <div class="mt-3">

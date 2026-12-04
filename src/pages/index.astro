@@ -110,12 +110,12 @@ const jsonLd = [
           <span class="dot" aria-hidden="true"></span>
           Useful AI, on your device
         </p>
-        <h1 class="hero-title stagger" style="--delay:80ms">
+        <h1 class="hero-title stagger stagger--paint" style="--delay:80ms">
           <span class="block">Cut out a portrait.</span>
           <span class="block">Transcribe speech.</span>
           <span class="block accent">Keep it local.</span>
         </h1>
-        <p class="hero-sub stagger" style="--delay:180ms">
+        <p class="hero-sub stagger stagger--paint" style="--delay:180ms">
           Choose a task, try it in this browser, and take the result with you.
           Follow the implementation example to add it to your own app, or set up
           a larger model for your hardware.
@@ -276,7 +276,7 @@ const jsonLd = [
           <a href="/can-i-run" class="cta-link">Browse all models →</a>
         </div>
         <p class="mt-3 text-sm text-muted-foreground">
-          Prefer it on its own page, with the formula? <a href="/calculator" class="text-[var(--brand-ink)] hover:underline">The VRAM calculator</a>.
+          Prefer it on its own page, with the formula? <a href="/calculator" class="text-[var(--brand-ink)] underline underline-offset-2">The VRAM calculator</a>.
         </p>
       </div>
       <div class="panel-hero">
@@ -384,7 +384,7 @@ const jsonLd = [
         })}
       </div>
       <p class="mt-5 text-sm text-muted-foreground">Worked memory budgets:
-        {discoveryDevices.map((device, index) => <><span>{index > 0 ? " · " : " "}</span><a href={`/best-llm-for/${device.id}#choose-model`} class="text-[var(--brand-ink)] hover:underline">{device.name}</a></>)}.
+        {discoveryDevices.map((device, index) => <><span>{index > 0 ? " · " : " "}</span><a href={`/best-llm-for/${device.id}#choose-model`} class="text-[var(--brand-ink)] underline underline-offset-2">{device.name}</a></>)}.
         Compare a short chat with a longer context before downloading.
       </p>
     </div>
