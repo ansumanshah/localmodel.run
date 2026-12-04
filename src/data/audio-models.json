@@ -503,5 +503,243 @@
       "https://github.com/0xShug0/audio.cpp/blob/cd770076152085af5b166521185bec76f9d47808/docs/models/lfm3_audio.md#performance"
     ],
     "notes": "ASR profile for the experimental audio.cpp runtime with official Q8_0 backbone and Q8_0 projector (2,150,048,544 bytes combined). Runtime-author measurements on 2026-10-27: H100 GPU peak 4,719 MiB for 418-second ASR, used as the memory anchor; short ASR used 2,683 MiB and TTS 2,751 MiB. M3 Ultra process footprint was 3,594 MB for long ASR, a different metric. The anchor applies to that runtime and workload, not all audio lengths or speech tasks. audio.cpp caps context at 8,192 steps, despite the vendor config 128,000-token capacity; Q4 accuracy degradation is documented. CPU and phone memory support are not verified here."
+  },
+  {
+    "id": "qwen3-asr-1-7b",
+    "name": "Qwen3-ASR 1.7B",
+    "family": "qwen3-asr",
+    "params_b": 2.35,
+    "is_moe": false,
+    "active_params_b": null,
+    "q4_k_m_gb": null,
+    "q8_0_gb": null,
+    "fp16_gb": null,
+    "min_ram_q4_gb": null,
+    "default_context_k": null,
+    "ollama_tag": null,
+    "release": "2026-01",
+    "pulls": null,
+    "pulls_text": null,
+    "license": "Apache-2.0",
+    "commercial_use": "yes",
+    "license_note": null,
+    "modality": "audio",
+    "hf_id": "Qwen/Qwen3-ASR-1.7B",
+    "audio": {
+      "subtype": "stt",
+      "backbone_params_b": 2.35,
+      "precision": "bf16",
+      "recommended": {
+        "gb": 4.7,
+        "quant": "bf16",
+        "source": "https://github.com/QwenLM/Qwen3-ASR/pull/191"
+      },
+      "cpu_ok": false,
+      "device_classes": [
+        "nvidia"
+      ],
+      "tools": [
+        "qwen-asr (Transformers)",
+        "vLLM"
+      ],
+      "task": "Speech to text"
+    },
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+      "https://github.com/QwenLM/Qwen3-ASR/pull/191"
+    ],
+    "notes": "Qwen's multilingual speech recognizer: 2.35B parameters in total (audio encoder plus 1.7B LM), bf16 weights 4.70GB. A T4 measurement in the Qwen3-ASR repo shows a 4,481MB peak, about 4.7GB, used as the anchor; adding the ForcedAligner for timestamps raised it to 5,754MB. The PR does not say MB or MiB, and the weights alone are 4.70GB, so the figure is read as MiB. CPU and Apple runs are not verified here. Apache-2.0. Sources: Qwen card, Qwen3-ASR PR 191."
+  },
+  {
+    "id": "parakeet-tdt-0-6b-v3",
+    "name": "Parakeet TDT 0.6B v3",
+    "family": "parakeet",
+    "params_b": 0.63,
+    "is_moe": false,
+    "active_params_b": null,
+    "q4_k_m_gb": null,
+    "q8_0_gb": null,
+    "fp16_gb": null,
+    "min_ram_q4_gb": null,
+    "default_context_k": null,
+    "ollama_tag": null,
+    "release": "2025-08",
+    "pulls": null,
+    "pulls_text": null,
+    "license": "CC-BY-4.0",
+    "commercial_use": "yes",
+    "license_note": "Commercial use allowed with attribution to NVIDIA.",
+    "modality": "audio",
+    "hf_id": "nvidia/parakeet-tdt-0.6b-v3",
+    "audio": {
+      "subtype": "stt",
+      "backbone_params_b": 0.63,
+      "precision": "fp32 / GGUF q8_0 / CoreML",
+      "recommended": {
+        "gb": 3,
+        "quant": "fp32",
+        "source": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+        "synthesis": true
+      },
+      "cpu_ok": true,
+      "device_classes": [
+        "mac",
+        "nvidia",
+        "amd",
+        "laptop",
+        "iphone"
+      ],
+      "tools": [
+        "NeMo",
+        "NeMo-Speech.cpp",
+        "FluidAudio (CoreML)"
+      ],
+      "task": "Speech to text"
+    },
+    "sources": [
+      "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+      "https://github.com/NVIDIA/NeMo-Speech.cpp",
+      "https://huggingface.co/FluidInference/parakeet-tdt-0.6b-v3-coreml"
+    ],
+    "notes": "NVIDIA's 0.63B FastConformer TDT recognizer for 25 European languages. The weights ship in fp32 (2.51GB); the official q8_0 GGUF for NeMo-Speech.cpp (CPU, Metal, Vulkan) is 0.71GB, and FluidInference publishes a CoreML build for iOS 17 and macOS 14. NVIDIA's card says at least 2GB RAM to load, which is below the fp32 weight size, so the ~3GB anchor is synthesis from the fp32 weights plus activations; quantized and CoreML builds need less. CC-BY-4.0, attribution required. Sources: NVIDIA card, NeMo-Speech.cpp, FluidInference CoreML repo."
+  },
+  {
+    "id": "qwen3-tts-1-7b",
+    "name": "Qwen3-TTS 1.7B (CustomVoice)",
+    "family": "qwen3-tts",
+    "params_b": 1.92,
+    "is_moe": false,
+    "active_params_b": null,
+    "q4_k_m_gb": null,
+    "q8_0_gb": null,
+    "fp16_gb": null,
+    "min_ram_q4_gb": null,
+    "default_context_k": null,
+    "ollama_tag": null,
+    "release": "2026-01",
+    "pulls": null,
+    "pulls_text": null,
+    "license": "Apache-2.0",
+    "commercial_use": "yes",
+    "license_note": null,
+    "modality": "audio",
+    "hf_id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "audio": {
+      "subtype": "tts",
+      "backbone_params_b": 1.92,
+      "precision": "bf16",
+      "recommended": {
+        "gb": 5.6,
+        "quant": "bf16",
+        "source": "https://github.com/QwenLM/Qwen3-TTS/pull/380",
+        "synthesis": true
+      },
+      "cpu_ok": false,
+      "device_classes": [
+        "nvidia"
+      ],
+      "tools": [
+        "qwen-tts (Transformers)"
+      ],
+      "task": "Text to speech"
+    },
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "https://github.com/QwenLM/Qwen3-TTS/pull/380"
+    ],
+    "notes": "Qwen's 1.7B text-to-speech model with built-in preset voices. Measured: 1.92B-parameter main model at 3.83GB bf16 plus a 0.68GB fp32 speech tokenizer. A PR in the Qwen3-TTS repo measured 5.18GiB peak allocated (about 5.6GB) on an RTX 5090 for the same-size 1.7B Base checkpoint at batch 4, eager attention; the anchor reuses that figure, so it is synthesis and a single request likely needs less. CPU and Apple runs are not verified here. Apache-2.0. Sources: Qwen card, Qwen3-TTS PR 380."
+  },
+  {
+    "id": "voxcpm2",
+    "name": "VoxCPM2",
+    "family": "voxcpm",
+    "params_b": 2.29,
+    "is_moe": false,
+    "active_params_b": null,
+    "q4_k_m_gb": null,
+    "q8_0_gb": null,
+    "fp16_gb": null,
+    "min_ram_q4_gb": null,
+    "default_context_k": null,
+    "ollama_tag": null,
+    "release": "2026-04",
+    "pulls": null,
+    "pulls_text": null,
+    "license": "Apache-2.0",
+    "commercial_use": "yes",
+    "license_note": null,
+    "modality": "audio",
+    "hf_id": "openbmb/VoxCPM2",
+    "audio": {
+      "subtype": "tts",
+      "backbone_params_b": 2.29,
+      "precision": "bf16",
+      "recommended": {
+        "gb": 8,
+        "quant": "bf16",
+        "source": "https://huggingface.co/openbmb/VoxCPM2"
+      },
+      "cpu_ok": false,
+      "device_classes": [
+        "nvidia",
+        "mac"
+      ],
+      "tools": [
+        "voxcpm (Python)"
+      ],
+      "task": "Text to speech"
+    },
+    "sources": [
+      "https://huggingface.co/openbmb/VoxCPM2",
+      "https://github.com/OpenBMB/VoxCPM/pull/405"
+    ],
+    "notes": "OpenBMB's tokenizer-free TTS with voice cloning: 2.29B parameters, bf16 weights 4.58GB plus a 0.38GB audio VAE. The vendor card lists ~8GB VRAM, used as the anchor. Apple MPS support is in the official repo. Apache-2.0. Sources: OpenBMB card, VoxCPM PR 405."
+  },
+  {
+    "id": "ace-step-1-5",
+    "name": "ACE-Step 1.5",
+    "family": "ace-step",
+    "params_b": 2.39,
+    "is_moe": false,
+    "active_params_b": null,
+    "q4_k_m_gb": null,
+    "q8_0_gb": null,
+    "fp16_gb": null,
+    "min_ram_q4_gb": null,
+    "default_context_k": null,
+    "ollama_tag": null,
+    "release": "2026-01",
+    "pulls": null,
+    "pulls_text": null,
+    "license": "MIT",
+    "commercial_use": "yes",
+    "license_note": null,
+    "modality": "audio",
+    "hf_id": "ACE-Music/Ace-Step1.5",
+    "audio": {
+      "subtype": "music",
+      "backbone_params_b": 2.39,
+      "precision": "bf16 / int8",
+      "recommended": {
+        "gb": 4,
+        "quant": "int8 DiT with CPU offload, no LM",
+        "source": "https://huggingface.co/ACE-Music/Ace-Step1.5"
+      },
+      "cpu_ok": false,
+      "device_classes": [
+        "nvidia",
+        "mac",
+        "amd"
+      ],
+      "tools": [
+        "ACE-Step (Python)"
+      ],
+      "task": "Music generation"
+    },
+    "sources": [
+      "https://huggingface.co/ACE-Music/Ace-Step1.5",
+      "https://github.com/ace-step/ACE-Step-1.5"
+    ],
+    "notes": "Open music generator: a 2.39B turbo DiT (4.79GB bf16) with an optional 1.7B planning LM (3.71GB), a Qwen3-Embedding-0.6B encoder (1.19GB) and a 0.34GB VAE, 10.03GB for the whole repo. The vendor says it runs in under 4GB of VRAM with the DiT alone, used as the anchor; their README tiers add the 0.6B LM at 6-8GB and the 1.7B LM at 12-16GB. MIT. Sources: ACE-Music card, ACE-Step 1.5 repo."
   }
 ]

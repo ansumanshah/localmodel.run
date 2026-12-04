@@ -26,8 +26,8 @@
     "arena_elo": 1211,
     "arena_rank": 293,
     "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
-    "hf_downloads": 3763153,
-    "hf_likes": 9231,
+    "hf_downloads": 3682503,
+    "hf_likes": 8251,
     "license": "Llama 3.1 Community",
     "commercial_use": "conditional",
     "license_note": "Llama 3.1 Community License: free under 700M MAU.",
@@ -61,8 +61,8 @@
     "arena_elo": 1318,
     "arena_rank": 215,
     "hf_id": "meta-llama/Llama-3.3-70B-Instruct",
-    "hf_downloads": 165587,
-    "hf_likes": 3243,
+    "hf_downloads": 216903,
+    "hf_likes": 3184,
     "license": "Llama 3.3 Community",
     "commercial_use": "conditional",
     "license_note": "Llama 3.3 Community License: free under 700M MAU.",
@@ -96,8 +96,8 @@
     "arena_elo": 1166,
     "arena_rank": 319,
     "hf_id": "meta-llama/Llama-3.2-3B-Instruct",
-    "hf_downloads": 618118,
-    "hf_likes": 3125,
+    "hf_downloads": 610675,
+    "hf_likes": 3149,
     "license": "Llama 3.2 Community",
     "commercial_use": "conditional",
     "license_note": "Llama 3.2 Community License: free under 700M MAU.",
@@ -131,8 +131,8 @@
     "arena_elo": 1110,
     "arena_rank": 348,
     "hf_id": "meta-llama/Llama-3.2-1B-Instruct",
-    "hf_downloads": 1359045,
-    "hf_likes": 2056,
+    "hf_downloads": 1460458,
+    "hf_likes": 2057,
     "license": "Llama 3.2 Community",
     "commercial_use": "conditional",
     "license_note": "Llama 3.2 Community License: free under 700M MAU.",
@@ -165,8 +165,8 @@
     "arena_elo": 1149,
     "arena_rank": 327,
     "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
-    "hf_downloads": 1723474,
-    "hf_likes": 3856,
+    "hf_downloads": 1654258,
+    "hf_likes": 2872,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 4.07
@@ -198,8 +198,8 @@
     "arena_elo": 1357,
     "arena_rank": 163,
     "hf_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
-    "hf_downloads": 109858,
-    "hf_likes": 650,
+    "hf_downloads": 112298,
+    "hf_likes": 631,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 14.14
@@ -231,8 +231,8 @@
     "arena_elo": 1256,
     "arena_rank": 270,
     "hf_id": "microsoft/phi-4",
-    "hf_downloads": 178694,
-    "hf_likes": 2346,
+    "hf_downloads": 180084,
+    "hf_likes": 2330,
     "license": "MIT",
     "commercial_use": "yes",
     "bfcl_v3_acc": 28.8,
@@ -263,8 +263,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "microsoft/Phi-4-mini-instruct",
-    "hf_downloads": 298992,
-    "hf_likes": 901,
+    "hf_downloads": 300316,
+    "hf_likes": 889,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 2.32
@@ -295,8 +295,8 @@
     "arena_elo": 1266,
     "arena_rank": 263,
     "hf_id": "google/gemma-2-9b-it",
-    "hf_downloads": 281730,
-    "hf_likes": 1182,
+    "hf_downloads": 341278,
+    "hf_likes": 938,
     "license": "Gemma",
     "commercial_use": "conditional",
     "license_note": "Gemma Terms of Use apply to commercial use.",
@@ -328,8 +328,8 @@
     "arena_elo": 1289,
     "arena_rank": 244,
     "hf_id": "google/gemma-2-27b-it",
-    "hf_downloads": 20154,
-    "hf_likes": 581,
+    "hf_downloads": 19428,
+    "hf_likes": 572,
     "license": "Gemma",
     "commercial_use": "conditional",
     "license_note": "Gemma Terms of Use apply to commercial use.",
@@ -362,8 +362,8 @@
     "arena_elo": 1303,
     "arena_rank": 237,
     "hf_id": "google/gemma-3-4b-it",
-    "hf_downloads": 1088177,
-    "hf_likes": 1726,
+    "hf_downloads": 1037991,
+    "hf_likes": 1731,
     "license": "Gemma",
     "commercial_use": "conditional",
     "license_note": "Gemma Terms of Use apply to commercial use.",
@@ -397,8 +397,8 @@
     "arena_elo": 1342,
     "arena_rank": 186,
     "hf_id": "google/gemma-3-12b-it",
-    "hf_downloads": 413470,
-    "hf_likes": 931,
+    "hf_downloads": 408215,
+    "hf_likes": 935,
     "license": "Gemma",
     "commercial_use": "conditional",
     "license_note": "Gemma Terms of Use apply to commercial use.",
@@ -433,7 +433,7 @@
     "arena_elo": 1366,
     "arena_rank": 156,
     "hf_id": "google/gemma-3-27b-it",
-    "hf_downloads": 224037,
+    "hf_downloads": 194874,
     "hf_likes": 2081,
     "license": "Gemma",
     "commercial_use": "conditional",
@@ -467,8 +467,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "Qwen/Qwen2.5-7B-Instruct",
-    "hf_downloads": 6094765,
-    "hf_likes": 2513,
+    "hf_downloads": 5428717,
+    "hf_likes": 1600,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 4.36
@@ -498,8 +498,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "Qwen/Qwen2.5-14B-Instruct",
-    "hf_downloads": 420207,
-    "hf_likes": 385,
+    "hf_downloads": 402164,
+    "hf_likes": 375,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 8.37
@@ -529,8 +529,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "Qwen/Qwen2.5-32B-Instruct",
-    "hf_downloads": 696923,
-    "hf_likes": 378,
+    "hf_downloads": 712642,
+    "hf_likes": 369,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 18.49
@@ -561,8 +561,8 @@
     "arena_elo": 1303,
     "arena_rank": 238,
     "hf_id": "Qwen/Qwen2.5-72B-Instruct",
-    "hf_downloads": 161585,
-    "hf_likes": 1062,
+    "hf_downloads": 168398,
+    "hf_likes": 1052,
     "license": "Qwen License",
     "commercial_use": "conditional",
     "license_note": "Qwen License: free for commercial use under 100M monthly active users.",
@@ -594,8 +594,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "Qwen/Qwen3-8B",
-    "hf_downloads": 5407244,
-    "hf_likes": 2223,
+    "hf_downloads": 5363812,
+    "hf_likes": 1550,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "bfcl_v3_acc": 42.6,
@@ -627,8 +627,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "Qwen/Qwen3-14B",
-    "hf_downloads": 13342504,
-    "hf_likes": 561,
+    "hf_downloads": 13211598,
+    "hf_likes": 550,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "bfcl_v3_acc": 41,
@@ -662,8 +662,8 @@
     "arena_elo": 1347,
     "arena_rank": 177,
     "hf_id": "Qwen/Qwen3-32B",
-    "hf_downloads": 3884468,
-    "hf_likes": 801,
+    "hf_downloads": 4092476,
+    "hf_likes": 762,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "aider_polyglot_pct": 40,
@@ -697,8 +697,8 @@
     "arena_elo": 1383,
     "arena_rank": 140,
     "hf_id": "Qwen/Qwen3-30B-A3B",
-    "hf_downloads": 1020841,
-    "hf_likes": 990,
+    "hf_downloads": 1027175,
+    "hf_likes": 975,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 17.28
@@ -728,8 +728,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
-    "hf_downloads": 300303,
-    "hf_likes": 975,
+    "hf_downloads": 302502,
+    "hf_likes": 938,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 4.36
@@ -759,8 +759,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
-    "hf_downloads": 61745,
-    "hf_likes": 748,
+    "hf_downloads": 60174,
+    "hf_likes": 721,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 8.37
@@ -790,8 +790,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
-    "hf_downloads": 71091,
-    "hf_likes": 925,
+    "hf_downloads": 63841,
+    "hf_likes": 891,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 4.87
@@ -821,44 +821,11 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
-    "hf_downloads": 527020,
-    "hf_likes": 1686,
+    "hf_downloads": 590087,
+    "hf_likes": 1651,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 18.49
-  },
-  {
-    "id": "deepseek-v2-lite",
-    "name": "DeepSeek-V2-Lite",
-    "family": "DeepSeek-V2",
-    "params_b": 16,
-    "is_moe": true,
-    "active_params_b": 2.4,
-    "q4_k_m_gb": 10.4,
-    "q8_0_gb": 16.8,
-    "fp16_gb": null,
-    "min_ram_q4_gb": 13,
-    "default_context_k": 32,
-    "ollama_tag": "deepseek-v2:16b",
-    "release": "2024-05",
-    "sources": [
-      "https://ollama.com/library/deepseek-v2",
-      "https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite",
-      "https://huggingface.co/mradermacher/DeepSeek-V2-Lite-GGUF",
-      "https://github.com/deepseek-ai/DeepSeek-V2"
-    ],
-    "notes": "MoE: 16B total / 2.4B active (2 shared + 64 routed experts per layer, 6 activated per token). Released 2024-05-16. Q4_K_M=10.4GB, Q8_0=16.8GB from mradermacher HF GGUF repo (bartowski does not host this model). Ollama deepseek-v2:16b=8.9GB uses different quantization. Context 32K native. Despite 16B total params, inference speed is close to 2.4B dense models.",
-    "pulls": 537300,
-    "pulls_text": "537.3K",
-    "arena_elo": null,
-    "arena_rank": null,
-    "hf_id": "deepseek-ai/DeepSeek-V2-Lite",
-    "hf_downloads": 109470,
-    "hf_likes": 210,
-    "license": "DeepSeek License",
-    "commercial_use": "yes",
-    "license_note": "DeepSeek Model License permits commercial use.",
-    "ollama_default_gb": 8.29
   },
   {
     "id": "smollm2-1.7b",
@@ -887,8 +854,8 @@
     "arena_elo": 1114,
     "arena_rank": 347,
     "hf_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
-    "hf_downloads": 198920,
-    "hf_likes": 777,
+    "hf_downloads": 210645,
+    "hf_likes": 776,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 1.7
@@ -918,8 +885,8 @@
     "pulls": 23200000,
     "pulls_text": "23.2M",
     "hf_id": "Qwen/Qwen2.5-0.5B-Instruct",
-    "hf_downloads": 3449577,
-    "hf_likes": 773,
+    "hf_downloads": 3334923,
+    "hf_likes": 761,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 0.37
@@ -949,8 +916,8 @@
     "pulls": 23200000,
     "pulls_text": "23.2M",
     "hf_id": "Qwen/Qwen2.5-1.5B-Instruct",
-    "hf_downloads": 4416390,
-    "hf_likes": 963,
+    "hf_downloads": 4277263,
+    "hf_likes": 906,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 0.92
@@ -980,8 +947,8 @@
     "pulls": 23200000,
     "pulls_text": "23.2M",
     "hf_id": "Qwen/Qwen2.5-3B-Instruct",
-    "hf_downloads": 1867976,
-    "hf_likes": 651,
+    "hf_downloads": 2001885,
+    "hf_likes": 618,
     "license": "Qwen Research License",
     "commercial_use": "no",
     "license_note": "Qwen Research License: non-commercial use only.",
@@ -1014,8 +981,8 @@
     "pulls": 23000000,
     "pulls_text": "23M",
     "hf_id": "Qwen/Qwen3-0.6B",
-    "hf_downloads": 12911604,
-    "hf_likes": 1952,
+    "hf_downloads": 12643068,
+    "hf_likes": 1844,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "bfcl_v3_acc": 23.9,
@@ -1048,8 +1015,8 @@
     "pulls": 23000000,
     "pulls_text": "23M",
     "hf_id": "Qwen/Qwen3-1.7B",
-    "hf_downloads": 2420361,
-    "hf_likes": 641,
+    "hf_downloads": 2345565,
+    "hf_likes": 625,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "bfcl_v3_acc": 28.4,
@@ -1080,8 +1047,8 @@
     "pulls": 23000000,
     "pulls_text": "23M",
     "hf_id": "Qwen/Qwen3-4B",
-    "hf_downloads": 2951023,
-    "hf_likes": 811,
+    "hf_downloads": 3181247,
+    "hf_likes": 759,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 2.33
@@ -1112,8 +1079,8 @@
     "pulls": 17200000,
     "pulls_text": "17.2M",
     "hf_id": "google/gemma-2-2b-it",
-    "hf_downloads": 249557,
-    "hf_likes": 1637,
+    "hf_downloads": 260662,
+    "hf_likes": 1636,
     "license": "Gemma",
     "commercial_use": "conditional",
     "license_note": "Gemma Terms of Use apply to commercial use.",
@@ -1146,8 +1113,8 @@
     "pulls": 32800000,
     "pulls_text": "32.8M",
     "hf_id": "google/gemma-3-1b-it",
-    "hf_downloads": 187366,
-    "hf_likes": 1388,
+    "hf_downloads": 194964,
+    "hf_likes": 1403,
     "license": "Gemma",
     "commercial_use": "conditional",
     "license_note": "Gemma Terms of Use apply to commercial use.",
@@ -1179,8 +1146,8 @@
     "pulls": 2600000,
     "pulls_text": "2.6M",
     "hf_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
-    "hf_downloads": 761167,
-    "hf_likes": 486,
+    "hf_downloads": 835355,
+    "hf_likes": 474,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 0.25
@@ -1210,8 +1177,8 @@
     "pulls": 2600000,
     "pulls_text": "2.6M",
     "hf_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
-    "hf_downloads": 227803,
-    "hf_likes": 251,
+    "hf_downloads": 226124,
+    "hf_likes": 253,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 0.68
@@ -1241,43 +1208,11 @@
     "pulls": 3800000,
     "pulls_text": "3.8M",
     "hf_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
-    "hf_downloads": 923042,
-    "hf_likes": 1924,
+    "hf_downloads": 917585,
+    "hf_likes": 1912,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 0.59
-  },
-  {
-    "id": "granite-3.1-2b",
-    "name": "Granite 3.1 2B",
-    "family": "Granite",
-    "params_b": 2.53,
-    "is_moe": false,
-    "active_params_b": null,
-    "q4_k_m_gb": 1.55,
-    "q8_0_gb": 2.69,
-    "fp16_gb": null,
-    "min_ram_q4_gb": 3,
-    "default_context_k": 128,
-    "ollama_tag": "granite3.1-dense:2b",
-    "release": "2024-12-18",
-    "sources": [
-      "https://ollama.com/library/granite3.1-dense:2b",
-      "https://huggingface.co/bartowski/granite-3.1-2b-instruct-GGUF",
-      "https://community.ibm.com/community/user/blogs/nickolus-plowden/2025/01/12/granite-31-delivers-powerful-performance-longer-co",
-      "https://huggingface.co/ibm-granite/granite-3.1-2b-instruct"
-    ],
-    "notes": "IBM's enterprise-grade 2B dense SLM. 128K context (extended from 4K via progressive RoPE training on ~500B tokens). Optimized for tool-use and RAG workloads. Apache 2.0.",
-    "arena_elo": null,
-    "arena_rank": null,
-    "pulls": 450100,
-    "pulls_text": "450.1K",
-    "hf_id": "ibm-granite/granite-3.1-2b-instruct",
-    "hf_downloads": 13459,
-    "hf_likes": 57,
-    "license": "Apache-2.0",
-    "commercial_use": "yes",
-    "ollama_default_gb": 1.46
   },
   {
     "id": "phi-3.5-mini",
@@ -1305,8 +1240,8 @@
     "pulls": 588600,
     "pulls_text": "588.6K",
     "hf_id": "microsoft/Phi-3.5-mini-instruct",
-    "hf_downloads": 181797,
-    "hf_likes": 1298,
+    "hf_downloads": 160091,
+    "hf_likes": 1034,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 2.03
@@ -1337,41 +1272,10 @@
     "arena_rank": null,
     "modality": "text",
     "hf_id": "sarvamai/sarvam-m",
-    "hf_downloads": 4233,
-    "hf_likes": 357,
+    "hf_downloads": 4301,
+    "hf_likes": 355,
     "license": "Apache-2.0",
     "commercial_use": "yes"
-  },
-  {
-    "id": "sarvam-1-2b",
-    "name": "Sarvam-1 2B",
-    "family": "Sarvam",
-    "params_b": 2,
-    "is_moe": false,
-    "active_params_b": null,
-    "q4_k_m_gb": 1.55,
-    "q8_0_gb": 2.69,
-    "fp16_gb": 5.05,
-    "min_ram_q4_gb": 4,
-    "default_context_k": 8,
-    "ollama_tag": null,
-    "release": "2024-10",
-    "sources": [
-      "https://huggingface.co/sarvamai/sarvam-1",
-      "https://huggingface.co/bartowski/sarvam-1-GGUF"
-    ],
-    "notes": "2B dense model trained from scratch, optimized for 10 Indic languages plus English. Released 2024-10-24 under the Sarvam non-commercial license (not Apache). GGUF sizes from bartowski: Q4_K_M 1.55GB, Q8_0 2.69GB. Context 8K from the model card.",
-    "pulls": null,
-    "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
-    "modality": "text",
-    "commercial_use": "no",
-    "license": "Sarvam non-commercial",
-    "license_note": "Non-commercial use only per the Sarvam license. Check the current HuggingFace model card for updates.",
-    "hf_id": "sarvamai/sarvam-1",
-    "hf_downloads": 4889,
-    "hf_likes": 157
   },
   {
     "id": "sarvam-30b",
@@ -1399,8 +1303,8 @@
     "arena_rank": null,
     "modality": "text",
     "hf_id": "sarvamai/sarvam-30b",
-    "hf_downloads": 4561,
-    "hf_likes": 244,
+    "hf_downloads": 4948,
+    "hf_likes": 240,
     "license": "Apache-2.0",
     "commercial_use": "yes"
   },
@@ -1430,8 +1334,8 @@
     "arena_rank": null,
     "modality": "text",
     "hf_id": "sarvamai/sarvam-105b",
-    "hf_downloads": 3389,
-    "hf_likes": 329,
+    "hf_downloads": 3561,
+    "hf_likes": 330,
     "license": "Apache-2.0",
     "commercial_use": "yes"
   },
@@ -1462,8 +1366,8 @@
     "commercial_use": "yes",
     "hf_repo": "bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
-    "hf_downloads": 68997,
-    "hf_likes": 98,
+    "hf_downloads": 66563,
+    "hf_likes": 91,
     "ollama_default_gb": 0.37
   },
   {
@@ -1493,8 +1397,8 @@
     "commercial_use": "yes",
     "hf_repo": "bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-    "hf_downloads": 215519,
-    "hf_likes": 173,
+    "hf_downloads": 190004,
+    "hf_likes": 165,
     "ollama_default_gb": 0.92
   },
   {
@@ -1525,8 +1429,8 @@
     "hf_repo": "bartowski/Qwen2.5-Coder-3B-Instruct-GGUF",
     "license_note": "Qwen Research License: non-commercial use only.",
     "hf_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
-    "hf_downloads": 380340,
-    "hf_likes": 162,
+    "hf_downloads": 367651,
+    "hf_likes": 152,
     "ollama_default_gb": 1.8
   },
   {
@@ -1556,8 +1460,8 @@
     "commercial_use": "yes",
     "hf_repo": "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
-    "hf_downloads": 1657272,
-    "hf_likes": 883,
+    "hf_downloads": 1631591,
+    "hf_likes": 869,
     "ollama_default_gb": 4.36
   },
   {
@@ -1587,8 +1491,8 @@
     "commercial_use": "yes",
     "hf_repo": "bartowski/Qwen2.5-Coder-14B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen2.5-Coder-14B-Instruct",
-    "hf_downloads": 1302116,
-    "hf_likes": 224,
+    "hf_downloads": 1312765,
+    "hf_likes": 213,
     "ollama_default_gb": 8.37
   },
   {
@@ -1618,8 +1522,8 @@
     "commercial_use": "yes",
     "hf_repo": "bartowski/Qwen2.5-Coder-32B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
-    "hf_downloads": 454470,
-    "hf_likes": 2221,
+    "hf_downloads": 412342,
+    "hf_likes": 2210,
     "ollama_default_gb": 18.49
   },
   {
@@ -1649,8 +1553,8 @@
     "commercial_use": "yes",
     "hf_repo": "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
     "hf_id": "mistralai/Mistral-Nemo-Instruct-2407",
-    "hf_downloads": 74336,
-    "hf_likes": 1742,
+    "hf_downloads": 73280,
+    "hf_likes": 1714,
     "ollama_default_gb": 6.59
   },
   {
@@ -1680,8 +1584,8 @@
     "commercial_use": "yes",
     "hf_repo": "MaziyarPanahi/Mixtral-8x7B-Instruct-v0.1-GGUF",
     "hf_id": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-    "hf_downloads": 297146,
-    "hf_likes": 4783,
+    "hf_downloads": 292919,
+    "hf_likes": 4700,
     "ollama_default_gb": 24.63
   },
   {
@@ -1712,8 +1616,8 @@
     "commercial_use": "yes",
     "hf_repo": "unsloth/DeepSeek-R1-GGUF",
     "hf_id": "deepseek-ai/DeepSeek-R1",
-    "hf_downloads": 1413009,
-    "hf_likes": 14498,
+    "hf_downloads": 1888902,
+    "hf_likes": 13711,
     "aider_polyglot_pct": 56.9,
     "ollama_default_gb": 376.65
   },
@@ -1745,8 +1649,8 @@
     "commercial_use": "yes",
     "hf_repo": "unsloth/DeepSeek-V3-0324-GGUF",
     "hf_id": "deepseek-ai/DeepSeek-V3-0324",
-    "hf_downloads": 133158,
-    "hf_likes": 3227,
+    "hf_downloads": 126493,
+    "hf_likes": 3146,
     "aider_polyglot_pct": 55.1,
     "ollama_default_gb": 376.65
   },
@@ -1778,8 +1682,8 @@
     "commercial_use": "yes",
     "hf_repo": "unsloth/Qwen3-235B-A22B-GGUF",
     "hf_id": "Qwen/Qwen3-235B-A22B",
-    "hf_downloads": 217233,
-    "hf_likes": 1135,
+    "hf_downloads": 212626,
+    "hf_likes": 1122,
     "aider_polyglot_pct": 59.6,
     "ollama_default_gb": 132.39
   },
@@ -1812,8 +1716,8 @@
     "license_note": "Llama 4 Community License: free under 700M MAU, with use restrictions.",
     "hf_repo": "unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
     "hf_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
-    "hf_downloads": 106667,
-    "hf_likes": 1405,
+    "hf_downloads": 106866,
+    "hf_likes": 1399,
     "bfcl_v3_acc": 28.1,
     "ollama_default_gb": 62.81
   },
@@ -1844,8 +1748,8 @@
     "commercial_use": "yes",
     "hf_repo": "ggml-org/gpt-oss-20b-GGUF",
     "hf_id": "openai/gpt-oss-20b",
-    "hf_downloads": 5058523,
-    "hf_likes": 5377,
+    "hf_downloads": 5330788,
+    "hf_likes": 5274,
     "ollama_default_gb": 12.85
   },
   {
@@ -1876,38 +1780,10 @@
     "commercial_use": "yes",
     "hf_repo": "ggml-org/gpt-oss-120b-GGUF",
     "hf_id": "openai/gpt-oss-120b",
-    "hf_downloads": 2211530,
-    "hf_likes": 5582,
+    "hf_downloads": 2124267,
+    "hf_likes": 5459,
     "aider_polyglot_pct": 41.8,
     "ollama_default_gb": 60.88
-  },
-  {
-    "id": "yi-1.5-34b",
-    "name": "Yi 1.5 34B",
-    "family": "Yi",
-    "params_b": 34,
-    "is_moe": false,
-    "active_params_b": null,
-    "q4_k_m_gb": 19.24,
-    "q8_0_gb": 34.03,
-    "fp16_gb": null,
-    "min_ram_q4_gb": 22,
-    "default_context_k": 32,
-    "ollama_tag": null,
-    "release": "2024-05",
-    "sources": [
-      "https://huggingface.co/bartowski/Yi-1.5-34B-Chat-GGUF",
-      "https://huggingface.co/01-ai/Yi-1.5-34B-Chat"
-    ],
-    "notes": "Yi 1.5 34B from 01.AI. Q4_K_M and Q8_0 sizes from the bartowski GGUF repo.",
-    "pulls": null,
-    "pulls_text": null,
-    "license": "Apache-2.0",
-    "commercial_use": "yes",
-    "hf_repo": "bartowski/Yi-1.5-34B-Chat-GGUF",
-    "hf_id": "01-ai/Yi-1.5-34B-Chat",
-    "hf_downloads": 17800,
-    "hf_likes": 280
   },
   {
     "id": "command-r-35b",
@@ -1937,41 +1813,9 @@
     "license_note": "CC BY-NC 4.0: non-commercial use only.",
     "hf_repo": "bartowski/c4ai-command-r-v01-GGUF",
     "hf_id": "CohereForAI/c4ai-command-r-v01",
-    "hf_downloads": 136469,
-    "hf_likes": 1131,
+    "hf_downloads": 136592,
+    "hf_likes": 1132,
     "ollama_default_gb": 17.43
-  },
-  {
-    "id": "glm-4-9b",
-    "name": "GLM-4 9B",
-    "family": "GLM",
-    "params_b": 9,
-    "is_moe": false,
-    "active_params_b": null,
-    "q4_k_m_gb": 5.82,
-    "q8_0_gb": 9.31,
-    "fp16_gb": null,
-    "min_ram_q4_gb": 8,
-    "default_context_k": 128,
-    "ollama_tag": "glm4:9b",
-    "release": "2024-06",
-    "sources": [
-      "https://ollama.com/library/glm4",
-      "https://ollama.com/library/glm4/tags",
-      "https://huggingface.co/bartowski/glm-4-9b-chat-GGUF",
-      "https://huggingface.co/THUDM/glm-4-9b-chat"
-    ],
-    "notes": "Zhipu GLM-4 9B, multilingual, 128K context. Q4_K_M and Q8_0 sizes from the bartowski GGUF repo.",
-    "pulls": null,
-    "pulls_text": null,
-    "license": "GLM-4 License",
-    "commercial_use": "conditional",
-    "license_note": "GLM-4 Model License: review terms for commercial use.",
-    "hf_repo": "bartowski/glm-4-9b-chat-GGUF",
-    "hf_id": "THUDM/glm-4-9b-chat",
-    "hf_downloads": 39727,
-    "hf_likes": 1332,
-    "ollama_default_gb": 5.08
   },
   {
     "id": "falcon3-10b",
@@ -2001,7 +1845,7 @@
     "commercial_use": "yes",
     "hf_repo": "bartowski/Falcon3-10B-Instruct-GGUF",
     "hf_id": "tiiuae/Falcon3-10B-Instruct",
-    "hf_downloads": 8542,
+    "hf_downloads": 8848,
     "hf_likes": 117,
     "bfcl_v3_acc": 27,
     "ollama_default_gb": 5.86
@@ -2033,7 +1877,7 @@
     "commercial_use": "yes",
     "hf_repo": "unsloth/granite-4.0-h-small-GGUF",
     "hf_id": "ibm-granite/granite-4.0-h-small",
-    "hf_downloads": 28371,
+    "hf_downloads": 24107,
     "hf_likes": 313,
     "ollama_default_gb": 18.14
   },
@@ -2062,8 +1906,8 @@
     "commercial_use": "yes",
     "hf_repo": "unsloth/SmolLM3-3B-GGUF",
     "hf_id": "HuggingFaceTB/SmolLM3-3B",
-    "hf_downloads": 134739,
-    "hf_likes": 1097
+    "hf_downloads": 142179,
+    "hf_likes": 1088
   },
   {
     "id": "qwen2.5-vl-3b",
@@ -2092,8 +1936,8 @@
     "vision_encoder_gb": 1.25,
     "hf_repo": "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
-    "hf_downloads": 1901618,
-    "hf_likes": 762
+    "hf_downloads": 1809926,
+    "hf_likes": 746
   },
   {
     "id": "qwen2.5-vl-7b",
@@ -2122,8 +1966,8 @@
     "vision_encoder_gb": 1.26,
     "hf_repo": "ggml-org/Qwen2.5-VL-7B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen2.5-VL-7B-Instruct",
-    "hf_downloads": 4057791,
-    "hf_likes": 1785
+    "hf_downloads": 3632602,
+    "hf_likes": 1739
   },
   {
     "id": "qwen3-vl-4b",
@@ -2153,8 +1997,8 @@
     "vision_encoder_gb": 0.78,
     "hf_repo": "Qwen/Qwen3-VL-4B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
-    "hf_downloads": 1486454,
-    "hf_likes": 549,
+    "hf_downloads": 1456342,
+    "hf_likes": 536,
     "ollama_default_gb": 2.33
   },
   {
@@ -2185,8 +2029,8 @@
     "vision_encoder_gb": 1.08,
     "hf_repo": "Qwen/Qwen3-VL-8B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen3-VL-8B-Instruct",
-    "hf_downloads": 4042215,
-    "hf_likes": 1284,
+    "hf_downloads": 3831491,
+    "hf_likes": 1230,
     "ollama_default_gb": 4.68
   },
   {
@@ -2217,8 +2061,8 @@
     "vision_encoder_gb": 1.01,
     "hf_repo": "Qwen/Qwen3-VL-30B-A3B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
-    "hf_downloads": 284464,
-    "hf_likes": 635,
+    "hf_downloads": 266874,
+    "hf_likes": 625,
     "ollama_default_gb": 18.25
   },
   {
@@ -2251,8 +2095,8 @@
     "vision_encoder_gb": 1.81,
     "hf_repo": "leafspark/Llama-3.2-11B-Vision-Instruct-GGUF",
     "hf_id": "meta-llama/Llama-3.2-11B-Vision-Instruct",
-    "hf_downloads": 50259,
-    "hf_likes": 1701,
+    "hf_downloads": 49659,
+    "hf_likes": 1700,
     "ollama_default_gb": 7.28
   },
   {
@@ -2285,8 +2129,8 @@
     "hf_id": "zai-org/GLM-4.5-Air",
     "license": "MIT",
     "commercial_use": "yes",
-    "hf_downloads": 396196,
-    "hf_likes": 650
+    "hf_downloads": 375242,
+    "hf_likes": 648
   },
   {
     "id": "glm-4-32b-0414",
@@ -2348,7 +2192,7 @@
     "hf_id": "THUDM/GLM-4-9B-0414",
     "license": "MIT",
     "commercial_use": "yes",
-    "hf_downloads": 23374,
+    "hf_downloads": 23503,
     "hf_likes": 111
   },
   {
@@ -2381,7 +2225,7 @@
     "commercial_use": "conditional",
     "license_note": "Gemma Terms of Use apply to commercial use.",
     "ollama_default_gb": 0.27,
-    "hf_downloads": 91436,
+    "hf_downloads": 77526,
     "hf_likes": 1170
   },
   {
@@ -2414,7 +2258,7 @@
     "license": "LFM Open License v1.0",
     "commercial_use": "conditional",
     "license_note": "LFM Open License: free under $10M revenue; larger companies need a commercial license.",
-    "hf_downloads": 18341,
+    "hf_downloads": 16792,
     "hf_likes": 260
   },
   {
@@ -2447,8 +2291,8 @@
     "license": "LFM Open License v1.0",
     "commercial_use": "conditional",
     "license_note": "LFM Open License: free under $10M revenue; larger companies need a commercial license.",
-    "hf_downloads": 5636,
-    "hf_likes": 124
+    "hf_downloads": 5460,
+    "hf_likes": 123
   },
   {
     "id": "lfm2-1.2b",
@@ -2480,74 +2324,8 @@
     "license": "LFM Open License v1.0",
     "commercial_use": "conditional",
     "license_note": "LFM Open License: free under $10M revenue; larger companies need a commercial license.",
-    "hf_downloads": 15807,
-    "hf_likes": 371
-  },
-  {
-    "id": "openelm-1.1b",
-    "name": "Apple OpenELM 1.1B",
-    "family": "OpenELM",
-    "params_b": 1.1,
-    "is_moe": false,
-    "active_params_b": 1.1,
-    "q4_k_m_gb": 0.63,
-    "q8_0_gb": 1.07,
-    "fp16_gb": 2.16,
-    "min_ram_q4_gb": null,
-    "default_context_k": 2,
-    "ollama_tag": null,
-    "release": "2024-04",
-    "sources": [
-      "https://huggingface.co/apple/OpenELM-1_1B",
-      "https://huggingface.co/apple/OpenELM-1_1B/resolve/main/config.json",
-      "https://huggingface.co/mradermacher/OpenELM-1_1B-GGUF/tree/main",
-      "https://arxiv.org/abs/2404.14619"
-    ],
-    "notes": "Context 2,048 tokens confirmed from config.json max_context_length. Apple AMLR (Apple Machine Learning Research) license is research-only and prohibits commercial use. Layer-wise scaling transformer architecture, trained on ~1.8T tokens. No official Ollama library tag. Community GGUF from mradermacher; LiteLLMs/OpenELM-1_1B-GGUF also exists with same Q4_K_M size (673 MB). Paper published April 2024.",
-    "arena_elo": null,
-    "arena_rank": null,
-    "pulls": null,
-    "pulls_text": null,
-    "hf_repo": "mradermacher/OpenELM-1_1B-GGUF",
-    "hf_id": "apple/OpenELM-1_1B",
-    "license": "apple-amlr",
-    "commercial_use": "no",
-    "license_note": "apple-amlr license; non-commercial / research use only.",
-    "hf_downloads": 714,
-    "hf_likes": 35
-  },
-  {
-    "id": "openelm-3b",
-    "name": "Apple OpenELM 3B",
-    "family": "OpenELM",
-    "params_b": 3,
-    "is_moe": false,
-    "active_params_b": 3,
-    "q4_k_m_gb": 1.76,
-    "q8_0_gb": 3.01,
-    "fp16_gb": 6.07,
-    "min_ram_q4_gb": null,
-    "default_context_k": 2,
-    "ollama_tag": null,
-    "release": "2024-04",
-    "sources": [
-      "https://huggingface.co/apple/OpenELM-3B",
-      "https://huggingface.co/mradermacher/OpenELM-3B-GGUF/tree/main",
-      "https://huggingface.co/spongeman/OpenELM-3B-Instruct-Q4_K_M-GGUF/tree/main",
-      "https://arxiv.org/abs/2404.14619"
-    ],
-    "notes": "Context 2,048 tokens (same family architecture as 1.1B; 3B config has model_dim 3072). Apple AMLR license prohibits commercial use. Community GGUFs: mradermacher/OpenELM-3B-GGUF (base) and spongeman/OpenELM-3B-Instruct-Q4_K_M-GGUF (instruct, 1.89 GB) both confirm Q4_K_M at 1.89 GB. No official Ollama library tag; community tomasmcm/openelm exists.",
-    "arena_elo": null,
-    "arena_rank": null,
-    "pulls": null,
-    "pulls_text": null,
-    "hf_repo": "mradermacher/OpenELM-3B-GGUF",
-    "hf_id": "apple/OpenELM-3B",
-    "license": "apple-amlr",
-    "commercial_use": "no",
-    "license_note": "apple-amlr license; non-commercial / research use only.",
-    "hf_downloads": 511,
-    "hf_likes": 132
+    "hf_downloads": 16268,
+    "hf_likes": 370
   },
   {
     "id": "phi-4-reasoning",
@@ -2578,8 +2356,8 @@
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 10.35,
-    "hf_downloads": 20476,
-    "hf_likes": 234
+    "hf_downloads": 20419,
+    "hf_likes": 230
   },
   {
     "id": "mistral-small-3.1-24b",
@@ -2610,8 +2388,8 @@
     "license": "apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 14.42,
-    "hf_downloads": 159406,
-    "hf_likes": 1408
+    "hf_downloads": 170158,
+    "hf_likes": 1383
   },
   {
     "id": "magistral-small",
@@ -2641,40 +2419,8 @@
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 13.35,
-    "hf_downloads": 6145,
-    "hf_likes": 622
-  },
-  {
-    "id": "devstral-small",
-    "name": "Devstral Small",
-    "family": "Mistral",
-    "params_b": 24,
-    "is_moe": false,
-    "active_params_b": null,
-    "q4_k_m_gb": 13.35,
-    "q8_0_gb": 23.33,
-    "fp16_gb": 47.2,
-    "min_ram_q4_gb": null,
-    "default_context_k": 128,
-    "ollama_tag": "devstral:24b",
-    "release": "2025-07",
-    "sources": [
-      "https://huggingface.co/mistralai/Devstral-Small-2507",
-      "https://huggingface.co/mistralai/Devstral-Small-2507_gguf/tree/main",
-      "https://ollama.com/library/devstral"
-    ],
-    "notes": "Mistral's coding-agent model, strong on SWE-bench. A community favorite for local Cline and OpenHands.",
-    "arena_elo": null,
-    "arena_rank": null,
-    "pulls": null,
-    "pulls_text": null,
-    "hf_repo": "mistralai/Devstral-Small-2507_gguf",
-    "hf_id": "mistralai/Devstral-Small-2507",
-    "license": "Apache-2.0",
-    "commercial_use": "yes",
-    "ollama_default_gb": 13.35,
-    "hf_downloads": 4454,
-    "hf_likes": 377
+    "hf_downloads": 4250,
+    "hf_likes": 605
   },
   {
     "id": "gemma-3n-e4b",
@@ -2707,8 +2453,8 @@
     "commercial_use": "conditional",
     "license_note": "Gemma Terms of Use apply to commercial use.",
     "ollama_default_gb": 7.1,
-    "hf_downloads": 7880,
-    "hf_likes": 947
+    "hf_downloads": 10227,
+    "hf_likes": 940
   },
   {
     "id": "llama-4-maverick",
@@ -2744,8 +2490,8 @@
     "aider_polyglot_pct": 15.6,
     "bfcl_v3_acc": 37.3,
     "ollama_default_gb": 228.03,
-    "hf_downloads": 19555,
-    "hf_likes": 533
+    "hf_downloads": 20070,
+    "hf_likes": 531
   },
   {
     "id": "deepseek-r1-0528",
@@ -2782,8 +2528,8 @@
     "commercial_use": "yes",
     "aider_polyglot_pct": 71.4,
     "ollama_default_gb": 376.65,
-    "hf_downloads": 150382,
-    "hf_likes": 2505
+    "hf_downloads": 149519,
+    "hf_likes": 2458
   },
   {
     "id": "deepseek-r1-0528-qwen3-8b",
@@ -2815,8 +2561,8 @@
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 4.87,
-    "hf_downloads": 576922,
-    "hf_likes": 1131
+    "hf_downloads": 573110,
+    "hf_likes": 1104
   },
   {
     "id": "qwen3-coder-30b-a3b",
@@ -2847,8 +2593,8 @@
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 17.28,
-    "hf_downloads": 1931432,
-    "hf_likes": 1362
+    "hf_downloads": 1914214,
+    "hf_likes": 1353
   },
   {
     "id": "nemotron-super-49b",
@@ -2879,8 +2625,8 @@
     "license": "NVIDIA Open Model License + Llama 3.3 Community License",
     "commercial_use": "conditional",
     "license_note": "NVIDIA Open Model + Llama 3.3 Community License; check the terms for commercial use.",
-    "hf_downloads": 26773,
-    "hf_likes": 333
+    "hf_downloads": 25665,
+    "hf_likes": 330
   },
   {
     "id": "exaone-4-32b",
@@ -2911,8 +2657,8 @@
     "license": "EXAONE AI Model License Agreement 1.2 - NC",
     "commercial_use": "no",
     "license_note": "EXAONE AI Model License Agreement 1.2 - NC: non-commercial / research use only.",
-    "hf_downloads": 10524,
-    "hf_likes": 284
+    "hf_downloads": 9496,
+    "hf_likes": 285
   },
   {
     "id": "olmo-2-32b",
@@ -2944,8 +2690,8 @@
     "hf_id": "allenai/OLMo-2-0325-32B-Instruct",
     "license": "Apache-2.0",
     "commercial_use": "yes",
-    "hf_downloads": 10900,
-    "hf_likes": 149
+    "hf_downloads": 11172,
+    "hf_likes": 151
   },
   {
     "id": "command-a-111b",
@@ -2983,8 +2729,8 @@
     "aider_polyglot_pct": 12,
     "bfcl_v3_acc": 46.5,
     "ollama_default_gb": 62.52,
-    "hf_downloads": 2071,
-    "hf_likes": 397
+    "hf_downloads": 2086,
+    "hf_likes": 396
   },
   {
     "id": "glm-4.6",
@@ -3015,8 +2761,8 @@
     "hf_id": "zai-org/GLM-4.6",
     "license": "MIT",
     "commercial_use": "yes",
-    "hf_downloads": 21400,
-    "hf_likes": 1246
+    "hf_downloads": 20667,
+    "hf_likes": 1235
   },
   {
     "id": "qwen3-coder-480b",
@@ -3048,8 +2794,8 @@
     "license": "apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 270.14,
-    "hf_downloads": 41340,
-    "hf_likes": 1397
+    "hf_downloads": 40308,
+    "hf_likes": 1387
   },
   {
     "id": "kimi-k2",
@@ -3085,8 +2831,8 @@
     "license_note": "Modified MIT; commercial use allowed below a large-user threshold.",
     "aider_polyglot_pct": 59.1,
     "bfcl_v3_acc": 59.1,
-    "hf_downloads": 203548,
-    "hf_likes": 3009
+    "hf_downloads": 195895,
+    "hf_likes": 2370
   },
   {
     "id": "hunyuan-a13b",
@@ -3119,8 +2865,8 @@
     "license": "tencent-hunyuan-community",
     "commercial_use": "conditional",
     "license_note": "Tencent Hunyuan Community License; restricted in the EU and above 100M MAU.",
-    "hf_downloads": 82373,
-    "hf_likes": 794
+    "hf_downloads": 85434,
+    "hf_likes": 587
   },
   {
     "id": "seed-oss-36b",
@@ -3149,7 +2895,7 @@
     "hf_id": "ByteDance-Seed/Seed-OSS-36B-Instruct",
     "license": "apache-2.0",
     "commercial_use": "yes",
-    "hf_downloads": 48714,
+    "hf_downloads": 51085,
     "hf_likes": 506
   },
   {
@@ -3180,8 +2926,8 @@
     "hf_id": "baidu/ERNIE-4.5-21B-A3B-PT",
     "license": "Apache-2.0",
     "commercial_use": "yes",
-    "hf_downloads": 18781,
-    "hf_likes": 178
+    "hf_downloads": 19610,
+    "hf_likes": 170
   },
   {
     "id": "minimax-m1-80k",
@@ -3211,8 +2957,8 @@
     "hf_id": "MiniMaxAI/MiniMax-M1-80k",
     "license": "Apache-2.0",
     "commercial_use": "yes",
-    "hf_downloads": 2073,
-    "hf_likes": 692
+    "hf_downloads": 2133,
+    "hf_likes": 684
   },
   {
     "id": "nemotron-nano-9b",
@@ -3244,8 +2990,8 @@
     "license": "nvidia-open-model-license",
     "commercial_use": "conditional",
     "license_note": "NVIDIA Open Model License; check the terms for commercial use.",
-    "hf_downloads": 278029,
-    "hf_likes": 533
+    "hf_downloads": 298585,
+    "hf_likes": 527
   },
   {
     "id": "phi-4-mini-reasoning",
@@ -3276,8 +3022,8 @@
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 2.94,
-    "hf_downloads": 83129,
-    "hf_likes": 255
+    "hf_downloads": 91923,
+    "hf_likes": 250
   },
   {
     "id": "falcon-h1-34b",
@@ -3311,7 +3057,7 @@
     "license": "falcon-llm",
     "commercial_use": "conditional",
     "license_note": "Falcon LLM license; permissive but check the terms.",
-    "hf_downloads": 4001,
+    "hf_downloads": 4637,
     "hf_likes": 54
   },
   {
@@ -3342,7 +3088,7 @@
     "hf_id": "rednote-hilab/dots.llm1.inst",
     "license": "MIT",
     "commercial_use": "yes",
-    "hf_downloads": 1020,
+    "hf_downloads": 1134,
     "hf_likes": 182
   },
   {
@@ -3370,8 +3116,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "google/gemma-4-E2B-it",
-    "hf_downloads": 2389324,
-    "hf_likes": 1185,
+    "hf_downloads": 2482251,
+    "hf_likes": 1171,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 3.26
@@ -3401,8 +3147,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "google/gemma-4-E4B-it",
-    "hf_downloads": 3865063,
-    "hf_likes": 2008,
+    "hf_downloads": 3782915,
+    "hf_likes": 1990,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 5.12
@@ -3432,8 +3178,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "google/gemma-4-12B-it",
-    "hf_downloads": 1588307,
-    "hf_likes": 1773,
+    "hf_downloads": 1544483,
+    "hf_likes": 1766,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 6.87
@@ -3464,8 +3210,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "google/gemma-4-26B-A4B-it",
-    "hf_downloads": 4135807,
-    "hf_likes": 1874,
+    "hf_downloads": 4009658,
+    "hf_likes": 1799,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 15.9
@@ -3495,8 +3241,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "google/gemma-4-31B-it",
-    "hf_downloads": 4919819,
-    "hf_likes": 4482,
+    "hf_downloads": 5096160,
+    "hf_likes": 4435,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 17.39
@@ -3526,8 +3272,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "Qwen/Qwen3.6-27B",
-    "hf_downloads": 2163463,
-    "hf_likes": 2370,
+    "hf_downloads": 2050140,
+    "hf_likes": 2343,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 15.68
@@ -3558,8 +3304,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "Qwen/Qwen3.6-35B-A3B",
-    "hf_downloads": 2851393,
-    "hf_likes": 3206,
+    "hf_downloads": 2994542,
+    "hf_likes": 3187,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 20.23
@@ -3590,8 +3336,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "Qwen/Qwen-AgentWorld-35B-A3B",
-    "hf_downloads": 9249,
-    "hf_likes": 753,
+    "hf_downloads": 9480,
+    "hf_likes": 749,
     "license": "Apache-2.0",
     "commercial_use": "yes"
   },
@@ -3621,8 +3367,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "zai-org/GLM-5.2",
-    "hf_downloads": 984829,
-    "hf_likes": 5227,
+    "hf_downloads": 911647,
+    "hf_likes": 5106,
     "license": "MIT",
     "commercial_use": "yes"
   },
@@ -3650,8 +3396,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "poolside/Laguna-XS-2.1",
-    "hf_downloads": 52063,
-    "hf_likes": 275,
+    "hf_downloads": 51893,
+    "hf_likes": 271,
     "license": "OpenMDW-1.1",
     "commercial_use": "yes",
     "ollama_default_gb": 18.88
@@ -3682,8 +3428,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "deepreinforce-ai/Ornith-1.0-9B",
-    "hf_downloads": 761251,
-    "hf_likes": 571,
+    "hf_downloads": 737176,
+    "hf_likes": 563,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 5.24
@@ -3714,8 +3460,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "deepreinforce-ai/Ornith-1.0-35B",
-    "hf_downloads": 1224152,
-    "hf_likes": 523,
+    "hf_downloads": 1173888,
+    "hf_likes": 506,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 19.71
@@ -3745,8 +3491,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "CohereLabs/North-Mini-Code-1.0",
-    "hf_downloads": 7451,
-    "hf_likes": 592,
+    "hf_downloads": 7540,
+    "hf_likes": 591,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 17.32
@@ -3777,8 +3523,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "LiquidAI/LFM2.5-8B-A1B",
-    "hf_downloads": 17408,
-    "hf_likes": 815,
+    "hf_downloads": 18521,
+    "hf_likes": 809,
     "license": "LFM Open License v1.0",
     "commercial_use": "conditional",
     "license_note": "LFM Open License: free under $10M revenue; larger companies need a commercial license.",
@@ -3809,8 +3555,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "LiquidAI/LFM2.5-1.2B-Instruct",
-    "hf_downloads": 59615,
-    "hf_likes": 690,
+    "hf_downloads": 57676,
+    "hf_likes": 671,
     "license": "LFM Open License v1.0",
     "commercial_use": "conditional",
     "license_note": "LFM Open License: free under $10M revenue; larger companies need a commercial license."
@@ -3839,7 +3585,7 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "ibm-granite/granite-4.1-3b",
-    "hf_downloads": 281907,
+    "hf_downloads": 258225,
     "hf_likes": 118,
     "license": "Apache-2.0",
     "commercial_use": "yes",
@@ -3869,7 +3615,7 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "ibm-granite/granite-4.1-8b",
-    "hf_downloads": 36487,
+    "hf_downloads": 27784,
     "hf_likes": 257,
     "license": "Apache-2.0",
     "commercial_use": "yes",
@@ -3899,7 +3645,7 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "ibm-granite/granite-4.1-30b",
-    "hf_downloads": 7330,
+    "hf_downloads": 7436,
     "hf_likes": 149,
     "license": "Apache-2.0",
     "commercial_use": "yes",
@@ -3930,8 +3676,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "openbmb/MiniCPM-V-4_6",
-    "hf_downloads": 162082,
-    "hf_likes": 1257,
+    "hf_downloads": 161437,
+    "hf_likes": 903,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 0.49
@@ -3960,8 +3706,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "moonshotai/Kimi-K2.6",
-    "hf_downloads": 137509,
-    "hf_likes": 1650,
+    "hf_downloads": 135615,
+    "hf_likes": 1631,
     "license": "Modified MIT",
     "commercial_use": "conditional",
     "license_note": "Modified MIT; commercial use allowed below a large-user threshold, attribution above it."
@@ -3990,8 +3736,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "moonshotai/Kimi-K2.7-Code",
-    "hf_downloads": 328145,
-    "hf_likes": 1434,
+    "hf_downloads": 326750,
+    "hf_likes": 1417,
     "license": "Modified MIT",
     "commercial_use": "conditional",
     "license_note": "Modified MIT; commercial use allowed below a large-user threshold, attribution above it."
@@ -4021,8 +3767,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "deepseek-ai/DeepSeek-V4-Flash",
-    "hf_downloads": 876961,
-    "hf_likes": 2437,
+    "hf_downloads": 826645,
+    "hf_likes": 2342,
     "license": "MIT",
     "commercial_use": "yes"
   },
@@ -4050,8 +3796,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "deepseek-ai/DeepSeek-V4-Pro",
-    "hf_downloads": 255925,
-    "hf_likes": 5750,
+    "hf_downloads": 241906,
+    "hf_likes": 5636,
     "license": "MIT",
     "commercial_use": "yes"
   },
@@ -4079,8 +3825,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "MiniMaxAI/MiniMax-M3",
-    "hf_downloads": 366266,
-    "hf_likes": 1612,
+    "hf_downloads": 373294,
+    "hf_likes": 1325,
     "license": "MiniMax Community License",
     "commercial_use": "conditional",
     "license_note": "MiniMax Community License: free for most uses; very large deployments need a separate license."
@@ -4111,8 +3857,8 @@
     "arena_rank": null,
     "hf_repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
     "hf_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
-    "hf_downloads": 21644,
-    "hf_likes": 229,
+    "hf_downloads": 22670,
+    "hf_likes": 228,
     "license": "nvidia-nemotron-open-model-license",
     "commercial_use": "conditional",
     "license_note": "NVIDIA Nemotron Open Model License; check the terms for commercial use.",
@@ -4144,8 +3890,8 @@
     "arena_rank": null,
     "hf_repo": "bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF",
     "hf_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
-    "hf_downloads": 472786,
-    "hf_likes": 841,
+    "hf_downloads": 493296,
+    "hf_likes": 832,
     "license": "nvidia-nemotron-open-model-license",
     "commercial_use": "conditional",
     "license_note": "NVIDIA Nemotron Open Model License; check the terms for commercial use.",
@@ -4177,8 +3923,8 @@
     "arena_rank": null,
     "hf_repo": "unsloth/NVIDIA-Nemotron-3-Super-120B-A12B-GGUF",
     "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
-    "hf_downloads": 612015,
-    "hf_likes": 440,
+    "hf_downloads": 644755,
+    "hf_likes": 432,
     "license": "nvidia-nemotron-open-model-license",
     "commercial_use": "conditional",
     "license_note": "NVIDIA Nemotron Open Model License; check the terms for commercial use.",
@@ -4210,8 +3956,8 @@
     "arena_rank": null,
     "hf_repo": "unsloth/NVIDIA-Nemotron-3-Ultra-550B-A55B-GGUF",
     "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
-    "hf_downloads": 555849,
-    "hf_likes": 393,
+    "hf_downloads": 537947,
+    "hf_likes": 385,
     "license": "OpenMDW-1.1",
     "commercial_use": "yes"
   },
@@ -4241,8 +3987,8 @@
     "arena_rank": null,
     "hf_repo": "bartowski/nvidia_Nemotron-Cascade-2-30B-A3B-GGUF",
     "hf_id": "nvidia/Nemotron-Cascade-2-30B-A3B",
-    "hf_downloads": 7024,
-    "hf_likes": 528,
+    "hf_downloads": 7061,
+    "hf_likes": 526,
     "license": "nvidia-open-model-license",
     "commercial_use": "conditional",
     "license_note": "NVIDIA Open Model License; check the terms for commercial use.",
@@ -4273,8 +4019,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "LiquidAI/LFM2-24B-A2B",
-    "hf_downloads": 4828,
-    "hf_likes": 363,
+    "hf_downloads": 4875,
+    "hf_likes": 362,
     "license": "LFM Open License v1.0",
     "commercial_use": "conditional",
     "license_note": "LFM Open License: free under $10M revenue; larger companies need a commercial license.",
@@ -4306,7 +4052,7 @@
     "arena_rank": null,
     "hf_repo": "bartowski/allenai_Olmo-3.1-32B-Instruct-GGUF",
     "hf_id": "allenai/Olmo-3.1-32B-Instruct",
-    "hf_downloads": 19948,
+    "hf_downloads": 23562,
     "hf_likes": 89,
     "license": "Apache-2.0",
     "commercial_use": "yes",
@@ -4338,8 +4084,8 @@
     "arena_rank": null,
     "hf_repo": "unsloth/GLM-4.7-Flash-GGUF",
     "hf_id": "zai-org/GLM-4.7-Flash",
-    "hf_downloads": 992428,
-    "hf_likes": 1921,
+    "hf_downloads": 1014305,
+    "hf_likes": 1860,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 17.71
@@ -4370,8 +4116,8 @@
     "arena_rank": null,
     "hf_repo": "poolside/Laguna-S-2.1-GGUF",
     "hf_id": "poolside/Laguna-S-2.1",
-    "hf_downloads": 51083,
-    "hf_likes": 1087,
+    "hf_downloads": 51576,
+    "hf_likes": 1048,
     "license": "OpenMDW-1.1",
     "commercial_use": "yes",
     "ollama_default_gb": 89.44
@@ -4401,7 +4147,7 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "LiquidAI/LFM2.5-1.2B-Thinking",
-    "hf_downloads": 8687,
+    "hf_downloads": 7529,
     "hf_likes": 409,
     "license": "LFM Open License v1.0",
     "commercial_use": "conditional",
@@ -4434,8 +4180,8 @@
     "arena_rank": null,
     "hf_repo": "bartowski/Muse-Glimmer-30B-GGUF",
     "hf_id": "meta-models/Muse-Glimmer-30B",
-    "hf_downloads": 146719,
-    "hf_likes": 2186,
+    "hf_downloads": 150109,
+    "hf_likes": 2141,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 15.61
@@ -4466,8 +4212,8 @@
     "arena_rank": null,
     "hf_repo": "bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
     "hf_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
-    "hf_downloads": 266777,
-    "hf_likes": 285,
+    "hf_downloads": 265844,
+    "hf_likes": 274,
     "license": "OpenMDW-1.1",
     "commercial_use": "yes",
     "ollama_default_gb": 23.68
@@ -4498,11 +4244,44 @@
     "arena_rank": null,
     "hf_repo": "unsloth/Qwen3.8-27B-GGUF",
     "hf_id": "Qwen/Qwen3.8-27B",
-    "hf_downloads": 5121847,
-    "hf_likes": 22111,
+    "hf_downloads": 4634656,
+    "hf_likes": 20937,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 15.66
+  },
+  {
+    "id": "qwen4-35b-a3b",
+    "name": "Qwen4 35B-A3B",
+    "family": "Qwen4",
+    "params_b": 35,
+    "is_moe": true,
+    "active_params_b": 3,
+    "q4_k_m_gb": 33.53,
+    "q8_0_gb": 55.32,
+    "fp16_gb": 103.46,
+    "min_ram_q4_gb": null,
+    "default_context_k": 1024,
+    "ollama_tag": "qwen4:35b-a3b",
+    "release": "2026-12",
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
+      "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "https://ollama.com/library/qwen4/tags"
+    ],
+    "notes": "First Qwen4 open weights, released 2026-12-03. 35B MoE with 3B active (256 experts, 8 routed plus 1 shared), hybrid linear and sparse attention, native 1M context, vision encoder. The weights also carry a 20B n-gram embedding table and a 2B MTP layer, so the files hold about 57B parameters: Q4_K_M is 33.5GB, much larger than a typical 35B MoE. Q4_K_M, Q8_0 and BF16 from ggml-org's repo; mmproj adds 0.9GB. Ollama's default tag pulls a 33.6GB model layer plus the 0.9GB projector. Apache-2.0.",
+    "pulls": null,
+    "pulls_text": null,
+    "arena_elo": null,
+    "arena_rank": null,
+    "hf_repo": "ggml-org/Qwen4-35B-A3B-GGUF",
+    "hf_id": "Qwen/Qwen4-35B-A3B",
+    "hf_downloads": 12,
+    "hf_likes": 2988,
+    "license": "Apache-2.0",
+    "commercial_use": "yes",
+    "ollama_default_gb": 33.6
   },
   {
     "id": "kimi-k3",
@@ -4528,8 +4307,8 @@
     "arena_elo": null,
     "arena_rank": null,
     "hf_id": "moonshotai/Kimi-K3",
-    "hf_downloads": 521678,
-    "hf_likes": 12042,
+    "hf_downloads": 502924,
+    "hf_likes": 11899,
     "license": "Modified MIT",
     "commercial_use": "conditional",
     "license_note": "Kimi K3 License (MIT-style); products over 100M MAU or 20M USD monthly revenue owe attribution, and Model-as-a-Service businesses over 20M USD yearly revenue have extra terms."
@@ -4560,8 +4339,8 @@
     "arena_rank": null,
     "hf_repo": "ornith-ai/Ornith-1.5-9B-GGUF",
     "hf_id": "ornith-ai/Ornith-1.5-9B",
-    "hf_downloads": 638962,
-    "hf_likes": 548,
+    "hf_downloads": 639839,
+    "hf_likes": 452,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 5.24
@@ -4592,8 +4371,8 @@
     "arena_rank": null,
     "hf_repo": "ornith-ai/Ornith-1.5-35B-A3B-GGUF",
     "hf_id": "ornith-ai/Ornith-1.5-35B-A3B",
-    "hf_downloads": 397016,
-    "hf_likes": 927,
+    "hf_downloads": 400958,
+    "hf_likes": 830,
     "license": "MIT",
     "commercial_use": "yes",
     "ollama_default_gb": 20.22
@@ -4624,8 +4403,8 @@
     "arena_rank": null,
     "hf_repo": "unsloth/Olmo-3-7B-Instruct-GGUF",
     "hf_id": "allenai/Olmo-3-7B-Instruct",
-    "hf_downloads": 118817,
-    "hf_likes": 161,
+    "hf_downloads": 113088,
+    "hf_likes": 162,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 4.16
@@ -4656,8 +4435,8 @@
     "arena_rank": null,
     "hf_repo": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
     "hf_id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
-    "hf_downloads": 16871,
-    "hf_likes": 717,
+    "hf_downloads": 17060,
+    "hf_likes": 690,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 14.14
@@ -4688,8 +4467,8 @@
     "arena_rank": null,
     "hf_repo": "unsloth/Devstral-2-123B-Instruct-2512-GGUF",
     "hf_id": "mistralai/Devstral-2-123B-Instruct-2512",
-    "hf_downloads": 7463,
-    "hf_likes": 359,
+    "hf_downloads": 7784,
+    "hf_likes": 344,
     "license": "Modified MIT",
     "commercial_use": "conditional",
     "license_note": "Modified MIT: free below a stated revenue threshold, extra terms above it (see the LICENSE file).",
@@ -4721,8 +4500,8 @@
     "arena_rank": null,
     "hf_repo": "mistralai/Ministral-3-3B-Instruct-2512-GGUF",
     "hf_id": "mistralai/Ministral-3-3B-Instruct-2512",
-    "hf_downloads": 80294,
-    "hf_likes": 318,
+    "hf_downloads": 85720,
+    "hf_likes": 305,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 2.75
@@ -4753,8 +4532,8 @@
     "arena_rank": null,
     "hf_repo": "mistralai/Ministral-3-8B-Instruct-2512-GGUF",
     "hf_id": "mistralai/Ministral-3-8B-Instruct-2512",
-    "hf_downloads": 52774,
-    "hf_likes": 247,
+    "hf_downloads": 66641,
+    "hf_likes": 228,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 5.61
@@ -4785,8 +4564,8 @@
     "arena_rank": null,
     "hf_repo": "mistralai/Ministral-3-14B-Instruct-2512-GGUF",
     "hf_id": "mistralai/Ministral-3-14B-Instruct-2512",
-    "hf_downloads": 233826,
-    "hf_likes": 361,
+    "hf_downloads": 236776,
+    "hf_likes": 350,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 8.46
@@ -4817,7 +4596,7 @@
     "arena_rank": null,
     "hf_repo": "unsloth/rnj-1-instruct-GGUF",
     "hf_id": "EssentialAI/rnj-1-instruct",
-    "hf_downloads": 3668,
+    "hf_downloads": 3485,
     "hf_likes": 326,
     "license": "Apache-2.0",
     "commercial_use": "yes",
@@ -4852,7 +4631,7 @@
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 2.09,
-    "hf_downloads": 42709,
+    "hf_downloads": 42275,
     "hf_likes": 143
   },
   {
@@ -4884,8 +4663,8 @@
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 4.98,
-    "hf_downloads": 54461,
-    "hf_likes": 132
+    "hf_downloads": 53858,
+    "hf_likes": 135
   },
   {
     "id": "granite-4.2-30b",
@@ -4916,8 +4695,8 @@
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "ollama_default_gb": 16.5,
-    "hf_downloads": 30952,
-    "hf_likes": 155
+    "hf_downloads": 30629,
+    "hf_likes": 152
   },
   {
     "id": "glm-5.3-flash",
@@ -4945,8 +4724,8 @@
     "arena_rank": null,
     "hf_repo": "unsloth/GLM-5.3-Flash-GGUF",
     "hf_id": "zai-org/GLM-5.3-Flash",
-    "hf_downloads": 5772662,
-    "hf_likes": 3379,
+    "hf_downloads": 5644729,
+    "hf_likes": 3226,
     "license": "MIT",
     "commercial_use": "yes"
   },
@@ -4976,8 +4755,8 @@
     "arena_rank": null,
     "hf_repo": "Qwen/Qwen3-Coder-Next-GGUF",
     "hf_id": "Qwen/Qwen3-Coder-Next",
-    "hf_downloads": 361420,
-    "hf_likes": 1767,
+    "hf_downloads": 372882,
+    "hf_likes": 1746,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "subtype": "coder",
@@ -5014,8 +4793,8 @@
       "https://ollama.com/library/flint:40b"
     ],
     "notes": "Recursive coding MoE: 39.8B total and approximately 2.5B active including the output head. Q4_K_M (25,346,651,360 bytes) and Q8_0 (42,350,359,776 bytes) are measured bartowski GGUFs, converted to GiB. The separately measured Ollama default model is NVFP4 (22,863,084,160 bytes), not this Q4_K_M artifact. The vendor documents 262,144 tokens.",
-    "hf_downloads": 50904,
-    "hf_likes": 1462
+    "hf_downloads": 43855,
+    "hf_likes": 1256
   },
   {
     "id": "nemotron-3.5-bolt-e4b",
@@ -5051,8 +4830,8 @@
       "https://registry.ollama.ai/v2/library/nemotron-3.5-bolt/manifests/e4b-bf16"
     ],
     "notes": "Dense Gemma 4 derivative with 8B total and 4B effective parameters, not a MoE. Measured Ollama GGUF totals include the model, combined vision/audio projector (991,551,808 bytes), and default DFlash draft (736,812,096 bytes): Q4_K_M 7,908,810,112 bytes, Q8_0 9,759,607,744 bytes, BF16 16,781,462,464 bytes, converted to GiB. The NVIDIA quant repository contains only the main model; projector and draft sizes come from the Ollama manifests. Vendor context is 65,536 tokens; the Ollama 128K label is not used. The bare Ollama slug selects a different 74B IQ2 model; use the explicit E4B tag.",
-    "hf_downloads": 31172,
-    "hf_likes": 89
+    "hf_downloads": 31665,
+    "hf_likes": 91
   },
   {
     "id": "nemotron-3.5-super-120b-a12b",
@@ -5085,8 +4864,8 @@
       "https://registry.ollama.ai/v2/library/nemotron-3.5-super/manifests/120b-a12b-q4_K_M"
     ],
     "notes": "Vision-language Mamba/Transformer MoE: 120B total and 12B active, vendor context 1,048,576 tokens. Q4_K_M uses the exact Ollama model layer (88,419,818,592 bytes) plus the vision projector (1,733,696,896 bytes), converted to GiB. This combined footprint matches the install command. Context memory remains the calculator estimate.",
-    "hf_downloads": 75706,
-    "hf_likes": 147
+    "hf_downloads": 81820,
+    "hf_likes": 145
   },
   {
     "id": "lfm3-1.7b",
@@ -5120,8 +4899,8 @@
     ],
     "hf_repo": "LiquidAI/LFM3-1.7B-GGUF",
     "notes": "Liquid hybrid convolution/attention text model with 1.73B parameters and a 262,144-token vendor context. Measured official GGUF files: Q4_K_M 1,099,627,808 bytes, Q8_0 1,846,238,496 bytes and BF16 3,466,626,336 bytes, converted to GiB. Ollama Q4 matches the vendor file. Context memory uses the existing conservative calculator estimate.",
-    "hf_downloads": 135317,
-    "hf_likes": 2020
+    "hf_downloads": 132564,
+    "hf_likes": 1387
   },
   {
     "id": "lfm3-vl-2b",
@@ -5156,8 +4935,8 @@
     "subtype": "vlm",
     "vision_encoder_gb": 0.35,
     "notes": "Liquid vision-language model. Measured official GGUF totals include the 378,996,032-byte BF16 vision projector: Q4_K_M 1,478,623,840 bytes, Q8_0 2,225,234,528 bytes, BF16 3,845,622,368 bytes, converted to GiB. The vendor text config specifies 128,000 tokens (125 Ki tokens), despite the prose 128K label. Text and image inputs; memory includes the complete encoder. Runtime memory and speed remain estimates.",
-    "hf_downloads": 29830,
-    "hf_likes": 306
+    "hf_downloads": 29531,
+    "hf_likes": 293
   },
   {
     "id": "lfm3-omni-2b",
@@ -5192,8 +4971,8 @@
       "https://ollama.com/library/lfm3-omni:2b"
     ],
     "notes": "Liquid omni model, 2.17B total parameters. Measured official GGUF totals include the full BF16 vision/audio projector (949,841,248 bytes): Q4_K_M 2,049,471,328 bytes, Q8_0 2,796,082,016 bytes, BF16 4,416,469,856 bytes, converted to GiB. The vendor text config specifies 128,000 tokens; the prose card states 32K. This fit estimates text/image use with the complete encoder weights, not measured speech-pipeline peak memory. llama.cpp v0.8.0 or newer supports the model; the vendor requires reasoning off.",
-    "hf_downloads": 27095,
-    "hf_likes": 680
+    "hf_downloads": 25197,
+    "hf_likes": 525
   },
   {
     "id": "inkling-2-mini",
@@ -5227,8 +5006,8 @@
       "https://ollama.com/library/inkling-2-mini"
     ],
     "notes": "Thinking Machines MoE with looped layers (12 of 24 layers run three times per token): 26.39B total parameters (safetensors count incl. vision tower), 5.4B active, 128 routed experts with 8 active. Measured sizes in bytes: Q4_K_M 17,478,094,048 and Q8_0 27,820,099,168 from lmstudio-community, BF16 52,226,509,504 from ggml-org, each plus the 641,805,888-byte BF16 mmproj, converted to GiB. The vendor ships native NVFP4 and Ollama pulls that package (20,188,097,271 bytes, summed from the registry manifest), so the Q4_K_M row is a llama.cpp requantization, not the vendor default. Context 1,048,576 tokens per the vendor config. Compute scales with the looped passes, so real tok/s is below a plain 5.4B-active MoE. Apache-2.0.",
-    "hf_downloads": 241735,
-    "hf_likes": 6887
+    "hf_downloads": 300528,
+    "hf_likes": 4085
   },
   {
     "id": "ripple-65b-preview",
@@ -5259,8 +5038,8 @@
       "https://ollama.com/library/ripple-preview"
     ],
     "notes": "Ricursive Intelligence 65B dense model (all parameters active), built for agentic coding; text only. Measured sizes in bytes from AtomicChat/Ripple-65B-Preview-GGUF, converted to GiB: Q4_K_M 38,798,820,576, Q8_0 68,840,113,568 (two shards), BF16 129,572,324,928 (three shards). Ollama default pulls 38,798,821,130 bytes of Q4_K_M, matching the HF file. Context: Ollama and the Ollama card say up to 1M tokens (the config allows 2,097,152; the 1M figure is used here). Uses sliding-window attention on most layers (window 1024, full attention every fifth layer), so KV cache grows slower than a plain dense 65B. Apache-2.0.",
-    "hf_downloads": 19745,
-    "hf_likes": 611
+    "hf_downloads": 20643,
+    "hf_likes": 561
   },
   {
     "id": "mimo-v2.6-distill-qwen-9b",
@@ -5293,7 +5072,7 @@
       "https://ollama.com/library/mimo-v2.6"
     ],
     "notes": "Xiaomi MiMo 9B for code and agent work, fine-tuned from Qwen3.5-9B on MiMo-generated data; text and image input, thinking and tool use. 9.41B parameters per safetensors (incl. vision tower). Measured sizes in bytes from bartowski GGUF, each plus the 921,704,992-byte bf16 mmproj, converted to GiB: Q4_K_M 5,841,049,120, Q8_0 9,545,979,424, bf16 17,920,693,440. Ollama default (6,550,810,853 bytes, summed from the manifest) is a smaller package than the HF Q4_K_M plus projector. Context 262,144 per config. MIT.",
-    "hf_downloads": 42104,
-    "hf_likes": 721
+    "hf_downloads": 41341,
+    "hf_likes": 709
   }
 ]

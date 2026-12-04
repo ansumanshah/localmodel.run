@@ -292,5 +292,206 @@
       "https://github.com/QwenLM/Qwen-Image"
     ],
     "notes": "20B MMDiT with a 7B Qwen2.5-VL text encoder. The encoder is offloaded after prompt-encoding, so the Q4_K_M GGUF backbone (13.1GB) sustains ~14GB during denoising, validated on a 16GB RTX A4000. Full bf16 with the encoder resident is ~57GB (multi-GPU). Nunchaku SVDQuant 4-bit can offload to ~3GB VRAM, slowly. Apache-2.0. Sources: Qwen-Image HF card, city96 Qwen-Image GGUF, ComfyUI Qwen-Image tutorial, sandner.art GGUF benchmark."
+  },
+  {
+    "id": "flux-2-klein-4b",
+    "name": "FLUX.2 [klein] 4B",
+    "family": "flux",
+    "params_b": 3.88,
+    "is_moe": false,
+    "active_params_b": null,
+    "q4_k_m_gb": null,
+    "q8_0_gb": null,
+    "fp16_gb": null,
+    "min_ram_q4_gb": null,
+    "default_context_k": null,
+    "ollama_tag": null,
+    "release": "2026-01",
+    "pulls": null,
+    "pulls_text": null,
+    "license": "Apache-2.0",
+    "commercial_use": "yes",
+    "license_note": "The 4B klein checkpoints are Apache-2.0; the 9B klein variants use a non-commercial license.",
+    "modality": "image",
+    "hf_id": "black-forest-labs/FLUX.2-klein-4B",
+    "image": {
+      "arch": "dit",
+      "backbone_params_b": 3.88,
+      "backbone_gb": {
+        "fp16": 7.75,
+        "fp8": 4.07,
+        "q8": 4.3,
+        "q4": 2.6,
+        "q2": 1.83
+      },
+      "components": [
+        {
+          "name": "Qwen3-4B text encoder",
+          "fp16_gb": 8.05,
+          "offloaded": false
+        }
+      ],
+      "vae_gb": 0.17,
+      "native_resolution": "1024×1024",
+      "steps": "4",
+      "recommended": {
+        "gb": 8.4,
+        "quant": "fp8",
+        "source": "https://docs.comfy.org/tutorials/flux/flux-2-klein"
+      },
+      "no_offload_gb": 16,
+      "offload_floor_gb": null,
+      "device_classes": [
+        "mac",
+        "nvidia",
+        "amd"
+      ],
+      "tools": [
+        "ComfyUI",
+        "diffusers"
+      ]
+    },
+    "sources": [
+      "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8",
+      "https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF",
+      "https://docs.comfy.org/tutorials/flux/flux-2-klein"
+    ],
+    "notes": "Step-distilled 4B FLUX.2 model (3.88B transformer parameters by safetensors header) with a Qwen3-4B text encoder. Measured file sizes: bf16 transformer 7.75GB, official BFL fp8 4.07GB, Unsloth GGUF Q8_0 4.30GB, Q4_K_M 2.60GB, Q2_K 1.83GB; the bf16 text encoder is 8.05GB and the VAE 0.17GB. The ComfyUI guide reports 8.4GB VRAM with the fp8 transformer, used as the anchor. Everything in bf16 is about 16GB. BFL's card says ~13GB and names the 12GB RTX 4070, so treat that line loosely. Apache-2.0. Sources: BFL card, BFL fp8 repo, Unsloth GGUF, ComfyUI FLUX.2 klein guide."
+  },
+  {
+    "id": "z-image-turbo",
+    "name": "Z-Image-Turbo",
+    "family": "z-image",
+    "params_b": 6.16,
+    "is_moe": false,
+    "active_params_b": null,
+    "q4_k_m_gb": null,
+    "q8_0_gb": null,
+    "fp16_gb": null,
+    "min_ram_q4_gb": null,
+    "default_context_k": null,
+    "ollama_tag": null,
+    "release": "2025-11",
+    "pulls": null,
+    "pulls_text": null,
+    "license": "Apache-2.0",
+    "commercial_use": "yes",
+    "license_note": null,
+    "modality": "image",
+    "hf_id": "Tongyi-MAI/Z-Image-Turbo",
+    "image": {
+      "arch": "dit",
+      "backbone_params_b": 6.16,
+      "backbone_gb": {
+        "fp16": 12.31,
+        "q8": 7.22,
+        "q4": 3.85,
+        "q2": 2.31
+      },
+      "components": [
+        {
+          "name": "Qwen3-4B text encoder",
+          "fp16_gb": 8.05,
+          "offloaded": true
+        }
+      ],
+      "vae_gb": 0.17,
+      "native_resolution": "1024×1024",
+      "steps": "8-9",
+      "recommended": {
+        "gb": 5,
+        "quant": "Q4_K_M GGUF",
+        "source": "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF",
+        "synthesis": true
+      },
+      "no_offload_gb": 21,
+      "offload_floor_gb": 4,
+      "device_classes": [
+        "mac",
+        "nvidia",
+        "amd"
+      ],
+      "tools": [
+        "ComfyUI",
+        "diffusers",
+        "stable-diffusion.cpp"
+      ]
+    },
+    "sources": [
+      "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "https://huggingface.co/unsloth/Z-Image-Turbo-GGUF",
+      "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
+      "https://docs.comfy.org/tutorials/image/z-image/z-image-turbo",
+      "https://github.com/leejet/stable-diffusion.cpp/wiki/How-to-Use-Z%E2%80%90Image-on-a-GPU-with-Only-4GB-VRAM"
+    ],
+    "notes": "Distilled 6.16B single-stream DiT from Tongyi-MAI, 8 NFEs. The official transformer is stored in fp32 (24.62GB); the bf16 conversion is 12.31GB, and Unsloth GGUF Q8_0 is 7.22GB, Q4_K_M 3.85GB, Q2_K 2.31GB. Qwen3-4B text encoder 8.05GB bf16, VAE 0.17GB. No published peak for a quantized run, so the ~5GB anchor is synthesis: Q4_K_M backbone plus VAE plus activations, with the text encoder offloaded after prompt encoding. The vendor and ComfyUI both say it fits in 16GB at bf16; all bf16 weights resident is about 21GB. stable-diffusion.cpp documents a 4GB GPU run with Q3/Q4 weights and CPU offload. Apache-2.0. Sources: Tongyi-MAI card, Unsloth GGUF, Comfy-Org repackage, ComfyUI guide, stable-diffusion.cpp wiki."
+  },
+  {
+    "id": "qwen-image-2-1",
+    "name": "Qwen-Image 2.1",
+    "family": "qwen-image",
+    "params_b": 7.12,
+    "is_moe": false,
+    "active_params_b": null,
+    "q4_k_m_gb": null,
+    "q8_0_gb": null,
+    "fp16_gb": null,
+    "min_ram_q4_gb": null,
+    "default_context_k": null,
+    "ollama_tag": null,
+    "release": "2026-09",
+    "pulls": null,
+    "pulls_text": null,
+    "license": "Qwen Research License",
+    "commercial_use": "no",
+    "license_note": "Non-commercial use only; commercial use needs a separate license from Qwen.",
+    "modality": "image",
+    "hf_id": "Qwen/Qwen-Image-2.1",
+    "image": {
+      "arch": "dit",
+      "backbone_params_b": 7.12,
+      "backbone_gb": {
+        "fp16": 14.23,
+        "q8": 7.64,
+        "q4": 4.2,
+        "q2": 2.47
+      },
+      "components": [
+        {
+          "name": "Qwen3-VL 8B text encoder",
+          "fp16_gb": 17.53,
+          "q4_gb": 5.03,
+          "offloaded": true
+        }
+      ],
+      "vae_gb": 1.35,
+      "native_resolution": "2048×2048",
+      "steps": "25-40",
+      "recommended": {
+        "gb": 9.1,
+        "quant": "Q4_K_M GGUF",
+        "source": "https://unsloth.ai/docs/models/qwen-image-2.1"
+      },
+      "no_offload_gb": 34,
+      "offload_floor_gb": null,
+      "device_classes": [
+        "mac",
+        "nvidia",
+        "amd"
+      ],
+      "tools": [
+        "ComfyUI",
+        "diffusers",
+        "stable-diffusion.cpp"
+      ]
+    },
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE",
+      "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
+      "https://unsloth.ai/docs/models/qwen-image-2.1"
+    ],
+    "notes": "7.12B single-stream DiT (down from the 20B MMDiT of Qwen-Image) with a Qwen3-VL 8B text encoder. Measured: bf16 transformer 14.23GB, Unsloth GGUF Q8_0 7.64GB, Q4_K_M 4.20GB, Q2_K 2.47GB; text encoder 17.53GB bf16 or 5.03GB as Q4_K_M GGUF; the VAE ships in fp32 at 1.35GB. Unsloth measured 9.1GB VRAM with stable-diffusion.cpp running the Q4_K_M backbone with its text encoder and VAE at 1024x1024 (10.2GB when editing), used as the anchor. That is below the summed Q4 weights, so the encoder is likely not resident during denoising. All bf16 weights resident is about 34GB. Research license, non-commercial only. Sources: Qwen card and LICENSE, Unsloth GGUF and guide."
   }
 ]

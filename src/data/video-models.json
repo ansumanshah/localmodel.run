@@ -534,5 +534,77 @@
       "https://huggingface.co/docs/diffusers/using-diffusers/svd"
     ],
     "notes": "Stability's image-to-video model (~1.5B UNet): you feed it a still image, not a text prompt. The distributed svd_xt.safetensors is a single 9.56GB checkpoint that bundles the UNet, the temporal VAE and the CLIP image encoder, so its file size is larger than the UNet parameter count alone implies. With model CPU offload, feed-forward chunking and a small decode chunk size, the diffusers docs put it under 8GB for 25 frames at 1024x576; a straightforward run is ~14-22GB. There is no text encoder (it conditions on CLIP image embeddings). Community License: non-commercial by default, commercial needs Stability approval. Sources: Stability card, diffusers SVD guide."
+  },
+  {
+    "id": "ltx-2-5",
+    "name": "LTX-2.5 (22B)",
+    "family": "ltx-video",
+    "params_b": 22,
+    "is_moe": false,
+    "active_params_b": null,
+    "q4_k_m_gb": null,
+    "q8_0_gb": null,
+    "fp16_gb": null,
+    "min_ram_q4_gb": null,
+    "default_context_k": null,
+    "ollama_tag": null,
+    "release": "2026-07",
+    "pulls": null,
+    "pulls_text": null,
+    "license": "LTX-2.x Community License",
+    "commercial_use": "conditional",
+    "license_note": "Free, including commercial use, for entities under $10M annual revenue (counted with affiliates); larger entities need a paid commercial agreement.",
+    "modality": "video",
+    "hf_id": "Lightricks/LTX-2.5",
+    "video": {
+      "arch": "dit",
+      "backbone_params_b": 21,
+      "backbone_gb": {
+        "fp16": 42.02,
+        "q8": 22.78,
+        "q4": 13.58,
+        "q2": 8.46
+      },
+      "components": [
+        {
+          "name": "Gemma 4 12B text encoder",
+          "fp16_gb": 26.26,
+          "offloaded": true
+        },
+        {
+          "name": "Audio VAE",
+          "fp16_gb": 0.36,
+          "offloaded": false
+        }
+      ],
+      "vae_gb": 1.47,
+      "default_resolution": "1280×704",
+      "default_frames": 121,
+      "default_seconds": 5,
+      "recommended": {
+        "gb": 24.6,
+        "quant": "Q4_K_M GGUF (low VRAM)",
+        "source": "https://unsloth.ai/docs/models/ltx-2.5"
+      },
+      "no_offload_gb": 48.9,
+      "offload_floor_gb": null,
+      "device_classes": [
+        "mac",
+        "nvidia",
+        "amd"
+      ],
+      "tools": [
+        "ComfyUI (ComfyUI-GGUF)",
+        "Unsloth Studio",
+        "ltx-pipelines"
+      ]
+    },
+    "sources": [
+      "https://huggingface.co/Lightricks/LTX-2.5",
+      "https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x",
+      "https://huggingface.co/unsloth/LTX-2.5-GGUF",
+      "https://unsloth.ai/docs/models/ltx-2.5"
+    ],
+    "notes": "Lightricks' joint audio and video DiT, sold as 22B (the GGUF header counts 21.0B). Measured: bf16 transformer 42.02GB, Unsloth GGUF Q8_0 22.78GB, Q4_K_M 13.58GB, Q2_K 8.46GB; Gemma 4 12B text encoder 26.26GB bf16; video VAE 1.47GB, audio VAE 0.36GB. Unsloth measured a 24.6GB VRAM peak (44.3GB system RAM) for Q4_K_M in low-VRAM mode, used as the anchor, and 48.9GB with everything resident. The HF repo is gated; the release month is the repo creation date. Community license: free under $10M annual revenue, paid above. Sources: Lightricks card and license, Unsloth GGUF and guide."
   }
 ]
