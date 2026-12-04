@@ -1,0 +1,22 @@
+---
+import { NOODLE_INSTALL, NOODLE_LAUNCHED, NOODLE_REPO, NOODLE_URL } from "@/lib/noodle";
+---
+
+{NOODLE_LAUNCHED && (
+  <aside aria-label="Noodle for Mac" class="border-b border-border/60">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+      <div class="min-w-0">
+        <div class="font-mono text-[11px] uppercase tracking-widest text-[var(--brand-ink)]">On a Mac? Try Noodle</div>
+        <p class="mt-1 text-sm text-muted-foreground">
+          A free Mac app from the maker of this site. Runs MLX and GGUF models and Docker containers, about 7 MB idle.
+          <code class="font-mono text-xs text-foreground">noodle model run qwen3.5-4b</code>
+        </p>
+        <code class="mt-1 block break-all font-mono text-xs text-muted-foreground">{NOODLE_INSTALL}</code>
+      </div>
+      <div class="flex shrink-0 gap-2">
+        <a href={NOODLE_URL} rel="noopener" class="btn text-sm">getnoodle.dev</a>
+        <a href={NOODLE_REPO} rel="noopener" class="btn text-sm">Star on GitHub</a>
+      </div>
+    </div>
+  </aside>
+)}

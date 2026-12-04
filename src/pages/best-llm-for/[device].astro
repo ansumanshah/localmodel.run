@@ -1,5 +1,6 @@
 ---
 import Base from "@/layouts/Base.astro";
+import NoodleCallout from "@/components/NoodleCallout.astro";
 import { setupHref } from "@/lib/setup-link";
 import { supportsSetupModel } from "@/lib/setup";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
@@ -381,6 +382,8 @@ const jsonLd = [
         </nav>
       </section>
     )}
+
+    {device.category === "mac" && <NoodleCallout />}
 
     <Sources urls={sources} />
 

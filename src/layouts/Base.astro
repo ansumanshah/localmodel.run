@@ -83,7 +83,9 @@ const gscVerification = import.meta.env.GSC_VERIFICATION;
 // Optional Cloudflare Web Analytics. Cookieless, no consent banner needed. Set
 // CF_BEACON_TOKEN at build time (Cloudflare Pages env) to the Web Analytics site
 // token. Unset = no script emitted. See /privacy.
-const cfBeaconToken = import.meta.env.CF_BEACON_TOKEN;
+// Fallback is the localmodel.run site token (public, ships in every page anyway);
+// zone automatic setup never injected the beacon into these static pages.
+const cfBeaconToken = import.meta.env.CF_BEACON_TOKEN ?? "e921ccdd27444ebe99d6a8c33b1fc359";
 ---
 
 <!doctype html>

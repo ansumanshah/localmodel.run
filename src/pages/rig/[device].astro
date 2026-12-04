@@ -1,5 +1,6 @@
 ---
 import Base from "@/layouts/Base.astro";
+import NoodleCallout from "@/components/NoodleCallout.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import VerdictBadge from "@/components/VerdictBadge.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
@@ -232,6 +233,8 @@ const jsonLd = [
         ))}
       </div>
     </section>
+
+    {device.category === "mac" && <NoodleCallout />}
 
     <p class="mt-8 text-center text-sm text-muted-foreground">
       Want your own? <a href="/" class="text-[var(--brand-ink)] hover:underline">Check your rig on the homepage &rarr;</a>
