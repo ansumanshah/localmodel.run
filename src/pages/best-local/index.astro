@@ -62,6 +62,9 @@ const jsonLd = [
         Text is not the only thing you can run locally. Pick a type to see the models ranked by the
         GPU memory a run uses, with the tools and hardware each needs. Catalog updated {meta.updated}.
       </p>
+      <p class="verdict-text mt-3 max-w-2xl text-pretty">
+        Short answer: the lightest model in each type needs {cats.map((c) => `~${Math.round(c.min * 10) / 10} GB for ${c.title.toLowerCase()}`).join(", ")}. Text models are on <a href="/can-i-run" class="underline">can I run</a>.
+      </p>
     </div>
   </section>
 

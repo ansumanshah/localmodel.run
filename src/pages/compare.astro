@@ -57,6 +57,9 @@ const jsonLd = [
       <strong class="text-foreground">≈</strong> is a tight fit, <strong class="text-foreground">N</strong> needs more memory.
       Computed from the same validated memory math as every can-i-run page.
     </p>
+    <p class="verdict-text mt-3 max-w-2xl">
+      Short answer: {modelRows.length} models by {deviceCols.length} devices, from {deviceCols[0].name} to {deviceCols[deviceCols.length - 1].name}. For one machine see <a href="/best-llm-for" class="underline">best LLM by device</a>; for head-to-heads see <a href="/compare/gemma-4-vs-qwen-3.6" class="underline">Gemma 4 vs Qwen 3.6</a> and <a href="/compare/local-vs-cloud" class="underline">local vs cloud</a>.
+    </p>
 
     <p class="mt-4 text-sm text-muted-foreground">
       Choosing between your hardware and a hosted API? <a href="/compare/local-vs-cloud" class="text-[var(--brand-ink)] underline underline-offset-2">Compare local models with Astra, Claude and Gemini</a>

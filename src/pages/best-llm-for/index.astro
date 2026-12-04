@@ -4,9 +4,11 @@ import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
 import { devices, categoryDevices, CATEGORY_LABEL, meta } from "@/lib/data";
 import { usableGb } from "@/lib/compute";
+import { fitSentence } from "@/lib/hub-answers";
 import { breadcrumbLd, itemListLd, truncate } from "@/lib/seo";
 
 const groups = categoryDevices();
+const answer = fitSentence(["apple-m4-16gb", "nvidia-rtx-3060-12gb", "nvidia-rtx-4090-24gb", "iphone-16-pro"]);
 const path = "/best-llm-for";
 const title = "Best local LLM for your device · localmodel.run";
 const description = truncate(
@@ -33,6 +35,10 @@ const jsonLd = [
       </h1>
       <p class="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground">
         Pick your hardware to get a ranked list of models it can actually run, with the right tool per platform. Catalog updated {meta.updated}.
+      </p>
+
+      <p class="verdict-text mt-4 max-w-2xl text-pretty">
+        Short answer: {answer}. Memory decides the pick; the per-device pages rank every model by fit. By RAM budget instead: <a href="/best-llm-for-ram" class="underline">best LLM by RAM</a>, or see <a href="/leaderboard" class="underline">the leaderboard</a>.
       </p>
 
       <div class="wire mt-6 max-w-xs" aria-hidden="true"></div>

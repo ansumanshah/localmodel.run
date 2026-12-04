@@ -44,6 +44,9 @@ const jsonLd = [
       <p class="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground stagger" style="--delay:130ms">
         {allModels.length} local AI models across text, image, video and audio, each validated against vendor specs, HuggingFace and tool benchmarks ({meta.updated}). Pick one to see its requirements and which of {devices.length} devices can run it.
       </p>
+      <p class="verdict-text mt-4 max-w-2xl text-pretty">
+        Short answer: a model fits when its Q4_K_M file plus context cache is under your usable memory, about 66% of unified RAM on a Mac under 64 GB. Check your hardware on <a href="/best-llm-for" class="underline">best LLM by device</a>, your memory on <a href="/best-llm-for-ram" class="underline">best LLM by RAM</a>, or run the <a href="/calculator" class="underline">calculator</a>.
+      </p>
       <div class="wire mt-6" aria-hidden="true"></div>
       <dl class="stat-grid mt-4 stagger" style="--delay:200ms">
         <div class="stat"><dt class="stat-label">Text LLMs</dt><dd class="stat-val">{models.length}</dd></div>
