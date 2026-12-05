@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { models, devices } from "@/lib/data";
 import { canRun } from "@/lib/compute";
-import { badgeSvg, badgeContent } from "@/lib/badge";
+import { badgeSvg, badgeContent, hasBadge } from "@/lib/badge";
 
 // One badge per text model x device that runs (verdict not "no"). Nobody embeds a
 // "won't run" badge, and building all pairs pushed dist past Cloudflare Pages'
@@ -9,7 +9,7 @@ import { badgeSvg, badgeContent } from "@/lib/badge";
 // (compute-mm) and are intentionally excluded from the badge for now.
 export function getStaticPaths() {
   return models.flatMap((m) =>
-    devices.filter((d) => canRun(m, d).verdict !== "no").map((d) => ({ params: { model: m.id, device: d.id } })),
+    devices.filter((d) => hasBadge(d.id) && canRun(m, d).verdict !== "no").map((d) => ({ params: { model: m.id, device: d.id } })),
   );
 }
 
