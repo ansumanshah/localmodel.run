@@ -155,7 +155,7 @@ SPEED_LABEL = {"fast": "fast", "ok": "usable", "slow": "slow", "none": "n/a"}
 # cluster by family then ascend by size; devices cluster by category
 # (Apple / GPU / phone / laptop) then ascend by memory. The names already carry
 # the family/device, so sorting alone reads as grouped in a flat dropdown.
-_CAT_ORDER = {"mac": 0, "gpu": 1, "amd": 1, "iphone": 2, "android": 3, "laptop": 4}
+_CAT_ORDER = {"mac": 0, "nvidia": 1, "amd": 1, "intel": 1, "iphone": 2, "android": 3, "laptop": 4}
 _MODELS_SORTED = sorted(MODELS, key=lambda m: (m.get("family", "").lower(), m["params_b"]))
 _DEVICES_SORTED = sorted(
     DEVICES, key=lambda d: (_CAT_ORDER.get(d.get("category", ""), 9), d["memory_gb"])
