@@ -22,9 +22,9 @@ specs, statically rendered as one page per model, per device, and per
 
 ## Modalities
 
-195 local models across four modalities, each with its own sourced memory model:
+182 local models across four modalities, each with its own sourced memory model:
 
-- **Text LLMs** (157): Llama, Qwen, DeepSeek, Gemma, Mistral, Phi, GLM, Kimi, and more. Memory = weights at the chosen quant + KV cache + runtime overhead.
+- **Text LLMs** (144): Llama, Qwen, DeepSeek, Gemma, Mistral, Phi, GLM, Kimi, and more. Memory = weights at the chosen quant + KV cache + runtime overhead.
 - **Image generation** (9): FLUX.2 klein, FLUX.1 dev/schnell, Z-Image Turbo, Qwen-Image 2.1, SDXL, SD 3.5 Large, Stable Diffusion 1.5, Qwen-Image.
 - **Video generation** (12): Wan 2.1/2.2, LTX-2.5, LTX-Video, CogVideoX, HunyuanVideo, Mochi 1, Stable Video Diffusion.
 - **Audio and voice** (17): Whisper, Qwen3-ASR, Parakeet (STT), Kokoro, Qwen3-TTS, VoxCPM2, Bark, Dia, Orpheus (TTS), ACE-Step 1.5, MusicGen, Stable Audio (music).
@@ -39,7 +39,7 @@ whether they run on CPU.
 
 ## Open dataset
 
-The catalog is a standalone dataset, not just page content: 195 local models (157 text
+The catalog is a standalone dataset, not just page content: 182 local models (144 text
 LLMs with measured GGUF quant sizes, 9 image, 12 video, 17 audio) across 53
 devices, plus 54 in-browser WebGPU/WASM models with per-variant measured
 download bytes. Every row carries a `sources[]` array pointing at the primary
