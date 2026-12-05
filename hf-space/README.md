@@ -17,7 +17,7 @@ This one answers for your **actual device** — Mac (unified memory), PC, iPhone
 discrete GPU — using **measured GGUF file sizes** where they exist, and shows **which quant fits
 that device**, not a single generic number.
 
-Pick a **model** (Llama, Qwen, DeepSeek, Gemma, Mistral, Phi, GLM, Kimi, and more) and a **device**:
+Pick a **model** (Llama, Qwen, Qwen4, DeepSeek, Gemma, Mistral, Phi, GLM, Kimi, and more) and a **device**:
 
 - A clear **yes / tight / no** verdict at the Q4_K_M baseline
 - The two numbers that decide it: **needed GB vs. usable GB** on that device
@@ -41,14 +41,14 @@ total = weights_gb + kv_cache_gb + 0.8 GB overhead
 
 This is a faithful Python port of [`compute.ts`](https://github.com/ansumanshah/localmodel.run) — same constants, same formulas, same thresholds.
 
-> The `models.json` and `devices.json` bundled with this Space are a snapshot of the main catalog, refreshed with `scripts/sync-hf-space.mjs`. The live site is always current.
+> The `models.json` and `devices.json` bundled with this Space are a snapshot of the main catalog, refreshed with `scripts/sync-hf-space.mjs`. Current snapshot: 144 text models and 64 devices (every Apple silicon chip from M1 to M6 and M5 Ultra, plus GPUs, phones and DGX Spark), synced December 2026. The live site is always current.
 
 ## Full directory
 
 Browse the full, growing catalog at **[localmodel.run](https://localmodel.run)**:
 
-- [Model pages](https://localmodel.run/models) with memory breakdown + context-length speed curve
-- [Device pages](https://localmodel.run/devices) with all models ranked by fit
+- [Model pages](https://localmodel.run/can-i-run) with memory breakdown + context-length speed curve
+- [Device pages](https://localmodel.run/best-llm-for) with all models ranked by fit
 - [/compare](https://localmodel.run/compare) — full matrix
-- [/best-llm-for-ram](https://localmodel.run/best-llm-for-ram/16) — top models by RAM budget
+- [/best-llm-for-ram](https://localmodel.run/best-llm-for-ram/16gb) — top models by RAM budget
 - [/leaderboard](https://localmodel.run/leaderboard) — ranked by Aider / BFCL / LMArena Elo with hardware fit

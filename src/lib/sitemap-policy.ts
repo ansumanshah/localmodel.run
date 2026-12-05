@@ -72,6 +72,8 @@ const topModels = new Set(
     .slice(0, MODEL_PAGES)
     .map((m) => m.id),
 );
+// New releases with no download history yet: index them while the query is fresh.
+for (const id of ["qwen4-35b-a3b"]) topModels.add(id);
 // /model/<id> pages that had impressions stay indexable too.
 for (const p of IMPRESSIONS) if (p.startsWith("/model/")) topModels.add(p.slice(7));
 

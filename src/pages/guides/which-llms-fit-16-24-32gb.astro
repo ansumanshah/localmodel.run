@@ -6,6 +6,7 @@ import Sources from "@/components/Sources.astro";
 import { models, meta, dedupeSources } from "@/lib/data";
 import { canRun, estimateMemory } from "@/lib/compute";
 import { interpretationsFor, TYPE_LABEL } from "@/lib/budgets";
+import { macPick } from "@/lib/mac-picks";
 import { breadcrumbLd, faqLd, techArticleLd, truncate, type FaqItem } from "@/lib/seo";
 import type { ModelRow } from "@/data/types";
 
@@ -22,7 +23,11 @@ const tiers = SIZES.map((size) => {
     const results = models
       .map((model) => ({ model, run: canRun(model, interp.device) }))
       .filter((r) => r.run.verdict === "yes" || r.run.verdict === "tight");
-    const ranked = [...results].sort((a, b) => eloOrPulls(b.model) - eloOrPulls(a.model));
+    // On a Mac, lead with the tier pick Mac apps default to (src/lib/mac-picks.ts).
+    const pick = interp.device.category === "mac" ? macPick(size) : null;
+    const ranked = [...results].sort(
+      (a, b) => Number(b.model.id === pick) - Number(a.model.id === pick) || eloOrPulls(b.model) - eloOrPulls(a.model),
+    );
     const biggest = [...results].sort((a, b) => b.model.params_b - a.model.params_b)[0];
     const q8Count = results.filter(
       (r) => estimateMemory(r.model, "q8_0", 4).totalGb <= interp.usable,

@@ -4,6 +4,8 @@
 // (ChatGPT Search + Copilot read the Bing index, so this is the fastest path
 // to AI-engine discovery.) Google does not consume IndexNow; it relies on the
 // sitemap + GSC. Run: `bun run indexnow` (or `node scripts/indexnow.mjs`).
+// `--dry-run` prints the URL list without sending; paths given as arguments
+// (e.g. `/model/qwen4-35b-a3b`) submit only those pages.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 const HOST = "localmodel.run";
@@ -21,8 +23,14 @@ async function fetchLocs(url) {
   return extractLocs(await res.text());
 }
 
+const args = process.argv.slice(2);
+const dryRun = args.includes("--dry-run");
+const only = args.filter((a) => !a.startsWith("--"));
+
 let all = [];
-if (existsSync("dist/sitemap-index.xml")) {
+if (only.length) {
+  all = only.map((p) => new URL(p, `https://${HOST}`).href);
+} else if (existsSync("dist/sitemap-index.xml")) {
   const files = readdirSync("dist").filter((f) => /^sitemap-\d+\.xml$/.test(f));
   all = files.flatMap((f) => extractLocs(readFileSync(`dist/${f}`, "utf8")));
   console.log(`Read ${all.length} URLs from ${files.length} local dist/ sitemap(s).`);
@@ -37,6 +45,11 @@ if (existsSync("dist/sitemap-index.xml")) {
   for (const child of children) all.push(...(await fetchLocs(child)));
 }
 const urls = [...new Set(all)].filter((u) => u.startsWith(`https://${HOST}`));
+if (dryRun) {
+  console.log(urls.join("\n"));
+  console.log(`${urls.length} URLs (dry run, nothing sent).`);
+  process.exit(0);
+}
 console.log(`Submitting ${urls.length} URLs to IndexNow…`);
 
 // IndexNow accepts up to 10,000 URLs per request.

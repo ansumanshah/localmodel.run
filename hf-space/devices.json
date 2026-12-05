@@ -48,7 +48,7 @@
     "memory_gb": 18,
     "memory_type": "unified",
     "usable_memory_gb": 12,
-    "bandwidth_gbs": 100,
+    "bandwidth_gbs": 150,
     "msrp_usd": 1299,
     "tdp_w": 70,
     "best_runtime": "Ollama (llama.cpp Metal backend) / MLX",
@@ -60,7 +60,7 @@
       "https://www.apple.com/newsroom/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/",
       "https://support.apple.com/en-us/109513"
     ],
-    "notes": "Base M3 Pro config in MacBook Pro 14/16-inch 2023. recommendedMaxWorkingSetSize ~66% for <64GB = ~12GB. Fits 13B models at Q4_K_M, 7B with headroom."
+    "notes": "Base M3 Pro config in MacBook Pro 14/16-inch 2023. recommendedMaxWorkingSetSize ~66% for <64GB = ~12GB. Fits 13B models at Q4_K_M, 7B with headroom. Apple tech specs list 150GB/s for M3 Pro (the base M3 is 100GB/s)."
   },
   {
     "id": "apple-m4-16gb",
@@ -972,10 +972,11 @@
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
       "https://www.apple.com/mac-studio/specs/",
+      "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
       "https://www.apple.com/bw/newsroom/2026/08/apple-introduces-mac-studio-with-m5-max-and-m5-ultra/",
       "https://daringfireball.net/2026/08/configurations_and_pricing_for_new_mac_minis_and_mac_studios"
     ],
-    "notes": "Mac Studio M5 Ultra (30-core CPU, 64-core GPU), 256GB unified memory. Apple lists 1.2TB/s bandwidth (1200 GB/s used here) and 480W maximum continuous power for the whole machine. 75% rule at >=64GB = ~192GB usable. Price is the full configuration: $5,499 M5 Ultra start (96GB, 1TB; Apple press release, 2026-08-25) plus the $4,000 256GB upgrade (Daring Fireball's configurator table); the 256GB upgrade price is not on Apple's own pages. Shipped 2026-09-22. A 512GB config was announced for late October. Runs 405B-class dense models at Q4 and 235B-class MoE at Q8."
+    "notes": "Mac Studio M5 Ultra, 256GB unified memory (Apple's specs: 256GB and 512GB need the 36-core CPU, 80-core GPU M5 Ultra). Apple lists 1.2TB/s bandwidth (1200 GB/s used here) and 480W maximum continuous power for the whole machine. 75% rule at >=64GB = ~192GB usable. Price is the full configuration: $5,499 M5 Ultra start (96GB, 1TB; Apple press release, 2026-08-25) plus the $4,000 256GB upgrade (Daring Fireball's configurator table); the 256GB upgrade price is not on Apple's own pages. Shipped 2026-09-22. The 512GB config is listed separately (apple-m5-ultra-512gb). Runs 405B-class dense models at Q4 and 235B-class MoE at Q8."
   },
   {
     "id": "apple-m5-pro-mac-mini-64gb",
@@ -1028,5 +1029,185 @@
       "https://hothardware.com/news/intel-arc-pro-b70-b65-cards-debut"
     ],
     "notes": "Xe2 'Big Battlemage' workstation card, launched 2026-03-25: 32GB GDDR6 on a 256-bit bus, 608 GB/s (Intel spec page). 230W is Intel's reference-card TBP; partner cards range 160-290W. $949 is the launch price for Intel's reference card (HotHardware; not on Intel's spec page). ~1GB reserved = ~31GB usable. The cheapest 32GB GPU; Intel's SYCL/OpenVINO paths are less mature than CUDA."
+  },
+  {
+    "id": "apple-m1-pro-32gb",
+    "name": "Apple M1 Pro (32GB)",
+    "category": "mac",
+    "memory_gb": 32,
+    "memory_type": "unified",
+    "usable_memory_gb": 21,
+    "bandwidth_gbs": 200,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/",
+      "https://developer.apple.com/forums/thread/732035"
+    ],
+    "notes": "Top M1 Pro config (MacBook Pro 14/16-inch, 2021). Apple: up to 200GB/s and up to 32GB. recommendedMaxWorkingSetSize ~66% for <64GB = ~21GB usable. Fits 27B-32B dense models at Q4_K_M with short context. Price not listed: no longer sold new."
+  },
+  {
+    "id": "apple-m1-max-64gb",
+    "name": "Apple M1 Max (64GB)",
+    "category": "mac",
+    "memory_gb": 64,
+    "memory_type": "unified",
+    "usable_memory_gb": 48,
+    "bandwidth_gbs": 400,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/",
+      "https://developer.apple.com/forums/thread/732035"
+    ],
+    "notes": "Top M1 Max config (MacBook Pro 2021, Mac Studio 2022). Apple: up to 400GB/s and up to 64GB. 75% rule at >=64GB = ~48GB usable. Fits 70B at Q4_K_M only with short context. Price not listed: no longer sold new."
+  },
+  {
+    "id": "apple-m1-ultra-128gb",
+    "name": "Apple M1 Ultra (128GB)",
+    "category": "mac",
+    "memory_gb": 128,
+    "memory_type": "unified",
+    "usable_memory_gb": 96,
+    "bandwidth_gbs": 800,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://www.apple.com/newsroom/2022/03/apple-unveils-m1-ultra-the-worlds-most-powerful-chip-for-a-personal-computer/",
+      "https://stencel.io/posts/apple-silicon-limitations-with-usage-on-local-llm%20.html"
+    ],
+    "notes": "Top M1 Ultra config (Mac Studio 2022). Apple: 800GB/s and up to 128GB. 75% rule at >=64GB = ~96GB usable (stencel.io measured this on a 128GB M1 Ultra). Price not listed: no longer sold new."
+  },
+  {
+    "id": "apple-m2-pro-32gb",
+    "name": "Apple M2 Pro (32GB)",
+    "category": "mac",
+    "memory_gb": 32,
+    "memory_type": "unified",
+    "usable_memory_gb": 21,
+    "bandwidth_gbs": 200,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/",
+      "https://developer.apple.com/forums/thread/732035"
+    ],
+    "notes": "Top M2 Pro config (MacBook Pro 2023, Mac mini 2023). Apple: 200GB/s and up to 32GB. recommendedMaxWorkingSetSize ~66% for <64GB = ~21GB usable. Price not listed: no longer sold new."
+  },
+  {
+    "id": "apple-m2-max-96gb",
+    "name": "Apple M2 Max (96GB)",
+    "category": "mac",
+    "memory_gb": 96,
+    "memory_type": "unified",
+    "usable_memory_gb": 72,
+    "bandwidth_gbs": 400,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/",
+      "https://developer.apple.com/forums/thread/732035"
+    ],
+    "notes": "Top M2 Max config (MacBook Pro 2023, Mac Studio 2023). Apple: 400GB/s and up to 96GB. 75% rule at >=64GB = ~72GB usable. Fits 70B at Q4_K_M with room for context. Price not listed: no longer sold new."
+  },
+  {
+    "id": "apple-m2-ultra-192gb",
+    "name": "Apple M2 Ultra (192GB)",
+    "category": "mac",
+    "memory_gb": 192,
+    "memory_type": "unified",
+    "usable_memory_gb": 144,
+    "bandwidth_gbs": 800,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://www.apple.com/newsroom/2023/06/apple-introduces-m2-ultra/",
+      "https://developer.apple.com/forums/thread/732035"
+    ],
+    "notes": "Top M2 Ultra config (Mac Studio and Mac Pro 2023). Apple: 800GB/s and up to 192GB. 75% rule at >=64GB = ~144GB usable. Price not listed: no longer sold new."
+  },
+  {
+    "id": "apple-m3-24gb",
+    "name": "Apple M3 (24GB)",
+    "category": "mac",
+    "memory_gb": 24,
+    "memory_type": "unified",
+    "usable_memory_gb": 16,
+    "bandwidth_gbs": 100,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://support.apple.com/en-us/117735",
+      "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/",
+      "https://developer.apple.com/forums/thread/732035"
+    ],
+    "notes": "Top base M3 config (MacBook Pro 14-inch 2023, MacBook Air 2024). Apple tech specs: 100GB/s, 8GB or 16GB configurable to 24GB. recommendedMaxWorkingSetSize ~66% for <64GB = ~16GB usable. Price not listed: no longer sold new."
+  },
+  {
+    "id": "apple-m3-max-128gb",
+    "name": "Apple M3 Max (128GB)",
+    "category": "mac",
+    "memory_gb": 128,
+    "memory_type": "unified",
+    "usable_memory_gb": 96,
+    "bandwidth_gbs": 400,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://support.apple.com/en-us/117737",
+      "https://support.apple.com/en-us/117736",
+      "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/"
+    ],
+    "notes": "M3 Max with 16-core CPU and 40-core GPU, 128GB (MacBook Pro 2023). Apple tech specs: 400GB/s for this chip; the 14-core CPU M3 Max is 300GB/s and tops out at 96GB. 75% rule at >=64GB = ~96GB usable. Price not listed: no longer sold new."
+  },
+  {
+    "id": "apple-m6-16gb",
+    "name": "Apple M6 (16GB)",
+    "category": "mac",
+    "memory_gb": 16,
+    "memory_type": "unified",
+    "usable_memory_gb": 10.5,
+    "bandwidth_gbs": 153,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://www.apple.com/mac-mini/specs/",
+      "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
+      "https://developer.apple.com/forums/thread/732035"
+    ],
+    "notes": "Base Mac mini with M6 (2026), 12-core CPU, 12-core GPU. Apple's Mac mini tech specs list 153GB/s with 16GB and 170GB/s once configured to 24GB or 32GB. recommendedMaxWorkingSetSize ~66% for <64GB = ~10.5GB usable. Price not on Apple's spec or press pages, so not listed."
+  },
+  {
+    "id": "apple-m6-32gb",
+    "name": "Apple M6 (32GB)",
+    "category": "mac",
+    "memory_gb": 32,
+    "memory_type": "unified",
+    "usable_memory_gb": 21,
+    "bandwidth_gbs": 170,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://www.apple.com/mac-mini/specs/",
+      "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
+      "https://developer.apple.com/forums/thread/732035"
+    ],
+    "notes": "Mac mini with M6 (2026) at its 32GB maximum. Apple: up to 32GB and 170GB/s (the 24GB and 32GB configs get 170GB/s; 16GB gets 153GB/s). recommendedMaxWorkingSetSize ~66% for <64GB = ~21GB usable. Price not on Apple's spec or press pages, so not listed."
+  },
+  {
+    "id": "apple-m5-ultra-512gb",
+    "name": "Apple M5 Ultra (512GB)",
+    "category": "mac",
+    "memory_gb": 512,
+    "memory_type": "unified",
+    "usable_memory_gb": 384,
+    "bandwidth_gbs": 1200,
+    "msrp_usd": null,
+    "best_runtime": "MLX direct / Ollama (MLX backend)",
+    "sources": [
+      "https://www.apple.com/mac-studio/specs/",
+      "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/"
+    ],
+    "notes": "Mac Studio M5 Ultra at its 512GB maximum. Apple's Mac Studio specs: 256GB and 512GB need the 36-core CPU, 80-core GPU M5 Ultra; 1.2TB/s (1200 GB/s used here). 75% rule at >=64GB = ~384GB usable. Price not on Apple's spec or press pages, so not listed."
   }
 ]
