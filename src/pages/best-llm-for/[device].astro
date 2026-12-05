@@ -16,6 +16,7 @@ import {
   dedupeSources,
   meta,
 } from "@/lib/data";
+import { macPick, MAC_PICK_SOURCES } from "@/lib/mac-picks";
 import { canRun, estimateMemory, usableGb, QUANT_LABEL } from "@/lib/compute";
 import {
   breadcrumbLd,
@@ -48,7 +49,10 @@ const tightCount = ranked.filter((r) => r.result.verdict === "tight").length;
 const noCount = notFitting.length;
 // Prefer a recorded Arena score among comfortable fits; coverage is partial.
 // Fall back to the existing size-ordered list when no scored fit is available.
+// Macs suggest the tier pick Mac apps default to (src/lib/mac-picks.ts) when it fits.
+const macPickId = device.category === "mac" ? macPick(device.memory_gb) : null;
 const topPick =
+  fitting.find((r) => r.model.id === macPickId) ??
   [...fitting]
     .filter((r) => r.result.verdict === "yes" && r.model.arena_elo != null)
     .sort((a, b) => (b.model.arena_elo ?? 0) - (a.model.arena_elo ?? 0))[0] ??
@@ -109,7 +113,7 @@ const faqs: FaqItem[] = [
   },
 ];
 
-const sources = dedupeSources(device.sources, tool?.sources ?? [], topPick?.model.sources ?? [], ...selection.map((row) => row.model.sources));
+const sources = dedupeSources(device.sources, macPickId ? MAC_PICK_SOURCES : [], tool?.sources ?? [], topPick?.model.sources ?? [], ...selection.map((row) => row.model.sources));
 const jsonLd = [
   breadcrumbLd(
     [

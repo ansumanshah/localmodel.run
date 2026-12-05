@@ -4268,9 +4268,13 @@
       "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF",
       "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-      "https://ollama.com/library/qwen4/tags"
+      "https://ollama.com/library/qwen4/tags",
+      "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/main/engram",
+      "https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit",
+      "https://huggingface.co/unsloth/Qwen4-35B-A3B-MLX-4bit",
+      "https://huggingface.co/ddalcu/Qwen4-35B-A3B-MLX-Serve-8bit"
     ],
-    "notes": "First Qwen4 open weights, released 2026-12-03. 35B MoE with 3B active (256 experts, 8 routed plus 1 shared), hybrid linear and sparse attention, native 1M context, vision encoder. The weights also carry a 20B n-gram embedding table and a 2B MTP layer, so the files hold about 57B parameters: Q4_K_M is 33.5GB, much larger than a typical 35B MoE. Q4_K_M, Q8_0 and BF16 from ggml-org's repo; mmproj adds 0.9GB. Ollama's default tag pulls a 33.6GB model layer plus the 0.9GB projector. Apache-2.0.",
+    "notes": "First Qwen4 open weights, released 2026-12-03. 35B MoE with 3B active (256 experts, 8 routed plus 1 shared), hybrid linear and sparse attention, native 1M context, vision encoder. The weights also carry a 20B n-gram embedding table and a 2B MTP layer, so the files hold about 57B parameters: Q4_K_M is 33.5GB, much larger than a typical 35B MoE. Q4_K_M, Q8_0 and BF16 from ggml-org's repo; mmproj adds 0.9GB. Ollama's default tag pulls a 33.6GB model layer plus the 0.9GB projector. Apache-2.0. On a 16GB Mac only unsloth's UD-IQ1_S is plausible: 9.75GB of weights plus the 11.52GB IQ4_NL n-gram table in a second file, which unsloth says can stay on the SSD. MLX packs need far more memory: mlx-community 4-bit is 32.15GB, unsloth MLX 4-bit 34.90GB and ddalcu's MLX-Serve 8-bit 60.82GB (safetensors totals from each HF repo).",
     "pulls": null,
     "pulls_text": null,
     "arena_elo": null,

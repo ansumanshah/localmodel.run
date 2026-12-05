@@ -36,6 +36,12 @@ describe("inSitemap", () => {
       expect(isIndexable(p)).toBe(true);
   });
 
+  test("new releases and new Mac device hubs are indexable", () => {
+    expect(isIndexable("/model/qwen4-35b-a3b")).toBe(true);
+    for (const id of ["apple-m6-16gb", "apple-m6-32gb", "apple-m5-ultra-512gb"])
+      expect(inSitemap(`/best-llm-for/${id}`)).toBe(true);
+  });
+
   test("a model hub is not a pair page", () => {
     expect(isPairPage(`/can-i-run/${models[0].id}`)).toBe(false);
   });
