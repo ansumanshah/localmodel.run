@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
 import {
-  hasBadge,
   badgeContent,
   badgeSvg,
   browserBadgeContent,
@@ -212,9 +211,4 @@ describe('browserBadgeContent', () => {
     expect(browserBadgeContent(browserModel({ headline: { webgpu: { variant: 'fp16', bytes: Math.round(112.2 * MB) }, wasm: { variant: 'q8', bytes: 1 } } })).value).toBe('112.2 MB')
     expect(browserBadgeContent(browserModel({ headline: { webgpu: { variant: 'q4f16', bytes: Math.round(4.16 * 1024 * MB) }, wasm: { variant: 'q8', bytes: 1 } } })).value).toBe('4.16 GB')
   })
-})
-
-test('discontinued Macs get no badge, current devices do', () => {
-  expect(hasBadge('apple-m1-max-64gb')).toBe(false)
-  expect(hasBadge('apple-m6-16gb')).toBe(true)
 })

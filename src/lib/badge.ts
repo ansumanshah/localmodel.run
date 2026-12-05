@@ -18,15 +18,6 @@ const FONT = "Verdana,DejaVu Sans,Geneva,sans-serif";
 // White-text-readable verdict colours. The site's UI tokens (oklch) are tuned
 // for DARK text on light fills and don't render in SVG; a badge needs solid
 // hex with enough contrast for white text, so these are darker on purpose.
-// Macs no longer sold get pair pages but no badge: nobody ships a new model card for
-// them, and their ~1,000 SVGs would push dist past the Cloudflare Pages file budget.
-const NO_BADGE_DEVICES = new Set([
-  "apple-m1-pro-32gb", "apple-m1-max-64gb", "apple-m1-ultra-128gb",
-  "apple-m2-pro-32gb", "apple-m2-max-96gb", "apple-m2-ultra-192gb",
-  "apple-m3-24gb", "apple-m3-max-128gb",
-]);
-export const hasBadge = (deviceId: string) => !NO_BADGE_DEVICES.has(deviceId);
-
 export const BADGE_COLOR = { yes: "#1f9d57", tight: "#bd7d09", no: "#d23f3f" } as const;
 const LABEL_BG = "#3b3f4a";
 
