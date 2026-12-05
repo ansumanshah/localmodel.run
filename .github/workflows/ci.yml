@@ -186,6 +186,12 @@ jobs:
             bunx playwright install chromium
           fi
 
+      # Self-hosted jobs start in a fresh container, so a browser cache hit still
+      # leaves Chromium without its OS libraries (libnspr4 and others).
+      - name: Install Chromium OS libraries (self-hosted)
+        if: (steps.scope.outputs.gates == 'true' || github.event_name == 'push') && steps.pwcache.outputs.cache-hit == 'true' && runner.environment != 'github-hosted'
+        run: bunx playwright install-deps chromium
+
       # Sample caps: every route SHAPE is still tested (the 41 shapes with <= 40
       # pages in full; the 8 big parametric families sampled, biased to the
       # longest slugs, which is where overflow lives). 20/10 keeps all of that at
