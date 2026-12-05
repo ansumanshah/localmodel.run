@@ -80,8 +80,16 @@ function enumerateUrls() {
   return { urls: [...new Set(out)].sort(), total: urls.length, shapes: Object.keys(groups).length };
 }
 
-async function checkPage(browser, url) {
+// Cloudflare's analytics beacon is third-party and some networks block it (DNS
+// tracker filters answer 0.0.0.0), which logs a console error that is not a page bug.
+async function auditContext(browser) {
   const ctx = await browser.newContext({ ...CTX_OPTS });
+  await ctx.route(/cloudflareinsights\.com/, (route) => route.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
+  return ctx;
+}
+
+async function checkPage(browser, url) {
+  const ctx = await auditContext(browser);
   const page = await ctx.newPage();
   const errors = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 160)));
@@ -148,7 +156,7 @@ async function checkPage(browser, url) {
 // the menu and asserts it's a real full-width, on-top, clickable, non-overflowing
 // dropdown. The header is one shared component, so a few representative pages cover it.
 async function checkMobileMenu(browser, url) {
-  const ctx = await browser.newContext({ ...CTX_OPTS });
+  const ctx = await auditContext(browser);
   const page = await ctx.newPage();
   const errors = [];
   page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 160)));
@@ -200,7 +208,7 @@ async function checkMobileMenu(browser, url) {
 
 // Browser tools must load a new document to apply their scoped security headers.
 async function checkBrowserNavigation(browser) {
-  const ctx = await browser.newContext({ ...CTX_OPTS });
+  const ctx = await auditContext(browser);
   const page = await ctx.newPage();
   const out = { ok: false, reason: null };
   try {
