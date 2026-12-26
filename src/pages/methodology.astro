@@ -52,7 +52,7 @@ const jsonLd = [
         <p class="stat-label">Step 01</p>
         <h2 class="mt-1 text-xl font-semibold">Weights memory</h2>
         <p class="mt-2 text-muted-foreground">
-          We prefer the <strong class="text-foreground">measured on-disk size</strong> of each GGUF file from Ollama and HuggingFace repos (bartowski, unsloth). When a quant is not published, we estimate it from effective bits-per-weight:
+          We prefer the <strong class="text-foreground">measured on-disk size</strong> of each GGUF file from Ollama and HuggingFace repos (bartowski, unsloth). Sizes count 1 GB as 1024&sup3; bytes, the way memory is measured, so a Hugging Face or Ollama page shows a number about 7% higher for the same file. When a quant is not published, we estimate it from effective bits-per-weight:
         </p>
         <div class="panel mt-3 overflow-hidden">
           <div class="panel-head"><span class="panel-label">Formula</span><span class="panel-label">weights</span></div>

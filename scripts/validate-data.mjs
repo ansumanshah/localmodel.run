@@ -74,6 +74,10 @@ for (const m of textModels) {
   if (m.kv_gb_per_ktok != null && !(m.kv_gb_per_ktok > 0)) errors.push(`${m.id}: kv_gb_per_ktok must be > 0`);
   if (m.stock_runtime === false && !m.engine_note) errors.push(`${m.id}: stock_runtime false needs an engine_note`);
   if (m.q4_k_m_gb == null && m.native_quant == null) warnings.push(`${m.id}: no Q4_K_M size`);
+  // Sizes are bytes / 1024^3. Hugging Face pages show bytes / 1000^3, 7% more; a
+  // size copied from there stays wrong unless hf_repo lets the refresh re-read it.
+  if (m.q4_k_m_gb && m.ollama_default_gb && Math.abs(m.q4_k_m_gb / m.ollama_default_gb - 1.0737) < 0.003)
+    errors.push(`${m.id}: Q4_K_M ${m.q4_k_m_gb} GB is Ollama's ${m.ollama_default_gb} GB in decimal units; store bytes / 1024^3`);
   if (m.q4_k_m_gb && m.q8_0_gb && m.q8_0_gb < m.q4_k_m_gb)
     errors.push(`${m.id}: Q8_0 (${m.q8_0_gb} GB) is smaller than Q4_K_M (${m.q4_k_m_gb} GB), so one is the wrong file`);
   if (m.q8_0_gb && m.fp16_gb && m.fp16_gb < m.q8_0_gb) errors.push(`${m.id}: FP16 is smaller than Q8_0, so one is the wrong file`);
