@@ -143,7 +143,7 @@ describe("memory bands", () => {
 
   test("a model in the first band fits a 16 GB Mac", () => {
     const mac = devices.find((d) => d.id === "apple-m4-16gb")!;
-    const band = byMemoryBand(rankedFor("chat")).find((b) => b.label === "Fits a 16 GB computer")!;
+    const band = byMemoryBand(rankedFor("chat")).find((b) => b.label === "Fits a 16 GB Mac")!;
     for (const r of band.rows) expect(canRun(r.model, mac).verdict).not.toBe("no");
   });
 });

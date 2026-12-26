@@ -109,15 +109,15 @@ export function scoreDate(m: ModelRow, key: BoardKey): string | null {
     : null;
 }
 
-// Rows are grouped by the smallest common computer that holds the model, so the ones
+// Rows are grouped by the smallest common Mac that holds the model, so the ones
 // most readers can run come first. Macs stand in for each size because they are the
 // strictest reading: a GPU with the same memory gives a model more of it.
 const BANDS = [
-  { device: "apple-m4-16gb", label: "Fits a 16 GB computer" },
-  { device: "apple-m5-32gb", label: "Fits a 32 GB computer" },
-  { device: "apple-m4-max-64gb", label: "Fits a 64 GB computer" },
+  { device: "apple-m4-16gb", label: "Fits a 16 GB Mac" },
+  { device: "apple-m5-32gb", label: "Fits a 32 GB Mac" },
+  { device: "apple-m4-max-64gb", label: "Fits a 64 GB Mac" },
 ] as const;
-const BIGGER = "Needs more than 64 GB";
+const BIGGER = "Needs more than a 64 GB Mac";
 
 export function memoryBand(model: ModelRow): string {
   return BANDS.find((b) => canRun(model, getDevice(b.device)!).verdict !== "no")?.label ?? BIGGER;

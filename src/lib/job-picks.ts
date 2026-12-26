@@ -62,7 +62,7 @@ export const JOBS: { id: JobId; label: string; candidates: Candidate[] }[] = [
       {
         model: "qwen3.8-27b",
         reason:
-          "Ahead of Qwen3.6 35B-A3B on all five tests NVIDIA lists for both, including LiveCodeBench v6 (90.3 against 80.4). It also reads images.",
+          "Ahead of Qwen3.6 35B-A3B on all ten tests NVIDIA lists for both, including LiveCodeBench v6 (90.3 against 80.4). It also reads images.",
         source: NVIDIA,
       },
       {

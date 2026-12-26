@@ -40,8 +40,8 @@ const faqs: FaqItem[] = [
   ...(small && small !== top
     ? [
         {
-          q: `Which scored model is best on a 16 GB computer?`,
-          a: `${small.model.name}, at ${fmt(small.score)} on ${board.metric}, is the highest-scoring model here that fits a 16 GB computer. It ranks ${small.rank} of ${ranked.length} on the full board. Newer small models without a ${board.metric} score are not counted.`,
+          q: `Which scored model is best on a 16 GB Mac?`,
+          a: `${small.model.name}, at ${fmt(small.score)} on ${board.metric}, is the highest-scoring model here that fits a 16 GB Mac. It ranks ${small.rank} of ${ranked.length} on the full board. Newer small models without a ${board.metric} score are not counted.`,
         },
       ]
     : []),
@@ -145,7 +145,7 @@ const jsonLd = [
           ))}
         </div>
         <p class="mt-3 text-xs text-muted-foreground">
-          Score is {board.metric} ({board.blurb.toLowerCase()}), sourced from <a href={board.source} rel="noopener nofollow" class="underline">{board.sourceLabel}</a>. The "runs on" column is the lightest tracked device that runs the model at Q4_K_M; tap a model for the full hardware list. Groups use Mac memory, the strictest reading; the number on the left is the rank on the whole board. Coverage is partial: only models we verified against the canonical board appear.
+          Score is {board.metric} ({board.blurb.toLowerCase()}), sourced from <a href={board.source} rel="noopener nofollow" class="underline">{board.sourceLabel}</a>. The "runs on" column is the lightest tracked device that runs the model at Q4_K_M; tap a model for the full hardware list. Groups use Mac memory; a graphics card or PC with the same memory can often hold a little more. The number on the left is the rank on the whole board. Coverage is partial: only models we verified against the canonical board appear.
         </p>
       </section>
     )}
