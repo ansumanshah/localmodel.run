@@ -1,0 +1,98 @@
+---
+// Results of a test we ran ourselves. Unpublished tests exist in the dev server
+// only, so no build contains them (src/lib/local-tests.ts says how to publish).
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import EntityIcon from "@/components/EntityIcon.astro";
+import { estimateMemory } from "@/lib/compute";
+import { formatRelease, getDevice, getModel } from "@/lib/data";
+import { localTests, plausibleRange, publishProblems } from "@/lib/local-tests";
+import { breadcrumbLd, truncate } from "@/lib/seo";
+
+export function getStaticPaths() {
+  return localTests
+    .filter((test) => test.published || import.meta.env.DEV)
+    .map((test) => ({ params: { test: test.id }, props: { test } }));
+}
+
+const { test } = Astro.props;
+if (test.published) {
+  const problems = publishProblems(test);
+  if (problems.length) throw new Error(`${test.id} cannot be published: ${problems.join("; ")}`);
+}
+const device = getDevice(test.device)!;
+const path = `/tests/${test.id}`;
+const rows = [...test.results]
+  .sort((a, b) => (b.correct ?? -1) - (a.correct ?? -1))
+  .map((r) => {
+    const model = getModel(r.model)!;
+    return {
+      ...r,
+      name: model.name,
+      family: model.family,
+      need: estimateMemory(model, "q4_k_m").totalGb,
+      range: r.correct == null ? null : plausibleRange(r.correct, test.questions),
+    };
+  });
+const handJudged = test.results.reduce((sum, r) => sum + (r.judged_by_hand ?? 0), 0);
+const answers = test.questions * test.results.length;
+const [low, high] = plausibleRange(test.questions / 2, test.questions);
+const jsonLd = [breadcrumbLd([{ name: "Home", url: "/" }, { name: "Leaderboard", url: "/leaderboard" }, { name: test.title, url: path }], Astro.site!.href)];
+---
+
+<Base title={`${test.title} · localmodel.run`} description={truncate(test.summary)} path={path} jsonLd={jsonLd} ogTitle={test.title} ogType="article">
+  <div class="mx-auto max-w-3xl px-4 py-8">
+    <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Leaderboard", url: "/leaderboard" }, { name: test.title, url: path }]} />
+
+    <p class="eyebrow mt-4"><span class="dot" aria-hidden="true"></span>Our own test</p>
+    <h1 class="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-4xl">{test.title}</h1>
+    <p class="mt-4 text-pretty text-lg text-muted-foreground">{test.summary}</p>
+    {!test.published && <p class="mt-4 rounded-md border border-border bg-card p-3 text-sm">Draft. No results yet, and this page is not part of the live site.</p>}
+
+    <section class="mt-8" aria-labelledby="results-heading">
+      <h2 id="results-heading" class="mb-3 text-xl font-semibold">Results</h2>
+      <div class="panel overflow-hidden">
+        <ul class="divide-y divide-border">
+          {rows.map((r) => (
+            <li class="grid gap-x-5 gap-y-1 p-4 sm:grid-cols-[1fr_auto]">
+              <div class="min-w-0">
+                <a href={`/model/${r.model}`} class="inline-flex items-center gap-2 text-xl font-bold hover:underline">
+                  <EntityIcon maker={r.family} size={18} class="shrink-0 text-muted-foreground" />{r.name}
+                </a>
+                <p class="mt-1 text-sm text-muted-foreground">
+                  {r.file ?? "File not recorded yet"}, <span class="num">~{r.need} GB</span> in use (est.){r.median_seconds != null && <>, <span class="num">{r.median_seconds}</span> seconds a question</>}
+                </p>
+                {r.note && <p class="mt-1 text-sm">{r.note}</p>}
+              </div>
+              <div class="sm:text-right">
+                <p class="text-xl font-bold"><span class="num">{r.correct ?? "–"}</span> of <span class="num">{test.questions}</span></p>
+                {r.range && <p class="text-sm text-muted-foreground">likely <span class="num">{r.range[0]}</span> to <span class="num">{r.range[1]}%</span></p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-8" aria-labelledby="limits-heading">
+      <h2 id="limits-heading" class="text-xl font-semibold">How far to trust this</h2>
+      <p class="mt-3 text-muted-foreground">
+        <span class="num">{test.questions}</span> questions is a small set. A model that got half of them right could really
+        be anywhere from <span class="num">{low}</span> to <span class="num">{high}%</span> on a longer test, so a gap of two or three questions between models means little.
+      </p>
+      <p class="mt-3 text-muted-foreground">
+        Some answers were judged by hand{test.published && <> (<span class="num">{handJudged}</span> of <span class="num">{answers}</span>)</>}, because
+        a right answer can be worded in more than one way. The database belongs to a made-up app, so your own data may be easier or harder.
+      </p>
+    </section>
+
+    <section class="mt-8" aria-labelledby="setup-heading">
+      <h2 id="setup-heading" class="text-xl font-semibold">What we ran it on</h2>
+      <dl class="mt-3 space-y-2 text-sm">
+        <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Machine</dt><dd><a href={`/best-llm-for/${device.id}`} class="underline">Mac mini, {device.name}</a></dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Runtime</dt><dd>{test.runtime ?? "Not recorded yet"}</dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Date</dt><dd>{test.run_on ? formatRelease(test.run_on.slice(0, 7)) : "Not recorded yet"}</dd></div>
+      </dl>
+    </section>
+  </div>
+</Base>
