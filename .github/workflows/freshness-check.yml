@@ -20,8 +20,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pick-runner:
+    uses: ./.github/workflows/pick-runner.yml
+    permissions:
+      contents: read
+      actions: write
+
   check:
-    runs-on: ${{ vars.NOODLE_RUNNER == 'on' && fromJSON('["self-hosted","noodle"]') || 'ubuntu-latest' }}
+    needs: pick-runner
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.runs_on) }}
     steps:
       - uses: actions/checkout@v7
       - name: Install self-hosted runtime libs

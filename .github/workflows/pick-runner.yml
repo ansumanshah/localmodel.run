@@ -1,0 +1,38 @@
+name: Pick runner
+
+# Called first by every other workflow. Answers "Noodle or GitHub?" for this run:
+# Noodle when it is running, GitHub otherwise. Nothing to switch by hand.
+# scripts/pick-runner.sh says how. It takes under a minute when Noodle is there and
+# about 80 seconds when it is not.
+
+on:
+  workflow_call:
+    outputs:
+      runs_on:
+        description: "JSON for runs-on"
+        value: ${{ jobs.pick.outputs.runs_on }}
+
+permissions:
+  contents: read
+  actions: write # queue and cancel the test job
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    outputs:
+      runs_on: ${{ steps.pick.outputs.runs_on || '"ubuntu-latest"' }}
+    steps:
+      # A stranger's code never runs on the Mac.
+      - if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts/pick-runner.sh
+          sparse-checkout-cone-mode: false
+      - id: pick
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          REPO: ${{ github.repository }}
+          REF: ${{ github.event.repository.default_branch }}
+          GH_TOKEN: ${{ github.token }}
+        run: echo "runs_on=$(scripts/pick-runner.sh)" >> "$GITHUB_OUTPUT"

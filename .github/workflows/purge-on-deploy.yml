@@ -62,7 +62,7 @@ env:
   READINESS_HOST: https://localmodel-run.pages.dev
 
 jobs:
-  purge:
+  pick-runner:
     # Data refresh can push valid catalog changes before reporting an Arena failure.
     # Check production readiness even when that refresh workflow ends in failure.
     if: >
@@ -71,7 +71,14 @@ jobs:
       (github.event.check_run.name == 'Cloudflare Pages' &&
        github.event.check_run.conclusion == 'success' &&
        github.event.check_run.check_suite.head_branch == 'main')
-    runs-on: ${{ vars.NOODLE_RUNNER == 'on' && fromJSON('["self-hosted","noodle"]') || 'ubuntu-latest' }}
+    uses: ./.github/workflows/pick-runner.yml
+    permissions:
+      contents: read
+      actions: write
+
+  purge:
+    needs: pick-runner
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.runs_on) }}
     steps:
       - name: Ensure jq on self-hosted runner
         if: runner.environment != 'github-hosted'

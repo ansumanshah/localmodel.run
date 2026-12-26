@@ -1,0 +1,23 @@
+name: Noodle check
+
+# A job that does nothing, queued by pick-runner.yml to see whether Noodle is there.
+# A cancelled run here means Noodle was off and the real job ran on GitHub.
+
+run-name: Is Noodle there? ${{ inputs.id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Set by pick-runner.yml"
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  answer:
+    runs-on: [self-hosted, noodle]
+    timeout-minutes: 2
+    steps:
+      - run: echo "Noodle is here."

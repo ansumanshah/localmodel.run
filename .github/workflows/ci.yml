@@ -48,8 +48,15 @@ permissions:
   contents: read
 
 jobs:
+  pick-runner:
+    uses: ./.github/workflows/pick-runner.yml
+    permissions:
+      contents: read
+      actions: write
+
   build:
-    runs-on: ${{ (vars.NOODLE_RUNNER == 'on' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)) && fromJSON('["self-hosted","noodle"]') || 'ubuntu-latest' }}
+    needs: pick-runner
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.runs_on) }}
     steps:
       # PRs check out the merge commit; depth 2 reaches its first parent (the
       # base) so the scope step below can diff exactly what the PR changes.
