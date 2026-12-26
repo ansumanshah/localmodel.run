@@ -16,7 +16,8 @@ Free static JSON API, no auth, no rate limit beyond normal CDN caching. Data is 
    - `recommended_quant`: the GGUF quantization that fits, or null
    - `needed_gb` and `headroom_gb`: memory estimate against the device's usable memory
    - `reason`: one sentence explaining the verdict
-   - `best_tool` and `command`: the runtime and install command for that platform
+   - `best_tool` and `command`: the neutral default runtime and primary install command for that platform
+   - `commands`: array of `{ tool, cmd }` ready-to-run install commands when the model fits (includes Noodle on Mac for single-file GGUFs under 48 GB, plus Ollama, llama.cpp, and LM Studio)
 
 Device ids come from `GET https://localmodel.run/api/devices.json` (fields include `memory_gb`, `usable_memory_gb`, `memory_type`, `bandwidth_gbs`).
 

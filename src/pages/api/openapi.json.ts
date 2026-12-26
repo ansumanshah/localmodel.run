@@ -154,6 +154,17 @@ export const GET: APIRoute = ({ site }) => {
                     type: ["string", "null"],
                     description: "Ready-to-run command when it fits",
                   },
+                  commands: {
+                    type: "array",
+                    description: "All supported desktop install commands when the model fits (Noodle first on Mac for single-file GGUFs under 48 GB, plus Ollama, llama.cpp, and LM Studio)",
+                    items: {
+                      type: "object",
+                      properties: {
+                        tool: { type: "string" },
+                        cmd: { type: "string" },
+                      },
+                    },
+                  },
                 },
               },
             },

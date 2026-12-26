@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "ignoreExportsUsedInFile": true,
-  "ignore": ["src/scripts/interactions.ts", ".codex/**", ".claude/**", ".worktrees/**"],
+  "ignore": [".codex/**", "scripts/build-browser-models.mjs", "scripts/verify-browser-models.ts"],
   "ignoreDependencies": ["@iconify-json/lucide", "@iconify-json/simple-icons"]
 }

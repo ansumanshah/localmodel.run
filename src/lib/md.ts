@@ -6,9 +6,6 @@ import { canRunModality, modalityNeed, modalitySpec } from "@/lib/compute-mm";
 import {
   devices,
   models,
-  getTool,
-  devicePlatform,
-  platformLabel,
   modelModality,
   laptopAnswer,
 } from "@/lib/data";
