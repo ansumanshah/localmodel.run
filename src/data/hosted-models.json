@@ -42,7 +42,7 @@
     "providerModelId": "claude-opus-5",
     "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5/overview",
     "verifiedAt": "2026-11-22",
-    "accessNote": "Active legacy model on the Claude API, with retirement no sooner than July 24, 2027.",
+    "accessNote": "Active legacy model on the Claude API, with no retirement before 27.7.24.",
     "pricing": {
       "inputPerMillion": 5,
       "outputPerMillion": 25,

@@ -1,10 +1,11 @@
 ---
+import { BUILD_VERSION } from "@/lib/build-info";
 import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import Sources from "@/components/Sources.astro";
 import { allModels, devices, meta, dedupeSources } from "@/lib/data";
 import { BPW, DEFAULT_KWH_USD, DEFAULT_CLOUD_USD_PER_MTOK } from "@/lib/compute";
-import { ARENA_DATE } from "@/lib/leaderboard";
+import { ARENA_VERSION } from "@/lib/leaderboard";
 import { breadcrumbLd, datasetLd, faqLd, truncate, type FaqItem } from "@/lib/seo";
 
 const path = "/methodology";
@@ -23,7 +24,7 @@ const allSources = dedupeSources(
 const faqs: FaqItem[] = [
   { q: "Are these numbers exact?", a: "They are validated estimates. Quant sizes are read from real GGUF files on Ollama and HuggingFace, so weights are accurate. KV cache and overhead are estimated, so total memory can vary ±15% with context length and runtime." },
   { q: "Why does usable memory differ from total memory?", a: "macOS reserves part of unified memory for the OS (the Metal working-set limit is ~66% under 64 GB, ~75% at or above). GPUs lose ~1 GB of VRAM to the driver and display. CPU-only machines need headroom for the OS and apps." },
-  { q: "How often is the data updated?", a: "The catalog is reviewed and updated periodically. Catalog updated " + meta.updated + "." },
+  { q: "How often is the data updated?", a: "The catalog is reviewed and updated periodically. The site version in the footer is the day of the last change; this is " + BUILD_VERSION + "." },
 ];
 
 const jsonLd = [
@@ -37,7 +38,7 @@ const jsonLd = [
   <article class="mx-auto max-w-3xl px-4 py-8">
     <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Methodology", url: path }]} />
 
-    <p class="eyebrow mt-4"><span class="dot" aria-hidden="true"></span>Formula v{meta.formula_version} &middot; catalog updated {meta.updated}</p>
+    <p class="eyebrow mt-4"><span class="dot" aria-hidden="true"></span>Formula v{meta.formula_version} &middot; version {BUILD_VERSION}</p>
     <h1 class="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-4xl">Methodology</h1>
     <p class="mt-4 text-pretty text-lg text-muted-foreground">
       Here is exactly how the math works, with sources. Check our numbers against the GGUF repos yourself if you want.
@@ -175,8 +176,8 @@ const jsonLd = [
         </p>
         <ul class="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
           <li><strong class="text-foreground">Coding</strong> is the Aider polyglot benchmark (share of 225 Exercism exercises solved across six languages), read from the Aider repo's published leaderboard data.</li>
-          <li><strong class="text-foreground">Tool use</strong> records Berkeley Function-Calling Leaderboard (BFCL) Overall Acc. Where a model has a native function-calling (FC) result we use that, otherwise its prompted result. Scores are from the BFCL v4 board last updated 12 Apr 2026.</li>
-          <li><strong class="text-foreground">Chat</strong> is LMArena (Chatbot Arena) Elo from blind human votes, read from Arena's own dataset ({ARENA_DATE}). A model gets a score only when one Arena entry is clearly the same weights.</li>
+          <li><strong class="text-foreground">Tool use</strong> records Berkeley Function-Calling Leaderboard (BFCL) Overall Acc. Where a model has a native function-calling (FC) result we use that, otherwise its prompted result. Scores are from the BFCL v4 board 26.4.12.</li>
+          <li><strong class="text-foreground">Chat</strong> is LMArena (Chatbot Arena) Elo from blind human votes, read from Arena's own dataset ({ARENA_VERSION}). A model gets a score only when one Arena entry is clearly the same weights.</li>
         </ul>
         <p class="mt-2 text-sm text-muted-foreground">
           We list a model on a board only after verifying its score against the canonical leaderboard for that
@@ -185,8 +186,8 @@ const jsonLd = [
           score does not establish performance for a Q4_K_M run on the hardware we suggest.
         </p>
         <p class="mt-2 text-sm text-muted-foreground">
-          Coding scores show the date of each Aider run. Chat scores refresh with the weekly Arena import; coding and
-          tool-use scores were last checked against their boards on 26 Dec 2026. Rankings cover the scored subset of our catalog; consult the source boards for
+          Coding scores show the version of each Aider run. Chat scores refresh with the weekly Arena import; coding and
+          tool-use scores were last checked against their boards at 26.12.26. Rankings cover the scored subset of our catalog; consult the source boards for
           current results. Compare scores only within the same benchmark version and evaluation conditions.
         </p>
       </div>

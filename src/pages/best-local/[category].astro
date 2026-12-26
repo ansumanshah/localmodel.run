@@ -92,9 +92,8 @@ if (category === "image-generation") {
 
 const sorted = [...allRows].sort(byNeed);
 const path = `/best-local/${category}`;
-const year = new Date(meta.updated).getFullYear();
 const nounTitle = noun.charAt(0).toUpperCase() + noun.slice(1);
-const title = `Best local ${noun} models (${year}) · localmodel.run`;
+const title = `Best local ${noun} models · localmodel.run`;
 const description = truncate(
   `Local ${noun} models ranked by the GPU memory a run uses, from ~${sorted[0].need} GB up. ${allRows.length} models with peak VRAM, the tools to run them and where they run.`,
 );

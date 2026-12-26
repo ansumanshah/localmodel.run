@@ -19,7 +19,6 @@ export function getStaticPaths() {
 
 const { mu } = Astro.props as { mu: Matchup };
 const path = `/compare/${mu.slug}`;
-const year = new Date(meta.updated).getFullYear();
 const A = matchupModels(mu, "a");
 const B = matchupModels(mu, "b");
 const q4 = (m: ModelRow) => estimateMemory(m, "q4_k_m").totalGb;
@@ -64,7 +63,7 @@ const fmtB = (m: ModelRow | null) => (m ? `${m.name} (~${q4(m)} GB)` : "nothing 
 const lic = new Set([...A, ...B].map((m) => m.license).filter(Boolean));
 const licLine = lic.size === 1 ? [...lic][0] : [...lic].join(" and ");
 
-const title = `${mu.a.name} vs ${mu.b.name}: memory, speed and which runs on your hardware (${year})`;
+const title = `${mu.a.name} vs ${mu.b.name}: memory, speed and which runs on your hardware`;
 const lede = `${dA.name} needs ~${q4(dA)} GB at Q4_K_M and ${dB.name} ~${q4(dB)} GB. In the MoE pair, ${mA.name} needs ~${q4(mA)} GB with ${mA.active_params_b}B active parameters, and ${mB.name} ~${q4(mB)} GB with ${mB.active_params_b}B active.`;
 const description = truncate(lede);
 
@@ -313,7 +312,7 @@ const Lineup = "grid grid-cols-[1.4fr_repeat(5,auto)] items-center gap-3 px-4 py
     <Sources urls={sources} />
 
     <p class="mt-6 text-xs text-muted-foreground">
-      Memory figures are estimates at Q4_K_M. Catalog updated {meta.updated}. See <a href="/methodology" class="underline">methodology</a>.
+      Memory figures are estimates at Q4_K_M. See <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>
 </Base>

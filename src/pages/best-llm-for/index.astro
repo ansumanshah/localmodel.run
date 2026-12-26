@@ -2,7 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
-import { devices, categoryDevices, CATEGORY_LABEL, meta } from "@/lib/data";
+import { devices, categoryDevices, CATEGORY_LABEL } from "@/lib/data";
 import { usableGb } from "@/lib/compute";
 import { fitSentence } from "@/lib/hub-answers";
 import { breadcrumbLd, itemListLd, truncate } from "@/lib/seo";
@@ -34,7 +34,7 @@ const jsonLd = [
         Best local LLM for your <span class="accent">device</span>
       </h1>
       <p class="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground">
-        Pick your hardware to get a ranked list of models it can actually run, with the right tool per platform. Catalog updated {meta.updated}.
+        Pick your hardware to get a ranked list of models it can actually run, with the right tool per platform.
       </p>
 
       <p class="verdict-text mt-4 max-w-2xl text-pretty">

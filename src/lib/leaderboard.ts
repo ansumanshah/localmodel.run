@@ -1,3 +1,4 @@
+import { calver } from "@/lib/version";
 import type { DeviceRow, ModelRow } from "@/data/types";
 import { models, devices, getDevice } from "@/lib/data";
 import arenaSnapshot from "@/data/arena-snapshot.json";
@@ -25,11 +26,8 @@ export interface Board {
   dated: string; // when the scores are from, as a sentence
 }
 
-const day = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-
-/** Publish date of the Arena snapshot the chat scores come from. */
-export const ARENA_DATE = day(arenaSnapshot.snapshotDate);
+/** Version of the Arena dataset the chat scores come from (its publish date). */
+export const ARENA_VERSION = calver(arenaSnapshot.snapshotDate);
 
 export const BOARDS: Record<BoardKey, Board> = {
   coding: {
@@ -45,7 +43,7 @@ export const BOARDS: Record<BoardKey, Board> = {
     source: "https://aider.chat/docs/leaderboards/",
     sourceLabel: "aider.chat/docs/leaderboards",
     field: "aider_polyglot_pct",
-    dated: "Each score shows the month Aider ran it. Checked against Aider's published data on 26 Dec 2026.",
+    dated: "The number after each model is the version of Aider's results the score comes from, as year.month.day.",
   },
   "tool-use": {
     key: "tool-use",
@@ -60,7 +58,7 @@ export const BOARDS: Record<BoardKey, Board> = {
     source: "https://gorilla.cs.berkeley.edu/leaderboard.html",
     sourceLabel: "gorilla.cs.berkeley.edu/leaderboard",
     field: "bfcl_v3_acc", // Legacy field name; the scores are from the v4 board.
-    dated: "Scores are from the BFCL v4 board last updated 12 Apr 2026, checked on 26 Dec 2026.",
+    dated: "Scores are from BFCL v4, version 26.4.12.",
   },
   chat: {
     key: "chat",
@@ -75,7 +73,7 @@ export const BOARDS: Record<BoardKey, Board> = {
     source: "https://lmarena.ai/leaderboard",
     sourceLabel: "lmarena.ai/leaderboard",
     field: "arena_elo",
-    dated: `Scores are from Arena's dataset published ${ARENA_DATE}.`,
+    dated: `Scores are from Arena's dataset, version ${ARENA_VERSION}.`,
   },
 };
 
@@ -102,10 +100,10 @@ export const scoreOf = (m: ModelRow, key: BoardKey): number | null => {
   return typeof v === "number" ? v : null;
 };
 
-/** Date shown beside one score, where the source dates each run. */
-export function scoreDate(m: ModelRow, key: BoardKey): string | null {
+/** Version shown beside one score, where the source dates each run. */
+export function scoreVersion(m: ModelRow, key: BoardKey): string | null {
   return key === "coding" && m.aider_polyglot_date
-    ? day(m.aider_polyglot_date).replace(/^\d+ /, "")
+    ? calver(m.aider_polyglot_date)
     : null;
 }
 

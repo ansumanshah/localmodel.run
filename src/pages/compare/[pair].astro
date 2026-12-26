@@ -39,7 +39,6 @@ const { a, b } = Astro.props;
 // Display smaller model first for a natural "small vs big" read.
 const [s, l] = a.params_b <= b.params_b ? [a, b] : [b, a];
 const path = `/compare/${a.id}-vs-${b.id}`;
-const year = new Date(meta.updated).getFullYear();
 
 const sQ4 = estimateMemory(s, "q4_k_m");
 const lQ4 = estimateMemory(l, "q4_k_m");
@@ -99,9 +98,9 @@ const shareText = `${s.name} needs ~${sQ4.totalGb} GB at Q4_K_M, ${l.name} needs
 const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(pageUrl)}`;
 const redditUrl = `https://www.reddit.com/submit?url=${encodeURIComponent(pageUrl)}&title=${encodeURIComponent(`${s.name} vs ${l.name}: memory requirements compared`)}`;
 
-const fullTitle = `${s.name} vs ${l.name}: which runs on your hardware? (${year})`;
+const fullTitle = `${s.name} vs ${l.name}: which runs on your hardware?`;
 // Long model names push the names themselves (the query) past Google's ~60-char cut.
-const title = `${fullTitle.length > 60 ? `${s.name} vs ${l.name}: RAM and VRAM (${year})` : fullTitle} · localmodel.run`;
+const title = `${fullTitle.length > 60 ? `${s.name} vs ${l.name}: RAM and VRAM` : fullTitle} · localmodel.run`;
 const description = truncate(
   `${s.name} needs ~${sQ4.totalGb} GB at Q4_K_M, ${l.name} needs ~${lQ4.totalGb} GB. Side-by-side memory, quant sizes, and which devices run each.`,
 );
@@ -292,7 +291,7 @@ const SpecRow = "grid grid-cols-[1fr_auto_auto] items-center gap-3 px-4 py-2.5 t
     <Sources urls={sources} />
 
     <p class="mt-6 text-xs text-muted-foreground">
-      Memory figures are estimates at Q4_K_M. Catalog updated {meta.updated}. See <a href="/methodology" class="underline">methodology</a>.
+      Memory figures are estimates at Q4_K_M. See <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>
 </Base>

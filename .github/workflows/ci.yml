@@ -165,8 +165,8 @@ jobs:
           path: ~/.cache/ms-playwright
           # Keyed on the installed playwright version ALONE. This used to hash the whole
           # package.json, which sounds equivalent but is not: the pre-commit
-          # hook bumps the version field on every single commit, so the key
-          # never repeated, the primary cache never hit, and every run uploaded
+          # hook changes the version field, so the key
+          # rarely repeated, the primary cache never hit, and every run uploaded
           # another ~261 MB browser cache. That had piled up 12 duplicate
           # entries and 3.7 GB of the repo's 10 GB cache budget, which
           # eventually evicts the bun cache too.

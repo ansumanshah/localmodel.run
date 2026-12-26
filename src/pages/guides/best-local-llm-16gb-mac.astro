@@ -1,0 +1,197 @@
+---
+import Base from "@/layouts/Base.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import GuideToc from "@/components/GuideToc.astro";
+import JobPicks from "@/components/JobPicks.astro";
+import Sources from "@/components/Sources.astro";
+import { canRun, estimateMemory, estTokPerSec, usableGb } from "@/lib/compute";
+import { devices, getDevice, getModel, meta, models } from "@/lib/data";
+import { jobPicks } from "@/lib/job-picks";
+import { breadcrumbLd, faqLd, techArticleLd, truncate, type FaqItem } from "@/lib/seo";
+
+const need = (id: string) => {
+  const m = getModel(id);
+  if (!m) throw new Error(`16GB Mac guide: ${id} is not in the catalog`);
+  return m;
+};
+const mac = getDevice("apple-m4-16gb")!;
+const macs = devices
+  .filter((d) => d.category === "mac" && d.memory_gb === 16)
+  .sort((a, b) => a.name.localeCompare(b.name));
+const usable = usableGb(mac);
+const picks = jobPicks(mac);
+const by = (job: string) => {
+  const p = picks.find((x) => x.job === job);
+  if (!p) throw new Error(`16GB Mac guide: no ${job} pick`);
+  return p.model;
+};
+const main = by("all-round");
+const coder = by("coding");
+const small = by("smallest");
+const rival = need("gemma-4-12b");
+const gb = (m: typeof main, k = 4) => estimateMemory(m, "q4_k_m", k).totalGb;
+const fitsAt = (m: typeof main, k: number) => canRun(m, mac, k).verdict !== "no";
+const speeds = [main, coder, rival, small].map((m) => ({ m, tok: macs.map((d) => estTokPerSec(m, d)) }));
+const CONTEXTS = [4, 16, 32, 64];
+const contexts = [main, coder, rival, small].map((m) => ({
+  m,
+  cells: CONTEXTS.map((k) => ({ total: gb(m, k), fits: fitsAt(m, k) })),
+}));
+const tooBig = ["gpt-oss-20b", "gemma-4-26b-a4b", "qwen3.8-27b", "qwen4-35b-a3b"].map(need).filter((m) => canRun(m, mac).verdict === "no");
+const fitting = models.filter((m) => canRun(m, mac).verdict !== "no").length;
+const mainTok = estTokPerSec(main, mac);
+
+const DORY = "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16";
+const path = "/guides/best-local-llm-16gb-mac";
+const heading = "Best local LLM for a 16GB Mac";
+const title = `${heading}: tested picks by job · localmodel.run`;
+const description = truncate(
+  `Use ${main.name} on a 16GB Mac. Pick ${coder.name} for coding and tools, ${small.name} for speed. Memory at 4K to 64K context and speed on M2, M4, M5 and M6.`,
+);
+const answer = `${main.name} is the best local LLM for most people with a 16 GB Mac. It uses about ${gb(main)} GB, reads images, and runs at an estimated ${mainTok} tokens a second on an M4. For coding and tool use, pick ${coder.name}. For speed, pick ${small.name}.`;
+
+const faqs: FaqItem[] = [
+  { q: "What is the best local LLM for a 16GB Mac?", a: answer },
+  {
+    q: `Is ${main.name} or ${rival.name} better on a 16GB Mac?`,
+    a: `They are close on quality: across 13 tests NVIDIA ran on both, ${main.name} won 7 and ${rival.name} won 6. ${main.name} is the better fit for the machine. It needs about ${gb(main)} GB against ${gb(rival)} GB, replies faster, and still fits at 16K context. Pick ${rival.name} if following detailed instructions matters most.`,
+  },
+  {
+    q: "How much of a 16GB Mac's memory can a model use?",
+    a: `About ${usable} GB. macOS shares the same memory with the GPU and keeps part of it for itself and your other apps, so a model has to fit in what is left, including its context.`,
+  },
+  {
+    q: "Can a 16GB Mac run a 27B or 30B model?",
+    a: `Not at the usual 4-bit size. Qwen3.8 27B needs about ${gb(need("qwen3.8-27b"))} GB. Ternary Bonsai 2.5 27B is a low-bit rebuild that fits in about ${gb(need("ternary-bonsai-2.5-27b"))} GB, but its published scores come only from its own maker so far.`,
+  },
+  {
+    q: "Can a 16GB Mac run gpt-oss 20B?",
+    a: `Not comfortably. It needs about ${gb(need("gpt-oss-20b"))} GB by our estimate, more than the ${usable} GB macOS leaves by default. A 24 GB Mac runs it with room to spare.`,
+  },
+];
+const sources = [...new Set([...picks.map((p) => p.source.url), DORY, ...[main, coder, rival, small].flatMap((m) => m.sources.slice(0, 2))])];
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Guides", url: "/guides" },
+  { name: heading, url: path },
+];
+const jsonLd = [
+  breadcrumbLd(crumbs, Astro.site!.href),
+  techArticleLd({
+    headline: heading,
+    description,
+    url: path,
+    origin: Astro.site!.href,
+    dateModified: meta.updated,
+    datePublished: "2026-12-26",
+    sources,
+    speakableSelector: [".guide-answer"],
+  }),
+  faqLd(faqs),
+];
+---
+
+<Base title={title} description={description} path={path} jsonLd={jsonLd} ogTitle={heading} ogType="article" articleModified={meta.updated} ogImageAlt={heading}>
+  <article class="mx-auto max-w-3xl px-4 py-8">
+    <Breadcrumbs items={crumbs} />
+    <p class="eyebrow mt-4"><span class="dot" aria-hidden="true"></span>Guide &middot; Picks</p>
+    <h1 class="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-4xl">{heading}</h1>
+    <p class="guide-answer mt-4 text-pretty text-lg">{answer}</p>
+
+    <GuideToc
+      items={[
+        { id: "picks", label: "The pick for each job" },
+        { id: "gemma", label: `${main.name} or ${rival.name}?` },
+        { id: "speed", label: "Speed on each 16 GB Mac" },
+        { id: "context", label: "How long a chat fits" },
+        { id: "too-big", label: "What does not fit" },
+        { id: "faq", label: "FAQ" },
+      ]}
+    />
+
+    <section class="mt-8">
+      <h2 id="picks" class="mb-3 scroll-mt-20 text-xl font-semibold">The pick for each job</h2>
+      <JobPicks device={mac} />
+      <p class="mt-3 text-sm text-muted-foreground">
+        Every pick rests on tests run by someone other than the model's maker. Scores are for the original models; a compressed
+        local copy may do a little worse. Speeds here are for an M4 and are estimates.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 id="gemma" class="scroll-mt-20 text-xl font-semibold">{main.name} or {rival.name}?</h2>
+      <p class="mt-2 text-muted-foreground">
+        On quality they are close. <a href={DORY} rel="noopener nofollow" class="underline">NVIDIA ran both</a> through the same
+        <span class="num">13</span> tests: {main.name} won <span class="num">7</span> and {rival.name} won <span class="num">6</span>.
+        {main.name} did better at science, math, fixing real code (SWE-bench Verified, <span class="num">61.0%</span> against <span class="num">47.3%</span>)
+        and long documents. {rival.name} did better at following detailed instructions (IFBench, <span class="num">73.4</span> against <span class="num">58.9</span>)
+        and short programming problems.
+      </p>
+      <p class="mt-3 text-muted-foreground">
+        We put {main.name} first because it is lighter and faster on this machine: about <span class="num">{mainTok}</span> tokens a second against <span class="num">{estTokPerSec(rival, mac)}</span> on an M4.
+        It also holds longer chats. At 16K context it needs about <span class="num">{gb(main, 16)} GB</span>{fitsAt(main, 16) && " and still fits"},
+        while {rival.name} needs <span class="num">{gb(rival, 16)} GB</span>{!fitsAt(rival, 16) && ` and goes past the ~${usable} GB a 16 GB Mac leaves for a model`}.
+        If you mostly give it precise instructions in short chats, try {rival.name} instead.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 id="speed" class="scroll-mt-20 text-xl font-semibold">Speed on each 16 GB Mac</h2>
+      <p class="mt-2 text-muted-foreground">
+        Estimated tokens a second at 4K context. Speed follows memory bandwidth, so an M4 is quicker than an M2, and the M5 and M6 tie.
+
+      </p>
+      <div class="panel mt-3 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-border"><th scope="col" class="px-4 py-2.5 text-left font-medium">Model</th>{macs.map((d) => <th scope="col" class="px-3 py-2.5 text-right font-medium"><a href={`/best-llm-for/${d.id}`} class="underline">{d.name.replace(/^Apple | \(16GB\)$/g, "")}</a></th>)}</tr></thead>
+          <tbody class="divide-y divide-border">
+            {speeds.map((r) => (
+              <tr><th scope="row" class="px-4 py-2.5 text-left font-medium"><a href={`/model/${r.m.id}`} class="hover:underline">{r.m.name}</a></th>{r.tok.map((t) => <td class="num px-3 py-2.5 text-right">{t ?? "–"}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <h2 id="context" class="scroll-mt-20 text-xl font-semibold">How long a chat fits</h2>
+      <p class="mt-2 text-muted-foreground">
+        The longer the conversation or document, the more memory a model needs on top of its file. Total GB in use at each context length;
+        a line through the number means it no longer fits.
+      </p>
+      <div class="panel mt-3 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead><tr class="border-b border-border"><th scope="col" class="px-4 py-2.5 text-left font-medium">Model</th>{CONTEXTS.map((k) => <th scope="col" class="px-3 py-2.5 text-right font-medium"><span class="num">{k}K</span></th>)}</tr></thead>
+          <tbody class="divide-y divide-border">
+            {contexts.map((r) => (
+              <tr><th scope="row" class="px-4 py-2.5 text-left font-medium">{r.m.name}</th>{r.cells.map((c) => <td class="num px-3 py-2.5 text-right">{c.fits ? c.total : <s class="text-muted-foreground">{c.total}<span class="sr-only"> does not fit</span></s>}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-sm text-muted-foreground">Your apps set a context length for you. If a model slows to a crawl in a long chat, lower it or start a new chat.</p>
+    </section>
+
+    <section class="mt-8">
+      <h2 id="too-big" class="scroll-mt-20 text-xl font-semibold">What does not fit</h2>
+      <p class="mt-2 text-muted-foreground">
+        <span class="num">{fitting}</span> of the <span class="num">{models.length}</span> text models we track fit a 16 GB Mac. These well-known ones do not, at 4-bit and 4K context:
+      </p>
+      <ul class="panel mt-3 divide-y divide-border">
+        {tooBig.map((m) => <li class="flex justify-between gap-4 px-4 py-2.5 text-sm"><a href={`/model/${m.id}`} class="font-medium hover:underline">{m.name}</a><span class="text-muted-foreground"><span class="num">~{gb(m)} GB</span> needed, <span class="num">~{usable} GB</span> free</span></li>)}
+      </ul>
+      <p class="mt-3 text-muted-foreground">
+        Buying a Mac for this? Going from 16 to 32 GB moves you up to <a href="/best-llm-for/apple-m5-32gb" class="underline">Qwen3.8 27B for coding and tools</a>.
+        See <a href="/guides/which-llms-fit-16-24-32gb" class="underline">what fits in 16, 24 or 32 GB</a>.
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 id="faq" class="scroll-mt-20 text-xl font-semibold">FAQ</h2>
+      <div class="panel mt-3 divide-y divide-border">
+        {faqs.map((f) => <div class="p-4"><h3 class="font-medium">{f.q}</h3><p class="mt-2 text-sm text-muted-foreground">{f.a}</p></div>)}
+      </div>
+    </section>
+    <Sources urls={sources} />
+  </article>
+</Base>

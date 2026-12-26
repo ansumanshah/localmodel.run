@@ -1,3 +1,5 @@
+import { BUILD_VERSION } from "@/lib/build-info";
+import { calver } from "@/lib/version";
 import type { DeviceRow, ModelRow } from "@/data/types";
 import { canRun, estimateMemory, usableGb, QUANT_LABEL, quantLabel, verdictLabel } from "@/lib/compute";
 import { canRunModality, modalityNeed, modalitySpec } from "@/lib/compute-mm";
@@ -8,7 +10,6 @@ import {
   devicePlatform,
   platformLabel,
   modelModality,
-  meta,
   laptopAnswer,
 } from "@/lib/data";
 import { jobPicks } from "@/lib/job-picks";
@@ -43,7 +44,7 @@ export function modelMarkdown(model: ModelRow): string {
     ``,
     `> ${model.name} is a ${paramLabel} ${model.family} model${model.is_moe ? ` (Mixture-of-Experts, ${model.active_params_b}B active per token)` : ""}. At ${qLabel} it needs about **${q4.totalGb} GB** to run and fits **${runnable.length} of ${devices.length}** tracked devices. Minimum to run: ${minDevice ? minDevice.name : "high-memory hardware"}.`,
     ``,
-    `Catalog updated: ${meta.updated}. Sources: Ollama, HuggingFace GGUF repos, vendor specs.`,
+    `Version ${BUILD_VERSION}. Sources: Ollama, HuggingFace GGUF repos, vendor specs.`,
     ``,
     `## Memory by quantization`,
     `| Quant | On disk | To run (4k context) |`,
@@ -78,7 +79,7 @@ export function modelMarkdown(model: ModelRow): string {
     model.license
       ? `- License: ${model.license}${model.commercial_use ? ` (commercial use: ${model.commercial_use})` : ""}`
       : null,
-    model.release ? `- Released: ${model.release}` : null,
+    model.release ? `- Released: ${calver(model.release)}` : null,
     model.hf_downloads
       ? `- HuggingFace: ${model.hf_downloads.toLocaleString("en-US")} downloads/mo, ${model.hf_likes ?? 0} likes`
       : null,
@@ -135,9 +136,9 @@ function nonTextModelMarkdown(model: ModelRow): string {
   return [
     `# ${model.name} requirements`,
     ``,
-    `Updated: ${meta.updated}`,
+    `Version ${BUILD_VERSION}`,
     ``,
-    `${paramText(model)} ${kindLabel(model)}${model.release ? `, released ${model.release}` : ""}.`,
+    `${paramText(model)} ${kindLabel(model)}${model.release ? `, released ${calver(model.release)}` : ""}.`,
     ``,
     `- Peak ${memWord}: ~${need.neededGb} GB at ${need.quantLabel}${need.noOffloadGb ? ` (~${need.noOffloadGb} GB all-resident)` : ""}`,
     need.offloadFloorGb != null ? `- Offload floor: ~${need.offloadFloorGb} GB, much slower` : null,
@@ -163,7 +164,7 @@ export function deviceMarkdown(device: DeviceRow): string {
   return [
     `# Best local LLMs for ${device.name}`,
     ``,
-    `Updated: ${meta.updated}`,
+    `Version ${BUILD_VERSION}`,
     ``,
     `${device.name}: ${device.memory_gb} GB ${device.memory_type}, ~${usable} GB usable. Runs ${ranked.length} of ${models.length} tracked models.`,
     ``,

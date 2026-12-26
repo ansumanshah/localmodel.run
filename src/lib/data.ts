@@ -1,3 +1,4 @@
+import { calver } from "@/lib/version";
 import { NOODLE_LAUNCHED } from "@/lib/noodle";
 import modelsData from "@/data/models.json";
 import imageModelsData from "@/data/image-models.json";
@@ -35,29 +36,8 @@ export const meta = metaData as DataMeta;
 // text/image/video/audio arrays above, with its own page tree under /browser.
 export const browserModels = (browserModelsData as BrowserModelRow[]).slice();
 
-const RELEASE_MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
-/** Format a release string ("2024-07" or "2024") as "Jul 2024" / "2024". Falls
- *  back to the raw value if it does not match the expected shape. */
-export function formatRelease(release: string | null | undefined): string {
-  if (!release) return "";
-  const m = /^(\d{4})-(\d{2})$/.exec(release);
-  if (!m) return release;
-  const month = RELEASE_MONTHS[Number(m[2]) - 1];
-  return month ? `${month} ${m[1]}` : release;
-}
+/** A model's release month in the site's version style: "2024-07" is "24.7". */
+export const formatRelease = calver;
 
 export function getModel(id: string): ModelRow | undefined {
   return models.find((m) => m.id === id);

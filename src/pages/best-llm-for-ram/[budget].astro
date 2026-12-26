@@ -101,9 +101,8 @@ const typesPhrase =
     ? `${typeNouns.slice(0, -1).join(", ")} and ${typeNouns[typeNouns.length - 1]}`
     : typeNouns[0];
 const path = `/best-llm-for-ram/${gb}gb`;
-const year = new Date(meta.updated).getFullYear();
 const headline = gb === 16 ? "Best local LLMs for 16GB RAM and VRAM" : `Best local LLMs for ${gb}GB`;
-const title = `${headline} (${year}) · localmodel.run`;
+const title = `${headline} · localmodel.run`;
 const description = truncate(
   gb === 16
     ? "Choose a local LLM for 16GB RAM, a Mac or a 16GB GPU. One tested pick each for general use, coding and tool use, Q4 memory at 4K and 16K context, and setup steps."

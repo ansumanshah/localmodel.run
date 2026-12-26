@@ -1,3 +1,4 @@
+import { BUILD_VERSION } from "@/lib/build-info";
 import type { APIRoute } from "astro";
 import {
   getAnyModel,
@@ -63,7 +64,7 @@ export const GET: APIRoute = ({ params }) => {
   }
 
   return json({
-    updated: meta.updated,
+    site_version: BUILD_VERSION, updated: meta.updated,
     model: {
       id: model.id,
       name: model.name,

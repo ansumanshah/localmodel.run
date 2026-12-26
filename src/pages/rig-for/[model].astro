@@ -25,7 +25,6 @@ export function getStaticPaths() {
 
 const { model } = Astro.props;
 const path = `/rig-for/${model.id}`;
-const year = new Date(meta.updated).getFullYear();
 
 const q4 = estimateMemory(model, "q4_k_m");
 const qLabel = quantLabel(model);
@@ -75,7 +74,7 @@ const anyPhone = fitting.some((r) => r.device.category === "iphone" || r.device.
 const commands = installCommands(model, "linux");
 const sources = dedupeSources(model.sources);
 
-const title = `${model.name}: what hardware do you need to run it? (${year}) · localmodel.run`;
+const title = `${model.name}: what hardware do you need to run it? · localmodel.run`;
 const description = truncate(
   `${model.name} needs ~${q4.totalGb} GB at ${qLabel}. The lightest hardware that runs it is ${minDevice ? minDevice.name : "a high-memory machine"}. ${fitting.length} of ${results.length} devices can run it, ranked, with the exact memory math.`,
 );
@@ -324,7 +323,7 @@ const jsonLd = [
 
     <p class="mt-6 text-xs text-muted-foreground">
       Memory at {qLabel} ({q4.totalGb} GB = {model.q4_k_m_gb ? model.q4_k_m_gb : `~${q4.weightsGb}`} GB weights + KV cache + overhead),
-      Catalog updated {meta.updated}. See <a href="/methodology" class="underline">methodology</a>.
+      See <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>
 </Base>

@@ -2,7 +2,7 @@
 import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
-import { models, modelsBySize, imageModels, videoModels, audioModels, allModels, devices, meta } from "@/lib/data";
+import { models, modelsBySize, imageModels, videoModels, audioModels, allModels, devices } from "@/lib/data";
 import { modalityNeed } from "@/lib/compute-mm";
 import { breadcrumbLd, itemListLd, truncate } from "@/lib/seo";
 
@@ -42,7 +42,7 @@ const jsonLd = [
         Browse {allModels.length} local AI <span class="accent">models</span>
       </h1>
       <p class="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground stagger" style="--delay:130ms">
-        {allModels.length} local AI models across text, image, video and audio, each validated against vendor specs, HuggingFace and tool benchmarks ({meta.updated}). Pick one to see its requirements and which of {devices.length} devices can run it.
+        {allModels.length} local AI models across text, image, video and audio, each validated against vendor specs, HuggingFace and tool benchmarks. Pick one to see its requirements and which of {devices.length} devices can run it.
       </p>
       <p class="verdict-text mt-4 max-w-2xl text-pretty">
         Short answer: a model fits when its Q4_K_M file plus context cache is under your usable memory, about 66% of unified RAM on a Mac under 64 GB. Check your hardware on <a href="/best-llm-for" class="underline">best LLM by device</a>, your memory on <a href="/best-llm-for-ram" class="underline">best LLM by RAM</a>, or run the <a href="/calculator" class="underline">calculator</a>.

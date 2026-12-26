@@ -78,7 +78,6 @@ const site = Astro.site ?? new URL("https://localmodel.run");
 const abs = (p: string) => (p === "/" ? site.origin : new URL(p, site).href);
 const canonical = abs(path);
 const ogImage = new URL(ogImagePath, site).href;
-const year = new Date().getFullYear();
 const lang = langProp ?? getLangFromUrl(Astro.url);
 const enPath = stripLocale(path);
 const hreflangs = (altLocales ?? []).map((l) => ({ lang: l, href: abs(localizedPath(enPath, l)) }));
@@ -206,7 +205,7 @@ const cfBeaconToken = import.meta.env.CF_BEACON_TOKEN ?? "e921ccdd27444ebe99d6a8
     <main id="main-content" class="flex-1">
       <slot />
     </main>
-    <Footer year={year} lang={lang} />
+    <Footer lang={lang} />
     <script is:inline>
       // The View Transitions API emits a benign "Transition was aborted"
       // rejection when one navigation supersedes an in-flight transition.

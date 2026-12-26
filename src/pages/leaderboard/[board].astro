@@ -3,7 +3,7 @@ import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
 import { meta } from "@/lib/data";
-import { BOARDS, BOARD_ORDER, byMemoryBand, rankedFor, lightestFit, scoreDate } from "@/lib/leaderboard";
+import { BOARDS, BOARD_ORDER, byMemoryBand, rankedFor, lightestFit, scoreVersion } from "@/lib/leaderboard";
 import { breadcrumbLd, faqLd, itemListLd, truncate, type FaqItem } from "@/lib/seo";
 
 export function getStaticPaths() {
@@ -127,7 +127,7 @@ const jsonLd = [
                   <a href={`/model/${r.model.id}`} class="flex min-w-0 flex-1 items-center gap-2 hover:underline">
                     <EntityIcon maker={r.model.family} size={18} class="shrink-0 text-muted-foreground" />
                     <span class="truncate text-sm font-medium">{r.model.name}</span>
-                    <span class="shrink-0 text-xs text-muted-foreground">{r.model.params_b < 1 ? `${Math.round(r.model.params_b * 1000)}M` : `${r.model.params_b}B`}{r.model.is_moe ? " MoE" : ""}{scoreDate(r.model, key) ? <> &middot; {scoreDate(r.model, key)}</> : null}</span>
+                    <span class="shrink-0 text-xs text-muted-foreground">{r.model.params_b < 1 ? `${Math.round(r.model.params_b * 1000)}M` : `${r.model.params_b}B`}{r.model.is_moe ? " MoE" : ""}{scoreVersion(r.model, key) ? <> &middot; {scoreVersion(r.model, key)}</> : null}</span>
                   </a>
                   <a
                     href={`/rig-for/${r.model.id}`}
@@ -192,7 +192,7 @@ const jsonLd = [
 
     <p class="mt-6 text-xs text-muted-foreground">
       Benchmark scores come from {board.sourceLabel} and describe its evaluation setup.
-      {board.dated} Memory data refreshed {meta.updated}.
+      {board.dated}
       See <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>

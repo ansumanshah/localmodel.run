@@ -1,8 +1,9 @@
 ---
+import { calverText } from "@/lib/version";
 import VerdictBadge from "@/components/VerdictBadge.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
 import Sources from "@/components/Sources.astro";
-import { devices, categoryDevices, CATEGORY_LABEL, dedupeSources, formatRelease, meta } from "@/lib/data";
+import { devices, categoryDevices, CATEGORY_LABEL, dedupeSources, formatRelease } from "@/lib/data";
 import { canRunModality, modalityNeed } from "@/lib/compute-mm";
 import type { ModelRow, AudioSpec } from "@/data/types";
 
@@ -128,13 +129,13 @@ const sources = dedupeSources(model.sources, [need.source]);
   {model.notes && (
     <div class="panel mt-8 overflow-hidden">
       <div class="panel-head"><span class="panel-label">Notes</span></div>
-      <p class="p-4 text-sm text-muted-foreground">{model.notes}</p>
+      <p class="p-4 text-sm text-muted-foreground">{calverText(model.notes)}</p>
     </div>
   )}
 
   <Sources urls={sources} />
 
   <p class="mt-6 text-xs text-muted-foreground">
-    Memory is a sourced peak-usage anchor at {need.quantLabel}{need.synthesis ? " (composed from reported sizes, not a single measurement)" : ""}. Catalog updated {meta.updated}. See <a href="/methodology" class="underline">methodology</a>.
+    Memory is a sourced peak-usage anchor at {need.quantLabel}{need.synthesis ? " (composed from reported sizes, not a single measurement)" : ""}. See <a href="/methodology" class="underline">methodology</a>.
   </p>
 </div>

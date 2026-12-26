@@ -8,7 +8,7 @@ import {
   byMemoryBand,
   lightestFit,
   rankedFor,
-  scoreDate,
+  scoreVersion,
   scoreOf,
 } from "@/lib/leaderboard";
 
@@ -148,6 +148,6 @@ describe("memory bands", () => {
   });
 });
 
-test("every coding score carries the date it was run", () => {
-  for (const { model } of rankedFor("coding")) expect(scoreDate(model, "coding"), model.id).toBeTruthy();
+test("every coding score carries the version it came from", () => {
+  for (const { model } of rankedFor("coding")) expect(scoreVersion(model, "coding"), model.id).toBeTruthy();
 });

@@ -56,6 +56,12 @@ const topPick =
   picks.find((p) => p.job === "all-round") ??
   fitting.find((r) => r.result.speed === "fast" || r.result.speed === "ok") ??
   fitting[0];
+// The page's first sentence: the answer itself, so a reader or an assistant can stop there.
+const jobsByModel = new Map<string, string[]>();
+const JOB_PHRASE = { "all-round": "most things", coding: "coding", "tool-use": "tool use", smallest: "speed" } as const;
+for (const p of picks) jobsByModel.set(p.model.name, [...(jobsByModel.get(p.model.name) ?? []), JOB_PHRASE[p.job]]);
+const uses = [...jobsByModel].map(([name, jobs]) => `${name} for ${jobs.length > 1 ? `${jobs.slice(0, -1).join(", ")} and ${jobs.at(-1)}` : jobs[0]}`);
+const shortAnswer = `On ${/^(Apple|Nvidia|AMD|Intel|iP)/.test(device.name) ? "an " : ""}${device.name}, use ${uses.length > 1 ? `${uses.slice(0, -1).join(", ")} and ${uses.at(-1)}` : uses[0]}.`;
 const picksSentence = picks.map((p) => `${p.label}: ${p.model.name}`).join(". ");
 
 const setupPick = [topPick, ...fitting].find((row) => row && supportsSetupModel(row.model) && row.result.verdict === "yes" && (row.model.default_context_k ?? 0) >= 4);
@@ -89,8 +95,7 @@ const nearby = devices
   .sort((a, b) => b.u - a.u);
 
 const path = `/best-llm-for/${device.id}`;
-const year = new Date(meta.updated).getFullYear();
-const title = `Best local LLMs for ${device.name} (${year}) · localmodel.run`;
+const title = `Best local LLMs for ${device.name} · localmodel.run`;
 const description = truncate(
   `${device.name} has ~${usable} GB usable; ${fitting.length} of ${ranked.length} tracked models fit the estimated memory budget.${picks.length ? ` ${picksSentence}.` : ""}`,
 );
@@ -99,7 +104,7 @@ const faqs: FaqItem[] = [
   {
     q: `What is the best local LLM for ${device.name}?`,
     a: topPick
-      ? `${picks.length ? `It depends on the job. ${picksSentence}. ` : ""}${topPick.model.name} uses ~${topPick.result.estimate?.totalGb} GB at ${quantLabel(topPick.model, topPick.result.quant)} of the ~${usable} GB usable on ${device.name}.`
+      ? `${picks.length ? `${shortAnswer} ` : ""}${topPick.model.name} uses ~${topPick.result.estimate?.totalGb} GB at ${quantLabel(topPick.model, topPick.result.quant)} of the ~${usable} GB usable on ${device.name}.`
       : `${device.name} has limited memory; stick to 1B-4B models at Q4_K_M.`,
   },
   {
@@ -179,7 +184,8 @@ const jsonLd = [
       <EntityIcon device={device.category} size={28} class="text-muted-foreground" />
       <span>Best local LLMs for {device.name}</span>
     </h1>
-    <p class="mt-4 text-pretty text-lg text-muted-foreground">
+    {picks.length > 0 && <p class="mt-4 text-pretty text-lg">{shortAnswer}</p>}
+    <p class:list={["text-pretty text-muted-foreground", picks.length > 0 ? "mt-3" : "mt-4 text-lg"]}>
       {device.name} has <strong class="num text-foreground">~{usable} GB</strong> estimated usable for weights, cache and runtime;
       <strong class="num text-foreground">{fitting.length}</strong> of <span class="num">{ranked.length}</span> tracked models fit at the estimated <span class="num">4K</span> baseline.
       {tool && <> Best tool: <strong class="text-foreground">{tool.beginner.name}</strong>.</>}
@@ -189,7 +195,7 @@ const jsonLd = [
       <section class="mt-6" aria-labelledby="picks-heading">
         <h2 id="picks-heading" class="mb-3 text-xl font-semibold">Which model should I use on {device.name}?</h2>
         <JobPicks device={device} />
-        <p class="mt-3 text-sm text-muted-foreground">Each pick is the strongest model we track that fits with room to spare, going by tests run by someone other than its maker. Scores are for the original models; a compressed local copy may do a little worse. Speed and memory are estimates.</p>
+        <p class="mt-3 text-sm text-muted-foreground">Each pick is the strongest model we track that fits with room to spare, going by tests run by someone other than its maker. Scores are for the original models; a compressed local copy may do a little worse. Speed and memory are estimates.{device.category === "mac" && device.memory_gb === 16 && <> Read the full <a href="/guides/best-local-llm-16gb-mac" class="underline">16GB Mac guide</a>.</>}</p>
       </section>
     )}
 

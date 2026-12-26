@@ -6,6 +6,11 @@ import { breadcrumbLd, itemListLd, truncate } from "@/lib/seo";
 
 const guides = [
   {
+    slug: "best-local-llm-16gb-mac",
+    title: "Best local LLM for a 16GB Mac",
+    blurb: "One tested pick per job, speed on each chip, and how long a chat fits.",
+  },
+  {
     slug: "how-local-llms-work",
     title: "How local LLMs work",
     blurb: "The basics: weights, memory, quantization and which runtime to use.",
@@ -71,7 +76,7 @@ const jsonLd = [
       </h1>
       <p class="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground">
         The concepts behind the numbers, in plain words. Every figure here is the same one the
-        calculator uses, with sources. Catalog updated {meta.updated}.
+        calculator uses, with sources.
       </p>
       <p class="verdict-text mt-3 max-w-2xl text-pretty">
         Short answer: quantization to Q4_K_M cuts weights to roughly a quarter of FP16, and VRAM, not system RAM, is the usual limit. Then pick a model on <a href="/can-i-run" class="underline">can I run</a> or <a href="/best-llm-for" class="underline">best LLM by device</a>.

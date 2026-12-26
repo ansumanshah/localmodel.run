@@ -1,7 +1,7 @@
 import type { DeviceRow, ModelRow } from "@/data/types";
 import { canRun, type RunResult } from "@/lib/compute";
 import { getModel, models } from "@/lib/data";
-import { ARENA_DATE } from "@/lib/leaderboard";
+import { ARENA_VERSION } from "@/lib/leaderboard";
 
 /*
   The short answer at the top of each device page: one model per job.
@@ -33,7 +33,7 @@ const LIQUID = card("Liquid AI's comparison table", "LiquidAI/LFM3-1.7B");
 const NANBEIGE = card("Nanbeige's comparison table", "Nanbeige/Nanbeige4.3-3B");
 const NVIDIA = card("NVIDIA's comparison table", "nvidia/Nemotron-Labs-Cascade-3-30B-A3B");
 const ARENA: Source = {
-  label: `Arena, ${ARENA_DATE}`,
+  label: `Arena, ${ARENA_VERSION}`,
   url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   checked: CHECKED,
 };

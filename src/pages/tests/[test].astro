@@ -1,11 +1,12 @@
 ---
 // Results of a test we ran ourselves. Unpublished tests exist in the dev server
 // only, so no build contains them (src/lib/local-tests.ts says how to publish).
+import { calver } from "@/lib/version";
 import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
 import { estimateMemory } from "@/lib/compute";
-import { formatRelease, getDevice, getModel } from "@/lib/data";
+import { getDevice, getModel } from "@/lib/data";
 import { localTests, plausibleRange, publishProblems } from "@/lib/local-tests";
 import { breadcrumbLd, truncate } from "@/lib/seo";
 
@@ -91,7 +92,7 @@ const jsonLd = [breadcrumbLd([{ name: "Home", url: "/" }, { name: "Leaderboard",
       <dl class="mt-3 space-y-2 text-sm">
         <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Machine</dt><dd><a href={`/best-llm-for/${device.id}`} class="underline">Mac mini, {device.name}</a></dd></div>
         <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Runtime</dt><dd>{test.runtime ?? "Not recorded yet"}</dd></div>
-        <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Date</dt><dd>{test.run_on ? formatRelease(test.run_on.slice(0, 7)) : "Not recorded yet"}</dd></div>
+        <div class="flex justify-between gap-4"><dt class="text-muted-foreground">Version</dt><dd>{test.run_on ? calver(test.run_on) : "Not recorded yet"}</dd></div>
       </dl>
     </section>
   </div>

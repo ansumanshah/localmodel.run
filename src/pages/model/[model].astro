@@ -1,4 +1,5 @@
 ---
+import { calverText } from "@/lib/version";
 import Base from "@/layouts/Base.astro";
 import { setupHref } from "@/lib/setup-link";
 import { supportsSetupModel } from "@/lib/setup";
@@ -663,12 +664,12 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
               </nav>
             </section>
 
-            {model.notes && <p class="mt-8 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">{model.notes}</p>}
+            {model.notes && <p class="mt-8 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">{calverText(model.notes)}</p>}
 
             <Sources urls={sources} />
 
             <p class="mt-6 text-xs text-muted-foreground">
-              Catalog updated {meta.updated}. Memory figures are estimates. See <a href="/methodology" class="underline">methodology</a>.
+              Memory figures are estimates. See <a href="/methodology" class="underline">methodology</a>.
             </p>
           </div>
         </Base>

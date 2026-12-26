@@ -1,7 +1,7 @@
 name: Release
 
 # Cuts a GitHub Release. Two ways in:
-#   1. Push a tag like v1.2.0   ->  releases that tag.
+#   1. Push a tag like v26.12.26 ->  releases that tag.
 #   2. Run from the Actions tab ->  enter a version, it tags main then releases.
 # Notes are auto-generated from merged PRs / commits since the last tag,
 # grouped by the labels in .github/release.yml. The site itself deploys from
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version tag to cut (e.g. v1.1.0)"
+        description: "Version tag to cut (the date, e.g. v26.12.26)"
         required: true
         type: string
 

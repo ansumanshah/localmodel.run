@@ -4917,7 +4917,8 @@
     "sources": [
       "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct",
       "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct-GGUF",
-      "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF"
+      "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+      "https://github.com/ggml-org/llama.cpp/pull/30584"
     ],
     "notes": "JetBrains' coding model. Mixture of experts: 12.15B total, 2.5B active per token. Sizes are the vendor's Instruct GGUF files: Q4_K_M 8,071,294,048 bytes, Q8_0 12,925,416,544 bytes, BF16 24,311,968,864 bytes, converted to GiB. The separate Thinking release has the same file sizes to within 2 KB. Context 131,072 tokens per config.",
     "pulls": null,
@@ -4929,7 +4930,8 @@
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "hf_downloads": 2846,
-    "hf_likes": 25
+    "hf_likes": 25,
+    "engine_note": "On a Mac, use llama.cpp build b11681 or newer. Older builds can return broken output with these files (llama.cpp issue 30579)."
   },
   {
     "id": "nemotron-labs-dory-2.0-4b",

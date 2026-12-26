@@ -76,8 +76,7 @@ const guideLinks = [
 ];
 
 const path = `/family/${family.slug}`;
-const year = new Date(meta.updated).getFullYear();
-const title = `${family.name} models: which size runs locally? (${year}) · localmodel.run`;
+const title = `${family.name} models: which size runs locally? · localmodel.run`;
 const description = truncate(
   `${family.name} ships in ${members.length} sizes (${sizeRange}). See each one's Q4_K_M size, minimum memory and which fits 8, 16, 24 or 32 GB, with the right device per size.`,
 );

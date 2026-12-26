@@ -1,0 +1,93 @@
+---
+// "Which model should I run?" for any device in the catalog. The default machine is
+// rendered on the server, so the answer is in the page without JavaScript.
+import { estTokPerSec } from "@/lib/compute";
+import { devices, getDevice } from "@/lib/data";
+import { jobPicks } from "@/lib/job-picks";
+
+const DEFAULT = "apple-m4-16gb";
+const GROUPS = [
+  ["Mac", ["mac"]],
+  ["Graphics card or AI PC", ["nvidia", "amd", "intel"]],
+  ["Laptop without a graphics card", ["laptop"]],
+  ["iPhone and iPad", ["iphone", "ipad"]],
+  ["Android", ["android"]],
+] as const;
+const answers = Object.fromEntries(
+  devices.map((d) => [
+    d.id,
+    jobPicks(d).map((p) => ({
+      job: p.label,
+      id: p.model.id,
+      name: p.model.name,
+      need: p.result.estimate!.totalGb,
+      speed: estTokPerSec(p.model, d),
+    })),
+  ]),
+);
+const usable = devices.filter((d) => answers[d.id].length > 0);
+const known = new Set<string>(GROUPS.flatMap(([, cats]) => [...cats]));
+const missed = usable.find((d) => !known.has(d.category));
+if (missed) throw new Error(`MachinePicker: no group for ${missed.category}`);
+const start = getDevice(DEFAULT)!;
+---
+
+<div class="p-5" id="machine-picker">
+  <label class="block text-sm font-medium" for="machine-select">Your machine</label>
+  <select id="machine-select" class="mt-2 h-11 w-full rounded-md border border-border bg-card px-3 text-base">
+    {GROUPS.map(([label, cats]) => (
+      <optgroup label={label}>
+        {usable
+          .filter((d) => (cats as readonly string[]).includes(d.category))
+          .sort((a, b) => a.memory_gb - b.memory_gb || a.name.localeCompare(b.name))
+          .map((d) => <option value={d.id} selected={d.id === DEFAULT}>{d.name}</option>)}
+      </optgroup>
+    ))}
+  </select>
+  <ul id="machine-picks" class="mt-4 divide-y divide-border border-t border-border" aria-live="polite">
+    {answers[DEFAULT].map((p) => (
+      <li class="py-3">
+        <p class="text-sm text-muted-foreground">{p.job}</p>
+        <a href={`/can-i-run/${p.id}/${DEFAULT}`} class="text-xl font-bold hover:underline">{p.name}</a>
+        <p class="text-sm text-muted-foreground"><span class="num">~{p.need} GB</span> in use{p.speed && <>, about <span class="num">{p.speed}</span> tokens a second (est.)</>}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-3 text-sm">
+    <a id="machine-link" href={`/best-llm-for/${DEFAULT}`} class="text-[var(--brand-ink)] underline underline-offset-2">Why these, and what else fits <span id="machine-name">{start.name}</span> &rarr;</a>
+  </p>
+  <script type="application/json" id="machine-data" set:html={JSON.stringify(answers)} />
+</div>
+
+<script is:inline>
+  document.addEventListener("astro:page-load", function () {
+    var select = document.getElementById("machine-select");
+    var data = document.getElementById("machine-data");
+    if (!select || !data) return;
+    var answers = JSON.parse(data.textContent);
+    var el = function (tag, cls, text) {
+      var n = document.createElement(tag);
+      n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    };
+    function show() {
+      var id = select.value;
+      var list = document.getElementById("machine-picks");
+      list.replaceChildren.apply(list, answers[id].map(function (p) {
+        var li = el("li", "py-3");
+        li.appendChild(el("p", "text-sm text-muted-foreground", p.job));
+        var a = el("a", "text-xl font-bold hover:underline", p.name);
+        a.href = "/can-i-run/" + p.id + "/" + id;
+        li.appendChild(a);
+        li.appendChild(el("p", "text-sm text-muted-foreground", "~" + p.need + " GB in use" + (p.speed ? ", about " + p.speed + " tokens a second (est.)" : "")));
+        return li;
+      }));
+      document.getElementById("machine-link").href = "/best-llm-for/" + id;
+      document.getElementById("machine-name").textContent = select.options[select.selectedIndex].text;
+    }
+    select.addEventListener("change", show);
+    // The browser can restore an earlier choice on back or reload.
+    show();
+  });
+</script>

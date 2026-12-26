@@ -1,5 +1,5 @@
 #!/bin/sh
-# localmodel.run policy: every commit bumps the patch version. The footer and
+# localmodel.run policy: every commit sets the version to today's date (26.12.26). The footer and
 # /version.json read package.json, so the live version tracks each shipped change.
 # Enable locally with:  git config core.hooksPath .githooks
 node scripts/bump-version.mjs || exit 1

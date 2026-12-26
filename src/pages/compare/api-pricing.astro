@@ -1,4 +1,5 @@
 ---
+import { calver, calverText } from "@/lib/version";
 import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { estimateApiCost, formatApiCost, isApiPriceCurrent } from "@/lib/api-cost";
@@ -19,7 +20,7 @@ const costs = pricedModels.flatMap((model) => {
 });
 const costRange = costs.length ? `${formatApiCost(Math.min(...costs))} to ${formatApiCost(Math.max(...costs))}` : "Unavailable";
 const title = "AI API pricing calculator and hosted model directory · localmodel.run";
-const description = truncate(`Compare dated, vendor-sourced token prices for ${models.length} hosted AI models. Estimate monthly API cost from input and output token volumes, then check which models have no local weights.`);
+const description = truncate(`Compare vendor-sourced token prices for ${models.length} hosted AI models. Estimate monthly API cost from input and output token volumes, then check which models have no local weights.`);
 const faqs: FaqItem[] = [
   { q: "Is this an API bill quote?", a: "No. Each estimate multiplies entered monthly input and billed output tokens by the linked vendor rate. It excludes subscriptions, tools, cache writes, discounts, taxes and request-length surcharges." },
   { q: "Can I run these hosted models locally?", a: "No. This directory marks models that are offered through a provider API. Use the local catalog to check open-weight models against your hardware." },
@@ -69,7 +70,7 @@ const pricingData = (pricing: unknown) => pricing ? JSON.stringify(pricing).repl
               const current = price && isApiPriceCurrent(price);
               const cost = current ? estimateApiCost(price, inputMillion, outputMillion) : null;
               return <tr data-api-pricing-row data-provider={model.provider} data-pricing={pricingData(current ? price : null)}>
-                <th scope="row"><a href={model.sourceUrl} class="font-medium hover:text-[var(--brand-ink)]">{model.name}</a><span class="mt-1 block text-xs font-normal text-muted-foreground">{model.provider} · verified {price?.verifiedAt ?? model.verifiedAt}</span></th>
+                <th scope="row"><a href={model.sourceUrl} class="font-medium hover:text-[var(--brand-ink)]">{model.name}</a><span class="mt-1 block text-xs font-normal text-muted-foreground">{model.provider} · verified {calver(price?.verifiedAt ?? model.verifiedAt)}</span></th>
                 <td><span class="font-mono text-sm">{model.providerModelId}</span><span class="mt-1 block text-xs text-muted-foreground">{model.accessNote}</span></td>
                 <td>{current ? <a href={price.sourceUrl} class="num text-sm hover:text-[var(--brand-ink)]">{formatApiCost(price.inputPerMillion)} / M</a> : <span class="text-sm text-muted-foreground">Unavailable</span>}</td>
                 <td>{current ? <a href={price.sourceUrl} class="num text-sm hover:text-[var(--brand-ink)]">{formatApiCost(price.outputPerMillion)} / M</a> : <span class="text-sm text-muted-foreground">Unavailable</span>}</td>
@@ -84,7 +85,7 @@ const pricingData = (pricing: unknown) => pricing ? JSON.stringify(pricing).repl
 
     <section class="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(17rem,.6fr)]">
       <div><p class="eyebrow mb-3"><span class="dot" aria-hidden="true"></span>Local or hosted</p><h2 class="text-xl font-semibold">An API listing is not a local download</h2><p class="mt-2 text-muted-foreground">These entries describe vendor-hosted API access. They do not imply downloadable weights, local hardware fit, benchmark parity or a global ranking. For an open-weight alternative, check your machine in <a class="text-[var(--brand-ink)] underline underline-offset-2" href="/can-i-run">the local model catalog</a> or start with <a class="text-[var(--brand-ink)] underline underline-offset-2" href="/compare/local-vs-cloud">local versus cloud</a>.</p></div>
-      <details class="panel h-fit p-4"><summary class="cursor-pointer font-medium">Price scope and dates</summary><div class="mt-3 space-y-2 text-sm text-muted-foreground">{models.map((model) => <p><a href={model.pricing?.sourceUrl ?? model.sourceUrl} class="text-[var(--brand-ink)] underline underline-offset-2">{model.name}</a>: verified {model.pricing?.verifiedAt ?? model.verifiedAt}. {model.pricing?.notes ?? "No standard token rate is listed."}</p>)}</div></details>
+      <details class="panel h-fit p-4"><summary class="cursor-pointer font-medium">Price scope</summary><div class="mt-3 space-y-2 text-sm text-muted-foreground">{models.map((model) => <p><a href={model.pricing?.sourceUrl ?? model.sourceUrl} class="text-[var(--brand-ink)] underline underline-offset-2">{model.name}</a>: verified {calver(model.pricing?.verifiedAt ?? model.verifiedAt)}. {(model.pricing?.notes && calverText(model.pricing.notes)) ?? "No standard token rate is listed."}</p>)}</div></details>
     </section>
 
     <section class="mt-10" aria-labelledby="api-pricing-faq-heading"><p class="eyebrow mb-3"><span class="dot" aria-hidden="true"></span>FAQ</p><h2 id="api-pricing-faq-heading" class="sr-only">Frequently asked questions</h2><div class="panel divide-y divide-border">{faqs.map((faq) => <div class="p-4"><h3 class="font-medium">{faq.q}</h3><p class="mt-2 text-sm text-muted-foreground">{faq.a}</p></div>)}</div></section>

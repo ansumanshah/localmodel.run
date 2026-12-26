@@ -1,3 +1,5 @@
+import { jobPicks } from "@/lib/job-picks";
+import { BUILD_VERSION } from "@/lib/build-info";
 import type { APIRoute } from "astro";
 import {
   models,
@@ -8,7 +10,6 @@ import {
   devices,
   tools,
   platformLabel,
-  meta,
   browserModels,
   formatBytes,
 } from "@/lib/data";
@@ -27,8 +28,16 @@ export const GET: APIRoute = ({ site }) => {
   );
   lines.push("");
   lines.push(
-    `Dataset: ${allModels.length} models (${models.length} text, ${imageModels.length} image, ${videoModels.length} video, ${audioModels.length} audio), ${devices.length} devices. Catalog updated ${meta.updated}. Memory figures are estimates; see ${origin}/methodology.`,
+    `Dataset: ${allModels.length} models (${models.length} text, ${imageModels.length} image, ${videoModels.length} video, ${audioModels.length} audio), ${devices.length} devices. Version ${BUILD_VERSION}. Memory figures are estimates; see ${origin}/methodology.`,
   );
+  lines.push("");
+
+  lines.push("## Which model to run");
+  lines.push("One pick per job, each backed by tests run by someone other than the model's maker.");
+  for (const d of devices) {
+    const picks = jobPicks(d);
+    if (picks.length) lines.push(`- [${d.name}](${origin}/best-llm-for/${d.id}): ${picks.map((p) => `${p.label.toLowerCase()}, ${p.model.name}`).join("; ")}.`);
+  }
   lines.push("");
 
   lines.push("## Text LLMs");

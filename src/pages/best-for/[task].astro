@@ -23,7 +23,6 @@ export function getStaticPaths() {
 const { task } = Astro.props as { task: UseCase };
 const m = USE_CASE_META[task];
 const path = `/best-for/${task}`;
-const year = new Date(meta.updated).getFullYear();
 
 const tagged = models
   .filter((x) => useCasesFor(x).includes(task))
@@ -48,7 +47,7 @@ const smallest = [...tagged].sort((a, b) => a.q4Gb - b.q4Gb)[0];
 const bestRunnable = tagged.find((t) => t.runs > 0); // highest-ranked one a tracked device actually runs
 const sources = dedupeSources(...tagged.slice(0, 8).map((t) => t.model.sources));
 
-const title = `Best local ${m.title} models (${year}) · localmodel.run`;
+const title = `Best local ${m.title} models · localmodel.run`;
 const description = truncate(
   `${tagged.length} local ${m.title} models you can run on your own hardware, ranked, with the memory each needs at Q4_K_M and which of ${devices.length} devices run it. ${m.blurb}`,
 );
@@ -201,7 +200,7 @@ const jsonLd = [
     </nav>
 
     <p class="mt-6 text-xs text-muted-foreground">
-      Memory is computed at Q4_K_M; catalog updated {meta.updated}. See <a href="/methodology" class="underline">methodology</a>.
+      Memory is computed at Q4_K_M. See <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>
 </Base>

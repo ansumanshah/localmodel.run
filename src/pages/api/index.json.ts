@@ -1,3 +1,4 @@
+import { BUILD_VERSION } from "@/lib/build-info";
 import type { APIRoute } from "astro";
 import { allModels, browserModels, devices, meta } from "@/lib/data";
 import { json } from "@/lib/api";
@@ -11,7 +12,7 @@ export const GET: APIRoute = ({ site }) => {
     description:
       "Check local model hardware fit, browse hosted API rates, and find the right tool. Free, no auth.",
     version: "1",
-    updated: meta.updated,
+    site_version: BUILD_VERSION, updated: meta.updated,
     counts: {
       models: allModels.length,
       devices: devices.length,

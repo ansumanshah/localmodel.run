@@ -1,7 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
-import { imageModels, videoModels, audioModels, meta } from "@/lib/data";
+import { imageModels, videoModels, audioModels } from "@/lib/data";
 import { modalityNeed } from "@/lib/compute-mm";
 import type { ModelRow } from "@/data/types";
 import { breadcrumbLd, itemListLd, truncate } from "@/lib/seo";
@@ -60,7 +60,7 @@ const jsonLd = [
       </h1>
       <p class="mt-4 max-w-2xl text-pretty text-lg text-muted-foreground">
         Text is not the only thing you can run locally. Pick a type to see the models ranked by the
-        GPU memory a run uses, with the tools and hardware each needs. Catalog updated {meta.updated}.
+        GPU memory a run uses, with the tools and hardware each needs.
       </p>
       <p class="verdict-text mt-3 max-w-2xl text-pretty">
         Short answer: the lightest model in each type needs {cats.map((c) => `~${Math.round(c.min * 10) / 10} GB for ${c.title.toLowerCase()}`).join(", ")}. Text models are on <a href="/can-i-run" class="underline">can I run</a>.
