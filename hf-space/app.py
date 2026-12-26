@@ -72,9 +72,19 @@ def round1(n: float) -> float:
     return math.floor(n * 10 + 0.5) / 10
 
 
+def quant_ladder(model: dict) -> list:
+    """A model with its own low-bit file has only that file. mirrors compute.ts."""
+    native = model.get("native_quant")
+    if native:
+        return [{"key": "q4_k_m", "label": native["label"], "bpw": BPW["q4_k_m"]}]
+    return QUANT_LADDER
+
+
 def is_measured(model: dict, quant: str) -> bool:
     field = MEASURED_FIELD.get(quant)
-    return bool(field and model.get(field))
+    return bool(
+        (field and model.get(field)) or (quant == "q4_k_m" and model.get("native_quant"))
+    )
 
 
 def weights_gb(model: dict, quant: str) -> float:
@@ -83,13 +93,16 @@ def weights_gb(model: dict, quant: str) -> float:
     field = MEASURED_FIELD.get(quant)
     if field and model.get(field):
         return model[field]
+    if quant == "q4_k_m" and model.get("native_quant"):
+        return model["native_quant"]["gb"]
     return round1((model["params_b"] * BPW[quant]) / 8)
 
 
 def kv_cache_gb(model: dict, context_k: float) -> float:
     """KV-cache memory at a context length (GB), GQA-adjusted, sublinear.
     mirrors compute.ts: KV_GB_PER_KTOK * sqrt(params_b) * contextK."""
-    return round1(KV_GB_PER_KTOK * math.sqrt(model["params_b"]) * context_k)
+    per_ktok = model.get("kv_gb_per_ktok") or KV_GB_PER_KTOK * math.sqrt(model["params_b"])
+    return round1(per_ktok * context_k)
 
 
 def total_gb(model: dict, quant: str, context_k: float) -> float:
@@ -127,6 +140,7 @@ def speed_class(model: dict, device: dict) -> str:
         if model.get("is_moe") and model.get("active_params_b")
         else model["params_b"]
     )
+    eff_b *= model.get("weight_reads_per_token") or 1
     cat = device.get("category", "")
     mem_type = device.get("memory_type", "")
     if cat in ("iphone", "android"):
@@ -199,7 +213,7 @@ def check_compatibility(model_name: str, device_name: str, context_k: float) -> 
     # every quant AND whether it fits THIS device. Measured sizes unstarred.
     rows = []
     any_derived = False
-    for q in QUANT_LADDER:
+    for q in quant_ladder(model):
         t = total_gb(model, q["key"], ctx)
         fit = verdict_at(t, usable)
         measured = is_measured(model, q["key"])
@@ -221,7 +235,7 @@ def check_compatibility(model_name: str, device_name: str, context_k: float) -> 
 **{model_name}** ({params}) on **{device_name}**
 
 ### Needs ~{q4_total} GB &nbsp;·&nbsp; you have ~{usable} GB usable &nbsp;·&nbsp; speed: {SPEED_LABEL[spd]}
-Q4_K_M baseline, weights + KV cache ({kv} GB @ {ctx}k) + {OVERHEAD_GB} GB overhead.
+{quant_ladder(model)[0]['label'] if model.get('native_quant') else 'Q4_K_M'} baseline, weights + KV cache ({kv} GB @ {ctx}k) + {OVERHEAD_GB} GB overhead.
 
 ### Which quant fits {device_name}?
 | Quant | Size (total, {ctx}k ctx) | Fits |

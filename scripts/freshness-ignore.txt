@@ -33,8 +33,7 @@ lfm2.5-thinking   # in catalog (2026-08-01) as lfm2.5-1.2b-thinking
 glm-4.7-flash   # in catalog (2026-08-01), 30B-A3B MoE, MIT
 olmo-3.1   # in catalog (2026-08-01) as olmo-3.1-32b-instruct; -Think variant deferred (budget)
 laguna-s-2.1   # in catalog (2026-08-01), Poolside AI's 118B-A8B coding-agent flagship, OpenMDW-1.1
-qwen3.5   # real (multimodal family, 0.8b-397b-cloud) but Qwen3.6 already represents this
-          # generation in the catalog; deferred to a follow-up pass given the CF file budget
+qwen3.5   # in catalog (2026-12-26) as qwen3.5-4b + qwen3.5-9b; larger sizes covered by Qwen3.6 and Qwen3.8
 minimax-m2.5   # cloud-only on Ollama; superseded by minimax-m3 (already in catalog)
 kimi-k2.5   # cloud-only on Ollama; superseded by kimi-k2.6 (already in catalog)
 glm-ocr   # OCR-specialized encoder-decoder, out of catalog scope (same class as medgemma)
@@ -94,7 +93,7 @@ d3   # decision/classification scorer, not general generation
 phonon   # local TTS deferred: vendor reports loaded allocation, not a verified runtime peak memory anchor
 minimax-m3.1-flash   # local weights exist; inspected GGUF repos lack a complete comparable Q4_K_M export
 d1-omni   # non-generative multimodal decision scorer
-bonsai-2   # ternary Q2_0/PTQ1_0/PQ2_0 artifacts do not match the Q4_K_M memory baseline
+bonsai-2   # superseded by ternary-bonsai-2.5-27b (in catalog 2026-12-26, sized at its native Q2_0)
 beam   # verified Q4_K_M weights alone are 302407122944 bytes, beyond tracked hardware
 muse-spark-open   # local Q4_K_S and UD-Q4_K_XL exist, but no verified comparable Q4_K_M export
 pplx-decider   # decision scorer, not general generation
@@ -121,3 +120,4 @@ hy4   # Ollama lists cloud only; 774B, verified Q4_K_M is 470 GB (AngelSlim/Hy4-
 kimi-k3.1-pro   # Ollama lists cloud only; 2.81T parameters, smallest verified GGUFs are 593 GB+ (IQ1_S), no comparable Q4_K_M, beyond tracked hardware
 autotrust-jev   # decision scorer, not general generation
 pplx-decider-flash   # decision scorer, not general generation
+muse-glimmer-1.5   # in catalog (2026-12-26) as muse-glimmer-1.5-30b

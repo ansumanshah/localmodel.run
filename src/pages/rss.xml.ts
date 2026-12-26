@@ -1,7 +1,7 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 import { models, devices } from "@/lib/data";
-import { canRun, estimateMemory } from "@/lib/compute";
+import { canRun, estimateMemory, quantLabel } from "@/lib/compute";
 
 function parseRelease(rel: string | null): Date {
   if (!rel) return new Date("2026-06-14T00:00:00Z");
@@ -21,10 +21,10 @@ export function GET(context: APIContext) {
       return {
         title: `${m.name}: ~${q4.totalGb} GB to run locally`,
         // Lead with the number + the device count: the lede newsletters/AI summarisers absorb.
-        description: `${m.name} (${m.params_b}B${m.is_moe ? " MoE" : ""}) needs ~${q4.totalGb} GB at Q4_K_M and runs on ${runs} of ${devices.length} tracked devices.`,
+        description: `${m.name} (${m.params_b}B${m.is_moe ? " MoE" : ""}) needs ~${q4.totalGb} GB at ${quantLabel(m)} and runs on ${runs} of ${devices.length} tracked devices.`,
         link: `/model/${m.id}`,
         pubDate: parseRelease(m.release),
-        content: `<p><strong>${m.name}</strong> (${m.params_b}B${m.is_moe ? ` MoE, ${m.active_params_b}B active` : ""}) needs about <strong>${q4.totalGb} GB</strong> at Q4_K_M and runs on <strong>${runs} of ${devices.length}</strong> tracked devices.</p><p><a href="https://localmodel.run/model/${m.id}">Full memory breakdown and per-device verdicts &rarr;</a></p>`,
+        content: `<p><strong>${m.name}</strong> (${m.params_b}B${m.is_moe ? ` MoE, ${m.active_params_b}B active` : ""}) needs about <strong>${q4.totalGb} GB</strong> at ${quantLabel(m)} and runs on <strong>${runs} of ${devices.length}</strong> tracked devices.</p><p><a href="https://localmodel.run/model/${m.id}">Full memory breakdown and per-device verdicts &rarr;</a></p>`,
       };
     });
 

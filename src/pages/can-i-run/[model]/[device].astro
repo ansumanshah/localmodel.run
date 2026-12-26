@@ -38,6 +38,7 @@ import {
   breakevenMtok,
   DEFAULT_KWH_USD,
   DEFAULT_CLOUD_USD_PER_MTOK,
+  quantLabel,
 } from "@/lib/compute";
 import { canRunModality, modalitySpec } from "@/lib/compute-mm";
 import { badgeContent, badgeWidth } from "@/lib/badge";
@@ -91,6 +92,7 @@ const panelVc = verdictColor[result.verdict];
 // Memory needed for the bar: text uses the estimator total, non-text uses the
 // sourced peak-VRAM anchor.
 const q4 = estimateMemory(model, "q4_k_m");
+const qLabel = quantLabel(model);
 const spec = isText ? null : modalitySpec(model);
 const neededGb = isText ? q4.totalGb : (result.neededGb ?? 0);
 
@@ -171,7 +173,7 @@ const lightestRunner = otherDevices[0] ?? null;
 const shortfallGb = Math.round((neededGb - usable) * 10) / 10;
 const whyNotFit =
   !fits && !result.noRuntime
-    ? `The gap is about ${shortfallGb} GB: ${model.name} needs roughly ${neededGb} GB${isText ? " at Q4_K_M" : ""} and ${device.name} leaves only about ${usable} GB usable for a model. ${
+    ? `The gap is about ${shortfallGb} GB: ${model.name} needs roughly ${neededGb} GB${isText ? ` at ${qLabel}` : ""} and ${device.name} leaves only about ${usable} GB usable for a model. ${
         lightestRunner
           ? `The lightest tracked hardware that runs ${model.name} is the ${lightestRunner.name} at ${lightestRunner.memory_gb} GB.`
           : `No single tracked device has enough memory; ${model.name} needs a multi-GPU or high-memory rig.`
@@ -188,13 +190,13 @@ const pageUrl = new URL(path, Astro.site).href;
 const shareTitle = `${titleBase} ${verdictLabelShort(result.verdict)}.`;
 const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(pageUrl)}`;
 const redditUrl = `https://www.reddit.com/submit?url=${encodeURIComponent(pageUrl)}&title=${encodeURIComponent(shareTitle)}`;
-const quantWord = isText ? "Q4_K_M" : (result.quantLabel ?? "Q4");
+const quantWord = isText ? qLabel : (result.quantLabel ?? "Q4");
 const shareMarkdown = `**${model.name} on ${device.name}: ${verdictLabel(result.verdict)}.** Needs ~${neededGb} GB at ${quantWord}; ${device.name} has ~${usable} GB usable.\nFull breakdown: ${pageUrl}`;
 
 const verdictText = isText
   ? fits
-    ? `Yes. ${model.name} runs on ${device.name} at ${result.quant ? QUANT_LABEL[result.quant] : "Q4_K_M"} (~${result.estimate?.totalGb} GB of ~${usable} GB usable).`
-    : `No. ${model.name} needs ~${q4.totalGb} GB even at Q4_K_M, but ${device.name} only has ~${usable} GB usable.`
+    ? `Yes. ${model.name} runs on ${device.name} at ${quantLabel(model, result.quant)} (~${result.estimate?.totalGb} GB of ~${usable} GB usable).`
+    : `No. ${model.name} needs ~${q4.totalGb} GB even at ${qLabel}, but ${device.name} only has ~${usable} GB usable.`
   : fits
     ? `Yes. ${model.name} runs on ${device.name} at ${result.quantLabel} (~${neededGb} GB of ~${usable} GB usable).`
     : result.reason;
@@ -213,6 +215,7 @@ const memoryAnswerOpener =
         : `${device.name} does not have enough memory.`;
 
 const toolAnswerText =
+  model.stock_runtime === false && model.engine_note ? model.engine_note :
   platform === "ios"
     ? tool
       ? `On iPhone and iPad, ${tool.beginner.name} (${tool.beginner.why}) is the standard choice. ${tool.gotcha}`
@@ -251,7 +254,7 @@ const faqs: FaqItem[] = isText
       { q: `Can ${device.name} run ${model.name}?`, a: verdictText },
       {
         q: `How much memory does ${model.name} need?`,
-        a: `${memoryAnswerOpener} At Q4_K_M the weights are ~${model.q4_k_m_gb ?? q4.weightsGb} GB; with KV cache and runtime overhead, budget ~${q4.totalGb} GB at a 4k context. ${model.is_moe ? `It is a Mixture-of-Experts model (${model.params_b}B total / ${model.active_params_b}B active), so all experts must stay in memory; memory tracks total params, not active params.` : ""}`,
+        a: `${memoryAnswerOpener} At ${qLabel} the weights are ~${model.q4_k_m_gb ?? q4.weightsGb} GB; with KV cache and runtime overhead, budget ~${q4.totalGb} GB at a 4k context. ${model.is_moe ? `It is a Mixture-of-Experts model (${model.params_b}B total / ${model.active_params_b}B active), so all experts must stay in memory; memory tracks total params, not active params.` : ""}`,
       },
       { q: `What is the best tool to run ${model.name} on ${platformLabel(platform)}?`, a: toolAnswerText },
     ]
@@ -291,7 +294,7 @@ if (fits && commands.length > 0) {
   jsonLd.push(
     howToLd({
       name: `How to run ${model.name} on ${device.name}`,
-      description: `Commands to load ${model.name} at ${result.quant ? QUANT_LABEL[result.quant] : "Q4_K_M"} on ${device.name}.`,
+      description: `Commands to load ${model.name} at ${quantLabel(model, result.quant)} on ${device.name}.`,
       url: path,
       origin: Astro.site!.href,
       steps: commands.filter((c) => c.tool !== "Noodle").map((c) => ({ name: `Run with ${c.tool}`, text: c.cmd })),
@@ -373,7 +376,7 @@ if (fits && commands.length > 0) {
       <div class="wire mx-5" aria-hidden="true"></div>
       <dl class="flex flex-wrap gap-x-6 gap-y-3 px-5 py-4">
         <div class="stat">
-          <dt class="stat-label">{isText ? "Q4_K_M needed" : `Peak ${memWord}`}</dt>
+          <dt class="stat-label">{isText ? `${qLabel} needed` : `Peak ${memWord}`}</dt>
           <dd class="stat-val num text-base">~{neededGb} GB</dd>
         </div>
         <div class="stat">
@@ -387,7 +390,7 @@ if (fits && commands.length > 0) {
         {isText && result.quant && (
           <div class="stat">
             <dt class="stat-label">Best quant</dt>
-            <dd class="stat-val text-base">{QUANT_LABEL[result.quant]}</dd>
+            <dd class="stat-val text-base">{quantLabel(model, result.quant)}</dd>
           </div>
         )}
         {!isText && result.quantLabel && (
@@ -495,6 +498,10 @@ if (fits && commands.length > 0) {
       </section>
     )}
 
+    {isText && fits && model.engine_note && (
+      <p class="mt-8 rounded-md border border-border bg-card p-3 text-sm"><strong class="text-foreground">Before you install:</strong> <span class="text-muted-foreground">{model.engine_note}</span></p>
+    )}
+
     {isText && fits && commands.length > 0 && (
       <section class="mt-8">
         <p class="eyebrow mb-3"><span class="dot" aria-hidden="true"></span>Run it</p>
@@ -504,7 +511,7 @@ if (fits && commands.length > 0) {
             <span class="panel-label">{platformLabel(platform)}</span>
           </div>
           <div class="space-y-3 p-5">
-            <p class="text-sm text-muted-foreground">{commands.length > 1 ? `Pick your tool. All ${commands.length} load the same Q4_K_M weights.` : "Loads the Q4_K_M weights."}</p>
+            <p class="text-sm text-muted-foreground">{commands.length > 1 ? `Pick your tool. All ${commands.length} load the same ${qLabel} weights.` : `Loads the ${qLabel} weights.`}</p>
             {commands.map((c) => <Command code={c.cmd} label={c.tool} />)}
           </div>
         </div>
@@ -512,7 +519,7 @@ if (fits && commands.length > 0) {
       </section>
     )}
 
-    {isText && !command && tool && (
+    {isText && !command && tool && model.stock_runtime !== false && (
       <section class="mt-8">
         <p class="eyebrow mb-3"><span class="dot" aria-hidden="true"></span>How to run it</p>
         <div class="panel p-5">
@@ -549,7 +556,7 @@ if (fits && commands.length > 0) {
                 <dd class="num text-foreground">{model.params_b}B{model.is_moe ? ` (MoE, ${model.active_params_b}B active)` : ""}</dd>
               </div>
               <div class="flex justify-between">
-                <dt class="stat-label self-center">Q4_K_M size</dt>
+                <dt class="stat-label self-center">{qLabel} size</dt>
                 <dd class="num text-foreground">{model.q4_k_m_gb ?? q4.weightsGb} GB</dd>
               </div>
               {model.q8_0_gb && (

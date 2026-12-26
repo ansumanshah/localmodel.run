@@ -9,6 +9,7 @@ import {
   estOffloadTokPerSec,
   estTokPerSec,
   kvCacheGb,
+  quantLabel,
   quantLadderSizes,
   round1,
   usableGb,
@@ -247,5 +248,43 @@ describe("running cost", () => {
   });
   test("null when local isn't cheaper per token", () => {
     expect(breakevenMtok(rtx4090, 2.0, 0.5)).toBeNull();
+  });
+});
+
+describe("models with only their own low-bit file", () => {
+  const native = model({ params_b: 27, native_quant: { label: "Q2_0", gb: 7.15 } });
+  const mac = device({ category: "mac", memory_type: "unified", memory_gb: 64, usable_memory_gb: 48 });
+
+  test("use that file's size and label instead of a Q4_K_M guess", () => {
+    expect(weightsGb(native, "q4_k_m")).toBe(7.15);
+    expect(quantLabel(native)).toBe("Q2_0");
+    expect(quantLadderSizes(native)).toEqual([{ label: "Q2_0", gb: 7.15, measured: true }]);
+    expect(canRun(native, mac).reason).toContain("at Q2_0");
+  });
+
+  test("are never offered a Q8_0 or FP16 upgrade that does not exist", () => {
+    expect(canRun(native, mac).upgradeQuant).toBeNull();
+  });
+
+  test("ordinary models keep Q4_K_M", () => {
+    expect(quantLabel(model())).toBe("Q4_K_M");
+  });
+});
+
+describe("looped models", () => {
+  const gpu = device({ category: "nvidia", memory_type: "vram", memory_gb: 24, bandwidth_gbs: 800 });
+  const once = model({ q4_k_m_gb: 4 });
+  const twice = model({ q4_k_m_gb: 4, weight_reads_per_token: 2 });
+
+  test("speed falls by the number of times the weights are read", () => {
+    expect(estTokPerSec(twice, gpu)!).toBeCloseTo(estTokPerSec(once, gpu)! / 2, 0);
+  });
+
+  test("the file still takes the same memory", () => {
+    expect(estimateMemory(twice, "q4_k_m").weightsGb).toBe(4);
+  });
+
+  test("a KV cache measured from the config replaces the size-based rule", () => {
+    expect(kvCacheGb(model({ kv_gb_per_ktok: 0.172 }), 32)).toBe(5.5);
   });
 });

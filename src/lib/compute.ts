@@ -33,6 +33,12 @@ export const QUANT_LABEL: Record<Quant, string> = {
   fp16: "FP16",
 };
 
+/** Label for a quant of this model. A model with no Q4_K_M file uses its own low-bit file. */
+export function quantLabel(model: ModelRow, quant: Quant | null = "q4_k_m"): string {
+  const q = quant ?? "q4_k_m";
+  return q === "q4_k_m" && model.native_quant ? model.native_quant.label : QUANT_LABEL[q];
+}
+
 // Full quant ladder for display. Sizes use measured values where we have them,
 // else bits-per-weight (llama.cpp k-quant table). MoE sizes scale with TOTAL params.
 export const QUANT_LADDER: { key: string; label: string; bpw: number }[] = [
@@ -48,6 +54,9 @@ export const QUANT_LADDER: { key: string; label: string; bpw: number }[] = [
 export function quantLadderSizes(
   model: ModelRow,
 ): { label: string; gb: number; measured: boolean }[] {
+  // Bits-per-weight guesses would invent files nobody publishes for these.
+  if (model.native_quant)
+    return [{ label: model.native_quant.label, gb: model.native_quant.gb, measured: true }];
   return QUANT_LADDER.map((q) => {
     if (q.key === "q4_k_m" && model.q4_k_m_gb)
       return { label: q.label, gb: model.q4_k_m_gb, measured: true };
@@ -76,6 +85,7 @@ export const DEFAULT_CONTEXT_K = 4;
 export function weightsGb(model: ModelRow, quant: Quant): number {
   // Prefer the measured on-disk size when we have it (most accurate).
   if (quant === "q4_k_m" && model.q4_k_m_gb) return model.q4_k_m_gb;
+  if (quant === "q4_k_m" && model.native_quant) return model.native_quant.gb;
   if (quant === "q8_0" && model.q8_0_gb) return model.q8_0_gb;
   if (quant === "fp16" && model.fp16_gb) return model.fp16_gb;
   return round1((model.params_b * BPW[quant]) / 8);
@@ -83,7 +93,7 @@ export function weightsGb(model: ModelRow, quant: Quant): number {
 
 /** Approx KV-cache memory at a context length (GB), GQA-adjusted, sublinear in size. */
 export function kvCacheGb(model: ModelRow, contextK: number): number {
-  return round1(KV_GB_PER_KTOK * Math.sqrt(model.params_b) * contextK);
+  return round1((model.kv_gb_per_ktok ?? KV_GB_PER_KTOK * Math.sqrt(model.params_b)) * contextK);
 }
 
 export interface MemoryEstimate {
@@ -153,6 +163,7 @@ export function canRun(
   const usable = usableGb(device);
   const q4 = estimateMemory(model, "q4_k_m", contextK);
   const speed = speedClass(model, device);
+  const label = quantLabel(model);
 
   if (q4.totalGb > usable) {
     return {
@@ -163,13 +174,14 @@ export function canRun(
       usableGb: usable,
       headroomGb: round1(usable - q4.totalGb),
       speed: "none",
-      reason: `Needs ~${q4.totalGb} GB even at Q4_K_M, but only ~${usable} GB is usable.`,
+      reason: `Needs ~${q4.totalGb} GB even at ${label}, but only ~${usable} GB is usable.`,
     };
   }
 
   // Best higher-quality quant that still fits (for the "you can go higher" note).
   let upgrade: Quant | null = null;
   for (const q of ["fp16", "q8_0"] as Quant[]) {
+    if (model.native_quant) break; // the low-bit file is the full-quality release
     if (estimateMemory(model, q, contextK).totalGb <= usable) {
       upgrade = q;
       break;
@@ -187,8 +199,8 @@ export function canRun(
     headroomGb: headroom,
     speed,
     reason: tight
-      ? `Fits at Q4_K_M (~${q4.totalGb} GB of ~${usable} GB usable) but with little headroom. ${tightAdvice(device)}`
-      : `Runs at Q4_K_M using ~${q4.totalGb} GB of ~${usable} GB usable${upgrade ? `. You have room for ${QUANT_LABEL[upgrade]} for higher quality` : ""}.`,
+      ? `Fits at ${label} (~${q4.totalGb} GB of ~${usable} GB usable) but with little headroom. ${tightAdvice(device)}`
+      : `Runs at ${label} using ~${q4.totalGb} GB of ~${usable} GB usable${upgrade ? `. You have room for ${QUANT_LABEL[upgrade]} for higher quality` : ""}.`,
   };
 }
 
@@ -210,7 +222,8 @@ function tightAdvice(device: DeviceRow): string {
 }
 
 function speedClass(model: ModelRow, device: DeviceRow): SpeedClass {
-  const effB = model.is_moe && model.active_params_b ? model.active_params_b : model.params_b;
+  const activeB = model.is_moe && model.active_params_b ? model.active_params_b : model.params_b;
+  const effB = activeB * (model.weight_reads_per_token ?? 1);
   // Phones/CPU are memory-bandwidth limited; GPUs/Apple-Silicon are quick.
   if (device.category === "iphone" || device.category === "android") {
     return effB <= 4 ? "ok" : "slow";
@@ -248,12 +261,12 @@ export function estTokPerSec(
 ): number | null {
   const bw = device.bandwidth_gbs;
   if (bw == null || model.is_moe) return null;
-  const w = weightsGb(model, quant); // weights are read once per generated token; they dominate
+  const w = weightsGb(model, quant); // read once per generated token, more for looped models; they dominate
   if (!w) return null;
   // At a non-zero context the KV cache is re-read every token too, so generation
   // slows as the window fills. contextK = 0 (default) is the empty-context peak,
   // which is what the headline pill shows; the model page shows the curve.
-  const perTokenGb = w + (contextK > 0 ? kvCacheGb(model, contextK) : 0);
+  const perTokenGb = w * (model.weight_reads_per_token ?? 1) + (contextK > 0 ? kvCacheGb(model, contextK) : 0);
   const eff = TPS_EFFICIENCY[device.category] ?? 0.6;
   const tps = (bw / perTokenGb) * eff;
   return tps >= 1 ? Math.round(tps) : Math.round(tps * 10) / 10;
@@ -294,8 +307,9 @@ export function estOffloadTokPerSec(
   const fResident = Math.max(0, Math.min(1, usable / w)); // fraction of weights kept in VRAM
   const effGpu = TPS_EFFICIENCY[device.category] ?? 0.6;
   const secPerToken =
-    (fResident * w) / (effGpu * bwGpu) +
-    ((1 - fResident) * w) / (RAM_EFFICIENCY * SYSTEM_RAM_BW_GBS);
+    (model.weight_reads_per_token ?? 1) *
+    ((fResident * w) / (effGpu * bwGpu) +
+      ((1 - fResident) * w) / (RAM_EFFICIENCY * SYSTEM_RAM_BW_GBS));
   const tps = 1 / secPerToken;
   if (tps < 0.2) return null; // slower than this isn't worth suggesting
   return tps >= 1 ? Math.round(tps) : Math.round(tps * 10) / 10;

@@ -9,7 +9,7 @@ import {
   browserModels,
   formatBytes,
 } from "@/lib/data";
-import { estimateMemory } from "@/lib/compute";
+import { estimateMemory, quantLabel } from "@/lib/compute";
 import { modalityNeed } from "@/lib/compute-mm";
 
 // llms-full.txt, fuller, self-contained facts so an answer engine can cite
@@ -30,8 +30,8 @@ export const GET: APIRoute = ({ site }) => {
     out.push(
       `### ${m.name} (${origin}/model/${m.id})\n` +
         `- Params: ${m.params_b}B${m.is_moe ? ` (MoE, ${m.active_params_b}B active per token)` : ""}\n` +
-        `- Q4_K_M on disk: ${m.q4_k_m_gb ?? "n/a"} GB; Q8_0: ${m.q8_0_gb ?? "n/a"} GB\n` +
-        `- Est. memory to run (Q4_K_M, 4k ctx): ~${e.totalGb} GB\n` +
+        `- ${quantLabel(m)} on disk: ${m.q4_k_m_gb ?? m.native_quant?.gb ?? "n/a"} GB; Q8_0: ${m.q8_0_gb ?? "n/a"} GB\n` +
+        `- Est. memory to run (${quantLabel(m)}, 4k ctx): ~${e.totalGb} GB\n` +
         `- Context: ${m.default_context_k}k; Ollama: ${m.ollama_tag ?? "n/a"}; Released: ${m.release ?? "n/a"}\n` +
         `- Sources: ${m.sources.join(", ")}`,
     );

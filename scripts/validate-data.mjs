@@ -65,7 +65,15 @@ for (const m of textModels) {
   if (!(m.params_b > 0)) errors.push(`${m.id}: params_b must be > 0`);
   if (!Array.isArray(m.sources) || m.sources.length === 0) errors.push(`${m.id}: no sources`);
   if (m.is_moe && !(m.active_params_b > 0)) warnings.push(`${m.id}: MoE without active_params_b`);
-  if (m.q4_k_m_gb == null) warnings.push(`${m.id}: no Q4_K_M size`);
+  if (m.native_quant != null) {
+    if (!m.native_quant.label || !(m.native_quant.gb > 0)) errors.push(`${m.id}: native_quant needs a label and a size`);
+    if (m.q4_k_m_gb != null) errors.push(`${m.id}: native_quant is only for models with no Q4_K_M`);
+  }
+  if (m.weight_reads_per_token != null && !(m.weight_reads_per_token > 1 && m.weight_reads_per_token < 10))
+    errors.push(`${m.id}: weight_reads_per_token must be between 1 and 10`);
+  if (m.kv_gb_per_ktok != null && !(m.kv_gb_per_ktok > 0)) errors.push(`${m.id}: kv_gb_per_ktok must be > 0`);
+  if (m.stock_runtime === false && !m.engine_note) errors.push(`${m.id}: stock_runtime false needs an engine_note`);
+  if (m.q4_k_m_gb == null && m.native_quant == null) warnings.push(`${m.id}: no Q4_K_M size`);
   if (m.q4_k_m_gb && m.q4_k_m_gb > m.params_b) warnings.push(`${m.id}: Q4 size > params (suspicious)`);
 }
 

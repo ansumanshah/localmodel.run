@@ -4,7 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import VerdictBadge from "@/components/VerdictBadge.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
 import { allModels, categoryDevices, CATEGORY_LABEL, modelModality, meta } from "@/lib/data";
-import { canRun, estimateMemory } from "@/lib/compute";
+import { canRun, estimateMemory, quantLabel } from "@/lib/compute";
 import { canRunModality, modalityNeed, modalitySpec } from "@/lib/compute-mm";
 import { breadcrumbLd, techArticleLd, itemListLd, truncate } from "@/lib/seo";
 
@@ -16,6 +16,7 @@ const { model } = Astro.props;
 const modality = modelModality(model);
 const isText = modality === "text";
 const q4 = estimateMemory(model, "q4_k_m");
+const qLabel = quantLabel(model);
 const need = isText ? null : modalityNeed(model);
 const spec = isText ? null : modalitySpec(model);
 const kindWord =
@@ -47,7 +48,7 @@ const titleBase = `Can I run ${model.name}? Device compatibility`;
 const title = `${titleBase} · localmodel.run`;
 const description = isText
   ? truncate(
-      `Check if your device can run ${model.name} (${model.params_b}B${model.is_moe ? ` MoE, ${model.active_params_b}B active` : ""}). Needs ~${model.q4_k_m_gb ?? q4.weightsGb} GB at Q4_K_M (~${q4.totalGb} GB with overhead). Pick your device below.`,
+      `Check if your device can run ${model.name} (${model.params_b}B${model.is_moe ? ` MoE, ${model.active_params_b}B active` : ""}). Needs ~${model.q4_k_m_gb ?? q4.weightsGb} GB at ${qLabel} (~${q4.totalGb} GB with overhead). Pick your device below.`,
     )
   : truncate(
       `Check if your hardware can run ${model.name} (${paramLabel} ${archWord}${kindWord}). Peak ~${need!.neededGb} GB ${memWord} at ${need!.quantLabel}. Pick your device below.`,
@@ -112,7 +113,7 @@ const jsonLd = [
     {isText ? (
       <p class="mt-4 text-pretty text-lg text-muted-foreground">
         {model.name} is a {model.params_b}B{model.is_moe ? ` MoE (${model.active_params_b}B active)` : ""} model.
-        At Q4_K_M the weights are <strong class="text-foreground">~{model.q4_k_m_gb ?? q4.weightsGb} GB</strong>;
+        At {qLabel} the weights are <strong class="text-foreground">~{model.q4_k_m_gb ?? q4.weightsGb} GB</strong>;
         with KV cache and runtime overhead, budget <strong class="text-foreground">~{q4.totalGb} GB</strong>.
         Select your hardware below to see the full compatibility breakdown.
       </p>

@@ -5,7 +5,7 @@ import VerdictBadge from "@/components/VerdictBadge.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
 import Sources from "@/components/Sources.astro";
 import { models, devices, meta, dedupeSources, installCommands } from "@/lib/data";
-import { canRun, estimateMemory, QUANT_LABEL, estTokPerSec } from "@/lib/compute";
+import { canRun, estimateMemory, estTokPerSec, quantLabel } from "@/lib/compute";
 import {
   breadcrumbLd,
   faqLd,
@@ -28,6 +28,7 @@ const path = `/rig-for/${model.id}`;
 const year = new Date(meta.updated).getFullYear();
 
 const q4 = estimateMemory(model, "q4_k_m");
+const qLabel = quantLabel(model);
 const q8 = estimateMemory(model, "q8_0");
 
 const results = devices.map((d) => ({ device: d, result: canRun(model, d) }));
@@ -76,31 +77,31 @@ const sources = dedupeSources(model.sources);
 
 const title = `${model.name}: what hardware do you need to run it? (${year}) · localmodel.run`;
 const description = truncate(
-  `${model.name} needs ~${q4.totalGb} GB at Q4_K_M. The lightest hardware that runs it is ${minDevice ? minDevice.name : "a high-memory machine"}. ${fitting.length} of ${results.length} devices can run it, ranked, with the exact memory math.`,
+  `${model.name} needs ~${q4.totalGb} GB at ${qLabel}. The lightest hardware that runs it is ${minDevice ? minDevice.name : "a high-memory machine"}. ${fitting.length} of ${results.length} devices can run it, ranked, with the exact memory math.`,
 );
 
 const faqs: FaqItem[] = [
   {
     q: `What is the minimum hardware to run ${model.name}?`,
     a: minDevice
-      ? `${minDevice.name} is the lightest device that runs ${model.name}, using ~${q4.totalGb} GB at Q4_K_M of its ~${fitting[0].result.usableGb} GB usable. Anything with less usable memory cannot load it.`
-      : `${model.name} needs ~${q4.totalGb} GB at Q4_K_M, more than any device tested here has usable; you need a high-memory Mac or a multi-GPU rig.`,
+      ? `${minDevice.name} is the lightest device that runs ${model.name}, using ~${q4.totalGb} GB at ${qLabel} of its ~${fitting[0].result.usableGb} GB usable. Anything with less usable memory cannot load it.`
+      : `${model.name} needs ~${q4.totalGb} GB at ${qLabel}, more than any device tested here has usable; you need a high-memory Mac or a multi-GPU rig.`,
   },
   {
     q: `How much memory does ${model.name} need?`,
-    a: `At Q4_K_M it needs about ${q4.totalGb} GB (weights ~${model.q4_k_m_gb ?? q4.weightsGb} GB + KV cache + overhead at 4k context). At Q8_0 budget ~${q8.totalGb} GB.`,
+    a: `At ${qLabel} it needs about ${q4.totalGb} GB (weights ~${model.q4_k_m_gb ?? q4.weightsGb} GB + KV cache + overhead at 4k context).${model.native_quant ? "" : ` At Q8_0 budget ~${q8.totalGb} GB.`}`,
   },
   {
     q: `Can I run ${model.name} on a Mac?`,
     a: anyMac
       ? `Yes. ${model.name} runs on Apple Silicon with enough unified memory; the ranked list below shows the lightest Mac that fits.`
-      : `Not on the Macs tested here. ${model.name} needs ~${q4.totalGb} GB at Q4_K_M, which exceeds the usable unified memory on the Mac configs listed.`,
+      : `Not on the Macs tested here. ${model.name} needs ~${q4.totalGb} GB at ${qLabel}, which exceeds the usable unified memory on the Mac configs listed.`,
   },
   {
     q: `Can I run ${model.name} on a phone?`,
     a: anyPhone
       ? `Yes, on higher-memory phones. ${model.name} fits on the phones marked "runs" below, though expect slower speeds than a desktop GPU.`
-      : `No. ${model.name} is too large for current phone memory at Q4_K_M; stick to a laptop, desktop GPU, or Mac.`,
+      : `No. ${model.name} is too large for current phone memory at ${qLabel}; stick to a laptop, desktop GPU, or Mac.`,
   },
 ];
 
@@ -135,21 +136,21 @@ const jsonLd = [
     ? [
         howToLd({
           name: `How to run ${model.name} locally`,
-          description: `Pick hardware with at least ~${q4.totalGb} GB free, install a runtime, and run ${model.name} at Q4_K_M.`,
+          description: `Pick hardware with at least ~${q4.totalGb} GB free, install a runtime, and run ${model.name} at ${qLabel}.`,
           url: path,
           origin: Astro.site!.href,
           steps: [
             {
               name: "Get hardware with enough memory",
-              text: `${model.name} needs about ${q4.totalGb} GB free at Q4_K_M. The lightest option that runs it is ${minDevice ? minDevice.name : "a high-memory machine"}.`,
+              text: `${model.name} needs about ${q4.totalGb} GB free at ${qLabel}. The lightest option that runs it is ${minDevice ? minDevice.name : "a high-memory machine"}.`,
             },
             {
               name: "Install a local runtime",
-              text: `Install Ollama (ollama.com) or llama.cpp. Both download the GGUF weights and run ${model.name} from one command.`,
+              text: model.engine_note ?? `Install Ollama (ollama.com) or llama.cpp. Both download the GGUF weights and run ${model.name} from one command.`,
             },
             {
               name: `Run ${model.name}`,
-              text: `Run "${runtimeCmd}" in a terminal. The weights download once (~${model.q4_k_m_gb ?? q4.weightsGb} GB at Q4_K_M), then a local chat session starts.`,
+              text: `Run "${runtimeCmd}" in a terminal. The weights download once (~${model.q4_k_m_gb ?? q4.weightsGb} GB at ${qLabel}), then a local chat session starts.`,
             },
           ],
         }),
@@ -189,7 +190,7 @@ const jsonLd = [
       <span>What hardware do you need to run {model.name}?</span>
     </h1>
     <p class="verdict-text mt-4 text-pretty text-lg text-foreground">
-      <strong>{model.name} needs about {q4.totalGb} GB to run at Q4_K_M</strong>, so the lightest hardware that runs it is
+      <strong>{model.name} needs about {q4.totalGb} GB to run at {qLabel}</strong>, so the lightest hardware that runs it is
       <strong>{minDevice ? minDevice.name : "a high-memory machine"}</strong>. {fitting.length} of {results.length} devices tested can run it.
     </p>
 
@@ -197,7 +198,7 @@ const jsonLd = [
 
     <dl class="stat-grid mt-4">
       <div class="stat">
-        <dt class="stat-label">Needs (Q4_K_M)</dt>
+        <dt class="stat-label">Needs ({qLabel})</dt>
         <dd class="stat-val">~{q4.totalGb} GB</dd>
       </div>
       <div class="stat">
@@ -220,7 +221,7 @@ const jsonLd = [
       <div class="panel mt-6">
         <div class="panel-head">
           <span class="panel-label">Recommended</span>
-          <span class="panel-label">{sweet.result.quant ? QUANT_LABEL[sweet.result.quant] : "Q4_K_M"}</span>
+          <span class="panel-label">{quantLabel(model, sweet.result.quant)}</span>
         </div>
         <div class="p-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -322,7 +323,7 @@ const jsonLd = [
     <Sources urls={sources} />
 
     <p class="mt-6 text-xs text-muted-foreground">
-      Memory at Q4_K_M ({q4.totalGb} GB = {model.q4_k_m_gb ? model.q4_k_m_gb : `~${q4.weightsGb}`} GB weights + KV cache + overhead),
+      Memory at {qLabel} ({q4.totalGb} GB = {model.q4_k_m_gb ? model.q4_k_m_gb : `~${q4.weightsGb}`} GB weights + KV cache + overhead),
       Catalog updated {meta.updated}. See <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>

@@ -10,7 +10,7 @@
   speed slot is the qualitative SpeedClass — never a guessed figure.
 */
 import type { DeviceRow, ModelRow } from "@/data/types";
-import { canRun, usableGb, QUANT_LABEL, DEFAULT_CONTEXT_K, type SpeedClass } from "@/lib/compute";
+import { canRun, usableGb, quantLabel, DEFAULT_CONTEXT_K, type SpeedClass } from "@/lib/compute";
 import { rigScore as realRigScore } from "@/lib/rig";
 
 export interface GaugeResult {
@@ -53,7 +53,7 @@ export function gaugeCompute(
     usable,
     fillScale: Math.min(1, need / trackMax),
     markAt: Math.min(100, (usable / trackMax) * 100),
-    rec: r.quant ? QUANT_LABEL[r.quant] : null,
+    rec: r.quant ? quantLabel(model, r.quant) : null,
     cmd: model.ollama_tag ? `ollama run ${model.ollama_tag}` : null,
     speed: r.speed,
     speedLabel: SPEED_LABEL[r.speed],

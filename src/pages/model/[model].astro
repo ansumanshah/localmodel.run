@@ -21,8 +21,9 @@ import {
   modelModality,
   formatRelease,
   meta,
+  laptopAnswer,
 } from "@/lib/data";
-import { canRun, estimateMemory, quantLadderSizes, weightsGb, kvCacheGb } from "@/lib/compute";
+import { canRun, estimateMemory, quantLadderSizes, weightsGb, kvCacheGb, quantLabel } from "@/lib/compute";
 import { RIVAL_PAIRS, matchupsFor } from "@/lib/rivals";
 import { BOARDS, BOARD_ORDER, rankedFor, scoreOf } from "@/lib/leaderboard";
 import { canRunModality, modalityNeed, modalitySpec } from "@/lib/compute-mm";
@@ -123,6 +124,9 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
   isText ? (
     (() => {
       const q4 = estimateMemory(model, "q4_k_m");
+      const qLabel = quantLabel(model);
+      // A model with only its own low-bit file has no Q8_0 to budget for.
+      const hasQ8 = !model.native_quant;
       const q8 = estimateMemory(model, "q8_0");
       const runnable = devicesByMemory.filter((d) => canRun(model, d).verdict !== "no");
       const minDevice = runnable[0];
@@ -132,9 +136,9 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
       // KV blow-up is the #1 OOM gotcha, so show it explicitly.
       const ctxRows = [4, 32, 128].map((k) => estimateMemory(model, "q4_k_m", k));
       // Speed retention at long context is device-independent: the tok/s ratio is
-      // weights / (weights + KV), since device bandwidth and efficiency cancel.
+      // weight reads / (weight reads + KV), since device bandwidth and efficiency cancel.
       // Dense models only (we don't put a tok/s bound on MoE).
-      const w4 = weightsGb(model, "q4_k_m");
+      const w4 = weightsGb(model, "q4_k_m") * (model.weight_reads_per_token ?? 1);
       const speed128Pct = !model.is_moe ? Math.round((w4 / (w4 + kvCacheGb(model, 128))) * 100) : null;
       // Context-length framing, keyed to model tier so it is not the same paragraph
       // on every model page. The numbers (4k vs 128k) are this model's real estimates.
@@ -165,20 +169,20 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
       const commands = installCommands(model, "linux");
       const title = `${model.name}: GGUF size, RAM & VRAM requirements · localmodel.run`;
       const description = truncate(
-        `${model.name} (${model.params_b}B${model.is_moe ? ` MoE, ${model.active_params_b}B active` : ""}): the Q4_K_M GGUF file is ~${model.q4_k_m_gb ?? q4.weightsGb} GB; it needs ~${q4.totalGb} GB of memory to run. Minimum device: ${minDevice ? minDevice.name : "high-memory hardware"}. Quant sizes, the exact Ollama command, and which of ${devices.length} devices run it.`,
+        `${model.name} (${model.params_b}B${model.is_moe ? ` MoE, ${model.active_params_b}B active` : ""}): the ${qLabel} GGUF file is ~${model.q4_k_m_gb ?? q4.weightsGb} GB; it needs ~${q4.totalGb} GB of memory to run. Minimum device: ${minDevice ? minDevice.name : "high-memory hardware"}. Quant sizes, ${commands.length ? "the run command" : "what it needs to run"}, and which of ${devices.length} devices run it.`,
       );
       const faqs: FaqItem[] = [
         {
           q: `How much VRAM or RAM does ${model.name} need?`,
-          a: `At Q4_K_M, ${model.name} needs about ${q4.totalGb} GB (weights ~${model.q4_k_m_gb ?? q4.weightsGb} GB + KV cache + overhead) at a 4k context. At Q8_0 budget ~${q8.totalGb} GB.`,
+          a: `At ${qLabel}, ${model.name} needs about ${q4.totalGb} GB (weights ~${model.q4_k_m_gb ?? q4.weightsGb} GB + KV cache + overhead) at a 4k context.${hasQ8 ? ` At Q8_0 budget ~${q8.totalGb} GB.` : ""}`,
         },
         {
-          q: `What is the Q4_K_M GGUF file size of ${model.name}?`,
-          a: `The Q4_K_M GGUF file is about ${model.q4_k_m_gb ?? q4.weightsGb} GB to download, and the Q8_0 GGUF is about ${model.q8_0_gb ?? q8.weightsGb} GB. That is the weights file on disk; to run it you also need room for the KV cache and overhead, so budget ~${q4.totalGb} GB of memory at Q4_K_M.`,
+          q: `What is the ${qLabel} GGUF file size of ${model.name}?`,
+          a: `The ${qLabel} GGUF file is about ${model.q4_k_m_gb ?? q4.weightsGb} GB to download${hasQ8 ? `, and the Q8_0 GGUF is about ${model.q8_0_gb ?? q8.weightsGb} GB` : ""}. That is the weights file on disk; to run it you also need room for the KV cache and overhead, so budget ~${q4.totalGb} GB of memory at ${qLabel}.`,
         },
         {
           q: `Can ${model.name} run on a laptop?`,
-          a: `${model.params_b <= 8 ? `Yes, ${model.name} fits on a 16 GB machine at Q4_K_M and runs on Apple Silicon or a 12 GB+ GPU comfortably.` : `${model.name} is large; you need ${q4.totalGb > 24 ? "a high-memory Mac or multi-GPU setup" : "a 24 GB+ GPU or a 32-48 GB Mac"} at Q4_K_M.`}`,
+          a: laptopAnswer(model),
         },
         ...(model.is_moe
           ? [
@@ -206,17 +210,17 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
       const howToSteps = [
         {
           name: "Check your hardware has the memory",
-          text: `${model.name} needs about ${q4.totalGb} GB of free memory at Q4_K_M. Confirm your GPU VRAM or unified memory has at least that much before downloading.`,
+          text: `${model.name} needs about ${q4.totalGb} GB of free memory at ${qLabel}. Confirm your GPU VRAM or unified memory has at least that much before downloading.`,
         },
         {
           name: "Install a local runtime",
-          text: `Install Ollama (ollama.com) or llama.cpp. Both download the GGUF weights for you and run ${model.name} from a single command, no Python setup.`,
+          text: model.engine_note ?? `Install Ollama (ollama.com) or llama.cpp. Both download the GGUF weights for you and run ${model.name} from a single command, no Python setup.`,
         },
         ...(runtimeCmd
           ? [
               {
                 name: `Pull and run ${model.name}`,
-                text: `Run "${runtimeCmd}" in a terminal. The weights download once (~${model.q4_k_m_gb ?? q4.weightsGb} GB at Q4_K_M), then a local chat session starts. Everything stays on your machine.`,
+                text: `Run "${runtimeCmd}" in a terminal. The weights download once (~${model.q4_k_m_gb ?? q4.weightsGb} GB at ${qLabel}), then a local chat session starts. Everything stays on your machine.`,
               },
             ]
           : []),
@@ -245,7 +249,7 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
           ? [
               howToLd({
                 name: `How to run ${model.name} locally`,
-                description: `Install a local runtime and run ${model.name} at Q4_K_M on your own hardware.`,
+                description: `Install a local runtime and run ${model.name} at ${qLabel} on your own hardware.`,
                 url: path,
                 origin: Astro.site!.href,
                 steps: howToSteps,
@@ -264,7 +268,7 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
               <span transition:name={`model-name-${model.id}`}>{model.name}: RAM and VRAM requirements</span>
             </h1>
             <p class="verdict-text mt-4 text-pretty text-lg text-foreground">
-              <strong>{model.name} needs about {q4.totalGb} GB to run at Q4_K_M</strong> (the Q4_K_M GGUF file is ~{model.q4_k_m_gb ?? q4.weightsGb} GB to download; KV cache and overhead add the rest), or about {q8.totalGb} GB at Q8_0. The lightest hardware that runs it is <strong>{minDevice ? minDevice.name : "a high-memory machine"}</strong>.
+              <strong>{model.name} needs about {q4.totalGb} GB to run at {qLabel}</strong> (the {qLabel} GGUF file is ~{model.q4_k_m_gb ?? q4.weightsGb} GB to download; KV cache and overhead add the rest){hasQ8 ? `, or about ${q8.totalGb} GB at Q8_0` : ""}. The lightest hardware that runs it is <strong>{minDevice ? minDevice.name : "a high-memory machine"}</strong>.
             </p>
             <p class="mt-2 text-pretty text-muted-foreground">
               {model.family} family · {model.params_b}B params{model.is_moe ? ` (Mixture-of-Experts: activates only ${model.active_params_b}B of ${model.params_b}B params per token, so generation is faster than the total size suggests)` : ""}{model.release ? ` · released ${formatRelease(model.release)}` : ""}{model.pulls_text ? ` · ${model.pulls_text} Ollama pulls` : ""}{model.arena_elo ? ` · LMArena Elo ${model.arena_elo}` : ""}.
@@ -299,11 +303,15 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
               )}
             </div>
 
+            {model.engine_note && (
+              <p class="mt-4 rounded-md border border-border bg-card p-3 text-sm"><strong class="text-foreground">Before you install:</strong> <span class="text-muted-foreground">{model.engine_note}</span></p>
+            )}
+
             <section class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[
-                { k: "Q4_K_M GGUF", num: String(model.q4_k_m_gb ?? q4.weightsGb), unit: "GB" },
-                { k: "Q8_0 GGUF", num: model.q8_0_gb ? String(model.q8_0_gb) : null, unit: "GB" },
-                { k: "Memory @ Q4 (4k)", num: `~${q4.totalGb}`, unit: "GB" },
+                { k: `${qLabel} GGUF`, num: String(model.q4_k_m_gb ?? q4.weightsGb), unit: "GB" },
+                ...(hasQ8 ? [{ k: "Q8_0 GGUF", num: model.q8_0_gb ? String(model.q8_0_gb) : null, unit: "GB" }] : []),
+                { k: hasQ8 ? "Memory @ Q4 (4k)" : `Memory @ ${qLabel} (4k)`, num: `~${q4.totalGb}`, unit: "GB" },
                 { k: "Context", num: String(model.default_context_k), unit: "k" },
               ].map((s) => (
                 <div class="panel p-4">
@@ -314,7 +322,7 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
                 </div>
               ))}
             </section>
-            <p class="mt-2 text-xs text-muted-foreground">Q4_K_M and Q8_0 are GGUF download (file) sizes. Memory @ Q4 includes the KV cache and overhead, so it runs larger than the file on disk.</p>
+            <p class="mt-2 text-xs text-muted-foreground">{hasQ8 ? `${qLabel} and Q8_0 are GGUF download (file) sizes. Memory @ Q4` : `${qLabel} is the GGUF download (file) size. Memory @ ${qLabel}`} includes the KV cache and overhead, so it runs larger than the file on disk.</p>
 
             {fitDefault && (
               <section class="mt-8">
@@ -324,7 +332,7 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
                      this model (runs well / tight fit / too small), scannable in one
                      glance in the verdict palette before you check a specific device. -->
                 <p class="text-sm text-muted-foreground">
-                  {model.name} runs on <strong class="text-foreground">{fitYes + fitTight}</strong> of {fitData.length} tracked devices at Q4_K_M.
+                  {model.name} runs on <strong class="text-foreground">{fitYes + fitTight}</strong> of {fitData.length} tracked devices at {qLabel}.
                 </p>
                 <div
                   class="mt-2.5 flex h-3 w-full overflow-hidden rounded-[3px] border border-border"
@@ -344,7 +352,7 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
                 <div class="panel-hero" id="fit-check" data-model-id={model.id}>
                   <div class="panel-head">
                     <span class="panel-label">Fit check</span>
-                    <span class="panel-label">Q4_K_M</span>
+                    <span class="panel-label">{qLabel}</span>
                   </div>
                   <div class="p-5">
                     <label class="block" style="max-width:340px">
@@ -448,7 +456,7 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
               <h2 class="mb-3 text-lg font-semibold">Memory breakdown</h2>
               <div class="panel p-4">
                 <div class="flex flex-wrap items-end gap-x-5 gap-y-2 text-sm">
-                  <div><span class="stat-label block">Weights (Q4_K_M)</span><span class="text-lg font-bold"><span class="num">{q4.weightsGb}</span> GB</span></div>
+                  <div><span class="stat-label block">Weights ({qLabel})</span><span class="text-lg font-bold"><span class="num">{q4.weightsGb}</span> GB</span></div>
                   <span class="pb-1 text-muted-foreground">+</span>
                   <div><span class="stat-label block">KV cache (4k)</span><span class="text-lg font-bold"><span class="num">{q4.kvGb}</span> GB</span></div>
                   <span class="pb-1 text-muted-foreground">+</span>
@@ -467,6 +475,9 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
                     ))}
                   </div>
                   <p class="mt-2 text-xs text-muted-foreground">{ctxNote}</p>
+                  {model.weight_reads_per_token && (
+                    <p class="mt-1 text-xs text-muted-foreground">{model.name} is a looped model: it runs some layers more than once for each token, so it reads <span class="num">{model.weight_reads_per_token}x</span> its weights per token and generates slower than its file size suggests. Speed estimates here include that.</p>
+                  )}
                   {speed128Pct != null && (
                     <p class="mt-1 text-xs text-muted-foreground">Speed drops too: every token re-reads the KV cache, so at 128k context {model.name} generates at roughly <span class="num">~{speed128Pct}%</span> of its short-context speed. <a href="/methodology" class="underline">How this is estimated</a>.</p>
                   )}
@@ -506,15 +517,15 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
                     </thead>
                     <tbody class="divide-y divide-border">
                       {ladder.map((q) => (
-                        <tr class={q.label === "Q4_K_M" ? "bg-[color-mix(in_oklch,var(--color-brand)_10%,transparent)]" : ""}>
-                          <td class="px-4 py-2 font-medium">{q.label}{q.label === "Q4_K_M" ? " (default)" : ""}</td>
+                        <tr class={q.label === qLabel ? "bg-[color-mix(in_oklch,var(--color-brand)_10%,transparent)]" : ""}>
+                          <td class="px-4 py-2 font-medium">{q.label}{q.label === qLabel ? " (default)" : ""}</td>
                           <td class="px-4 py-2 text-right text-muted-foreground"><span class="num">{q.gb}</span>&nbsp;GB{q.measured ? "" : " est"}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-                <p class="mt-2 text-xs text-muted-foreground">Lower quant = smaller and faster, slightly lower quality. Q4_K_M is the common default.</p>
+                <p class="mt-2 text-xs text-muted-foreground">{hasQ8 ? "Lower quant = smaller and faster, slightly lower quality. Q4_K_M is the common default." : `${model.name} is trained for this low-bit file, so there is no Q4_K_M or Q8_0 to choose from.`}</p>
               </div>
               <div class="min-w-0">
                 <h2 class="mb-3 text-lg font-semibold">Run it</h2>
@@ -523,7 +534,7 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
                     {commands.map((c) => <Command code={c.cmd} label={c.tool} />)}
                   </div>
                 ) : (
-                  <p class="text-sm text-muted-foreground">Run with a GGUF-compatible app such as PocketPal AI on mobile.</p>
+                  <p class="text-sm text-muted-foreground">{model.stock_runtime === false ? model.engine_note : "Run with a GGUF-compatible app such as PocketPal AI on mobile."}</p>
                 )}
               </div>
             </section>

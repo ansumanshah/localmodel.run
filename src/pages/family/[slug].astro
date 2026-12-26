@@ -213,7 +213,7 @@ const jsonLd = [
                   <div class="truncate text-sm font-medium">{m.name}</div>
                   <div class="stat-label mt-0.5">
                     {m.params_b}B{m.is_moe ? " MoE" : ""}
-                    {m.q4_k_m_gb ? <> &middot; ~{m.q4_k_m_gb} GB Q4_K_M</> : null}
+                    {m.q4_k_m_gb ? <> &middot; ~{m.q4_k_m_gb} GB Q4_K_M</> : m.native_quant ? <> &middot; ~{m.native_quant.gb} GB {m.native_quant.label}</> : null}
                     {m.min_ram_q4_gb ? <> &middot; needs ~{m.min_ram_q4_gb} GB</> : null}
                     {m.arena_elo ? <> &middot; Elo {m.arena_elo}</> : null}
                   </div>

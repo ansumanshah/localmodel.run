@@ -15,6 +15,7 @@ import type {
   Platform,
   ToolRow,
 } from "@/data/types";
+import { canRun, estimateMemory, quantLabel } from "@/lib/compute";
 import { modalityRunsOnDevice } from "@/lib/compute-mm";
 import { FEATURED_DEVICE_IDS, FEATURED_MODEL_IDS } from "@/lib/featured";
 
@@ -168,6 +169,18 @@ export function hfRepo(model: ModelRow): string | null {
   return null;
 }
 
+/** "Can it run on a laptop?", answered by the fit on a 16 GB Mac rather than parameter count. */
+export function laptopAnswer(model: ModelRow): string {
+  const total = estimateMemory(model, "q4_k_m").totalGb;
+  const at = `at ${quantLabel(model)}`;
+  const verdict = canRun(model, getDevice("apple-m4-16gb")!).verdict;
+  if (verdict === "yes")
+    return `Yes. ${model.name} fits on a 16 GB Mac ${at}, using about ${total} GB. A 12 GB GPU also holds it.`;
+  if (verdict === "tight")
+    return `Only just. ${model.name} needs about ${total} GB ${at}, which nearly fills what a 16 GB Mac can give a model. 24 GB is more comfortable.`;
+  return `Not on a 16 GB one. ${model.name} needs about ${total} GB ${at}; ${total > 23 ? "look at a high-memory Mac or a multi-GPU setup" : "look at a 24 GB GPU or a 32-48 GB Mac"}.`;
+}
+
 export interface InstallCmd {
   tool: string;
   cmd: string;
@@ -180,15 +193,18 @@ export function installCommands(
   noodleLaunched: boolean = NOODLE_LAUNCHED,
 ): InstallCmd[] {
   const out: InstallCmd[] = [];
+  if (model.stock_runtime === false) return out;
+  const quant = model.native_quant?.label ?? "Q4_K_M";
+  const weights = model.q4_k_m_gb ?? model.native_quant?.gb;
   const desktop = platform === "mac" || platform === "windows" || platform === "linux";
   if (desktop && model.ollama_tag)
     out.push({ tool: "Ollama", cmd: `ollama run ${model.ollama_tag}` });
   const repo = hfRepo(model);
   // Noodle rejects split GGUF shards; HF splits files above 50 GB, so 48 GB of weights is the safe single-file cutoff.
-  if (noodleLaunched && platform === "mac" && repo && model.q4_k_m_gb != null && model.q4_k_m_gb < 48)
-    out.unshift({ tool: "Noodle", cmd: `noodle model run hf.co/${repo}:Q4_K_M` });
+  if (noodleLaunched && platform === "mac" && repo && weights != null && weights < 48)
+    out.unshift({ tool: "Noodle", cmd: `noodle model run hf.co/${repo}:${quant}` });
   if (desktop && repo) {
-    out.push({ tool: "llama.cpp", cmd: `llama-cli -hf ${repo}:Q4_K_M` });
+    out.push({ tool: "llama.cpp", cmd: `llama-cli -hf ${repo}:${quant}` });
     out.push({ tool: "LM Studio", cmd: `lms get ${repo}` });
   }
   return out;

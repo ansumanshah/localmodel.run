@@ -33,7 +33,7 @@ export const GET: APIRoute = ({ site }) => {
 
   lines.push("## Text LLMs");
   for (const m of models) {
-    const size = m.q4_k_m_gb ? `${m.q4_k_m_gb}GB Q4_K_M` : `${m.params_b}B`;
+    const size = m.q4_k_m_gb ? `${m.q4_k_m_gb}GB Q4_K_M` : m.native_quant ? `${m.native_quant.gb}GB ${m.native_quant.label}` : `${m.params_b}B`;
     lines.push(
       `- [${m.name}](${origin}/model/${m.id}): ${m.params_b}B${m.is_moe ? ` MoE (${m.active_params_b}B active)` : ""}, ${size}, ${m.default_context_k}k context.`,
     );

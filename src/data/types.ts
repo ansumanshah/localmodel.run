@@ -12,6 +12,18 @@ export interface ModelRow {
   q4_k_m_gb: number | null; // on-disk Q4_K_M GGUF size (GB)
   q8_0_gb: number | null;
   fp16_gb: number | null;
+  // The model's own low-bit file, for models published without a Q4_K_M (e.g. a
+  // ternary model's Q2_0). Used in place of Q4_K_M everywhere, under its own label.
+  native_quant?: { label: string; gb: number } | null;
+  // Looped models run some layers more than once per token. Weights read per token
+  // divided by the size of the weights; absent = 1. From the model's own config.
+  weight_reads_per_token?: number | null;
+  // KV cache per 1k tokens (GiB, FP16), computed from the model's config. Only set
+  // when the size-based rule would understate it, e.g. one cache per loop.
+  kv_gb_per_ktok?: number | null;
+  // What the reader needs to run it beyond a current Ollama or llama.cpp.
+  engine_note?: string | null;
+  stock_runtime?: boolean; // false = no released runtime loads it, so no commands
   min_ram_q4_gb: number | null; // realistic min unified RAM / VRAM for Q4 + small ctx
   default_context_k: number | null;
   ollama_tag: string | null;
@@ -26,6 +38,7 @@ export interface ModelRow {
   // by design: only set when a row was verified against the canonical leaderboard
   // for the SAME model (size + variant + version). Never estimated.
   aider_polyglot_pct?: number | null; // Aider polyglot coding benchmark, % of 225 Exercism tasks solved
+  aider_polyglot_date?: string | null; // date of that run on Aider's board, YYYY-MM-DD
   bfcl_v3_acc?: number | null; // Legacy BFCL overall accuracy %; source version/snapshot needs re-verification
   hf_repo?: string | null; // GGUF repo (e.g. "bartowski/...-GGUF") so update-data.mjs can cron-refresh sizes
   ollama_default_gb?: number | null; // default-tag size from the Ollama OCI manifest (written by the cron)

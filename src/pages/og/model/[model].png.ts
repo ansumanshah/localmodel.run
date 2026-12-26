@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { renderOg, modelCard, imageModelCard, audioModelCard } from "@/lib/og";
 import { allModels, getAnyModel } from "@/lib/data";
+import { quantLabel, weightsGb } from "@/lib/compute";
 import { modalityNeed } from "@/lib/compute-mm";
 
 export function getStaticPaths() {
@@ -44,7 +45,7 @@ export const GET: APIRoute = async ({ params }) => {
     markup = modelCard({
       name: m.name,
       params: m.is_moe ? `${m.params_b}B MoE` : `${m.params_b}B`,
-      q4: m.q4_k_m_gb ? `${m.q4_k_m_gb} GB` : `${m.params_b}B`,
+      q4: `${weightsGb(m, "q4_k_m")} GB at ${quantLabel(m)}`,
       context: `${m.default_context_k}k`,
     });
   }

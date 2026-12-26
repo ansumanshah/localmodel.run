@@ -113,6 +113,12 @@ export const GET: APIRoute = ({ site }) => {
                 is_moe: { type: "boolean" },
                 active_params_b: { type: ["number", "null"] },
                 q4_k_m_gb: { type: ["number", "null"] },
+                native_quant: {
+                  type: ["object", "null"],
+                  description: "The model's own low-bit file, used for the verdict when there is no Q4_K_M",
+                  properties: { label: { type: "string" }, gb: { type: "number" } },
+                },
+                engine_note: { type: ["string", "null"], description: "Runtime version the model needs, if unusual" },
               },
             },
             devices: {

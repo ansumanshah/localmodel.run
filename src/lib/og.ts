@@ -123,7 +123,7 @@ export function modelCard(opts: {
     <div style="display:flex;font-size:30px;color:${C.muted};margin-top:8px">locally?</div>
     <div style="display:flex;gap:14px;margin-top:32px">
       ${pill(`${opts.params} params`)}
-      ${pill(`${opts.q4} at Q4_K_M`)}
+      ${pill(`${opts.q4}`)}
       ${pill(`${opts.context} context`)}
     </div>
   </div>`);

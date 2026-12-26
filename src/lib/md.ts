@@ -1,5 +1,5 @@
 import type { DeviceRow, ModelRow } from "@/data/types";
-import { canRun, estimateMemory, usableGb, QUANT_LABEL, verdictLabel } from "@/lib/compute";
+import { canRun, estimateMemory, usableGb, QUANT_LABEL, quantLabel, verdictLabel } from "@/lib/compute";
 import { canRunModality, modalityNeed, modalitySpec } from "@/lib/compute-mm";
 import {
   devices,
@@ -9,6 +9,7 @@ import {
   platformLabel,
   modelModality,
   meta,
+  laptopAnswer,
 } from "@/lib/data";
 
 // Clean Markdown renderings of the key pages, for AI agents that prefer
@@ -27,6 +28,7 @@ export function modelMarkdown(model: ModelRow): string {
   if (modelModality(model) !== "text") return nonTextModelMarkdown(model);
   const q4 = estimateMemory(model, "q4_k_m");
   const q8 = estimateMemory(model, "q8_0");
+  const qLabel = quantLabel(model);
   const fp16 = estimateMemory(model, "fp16");
   const byMem = [...devices].sort((a, b) => a.memory_gb - b.memory_gb);
   const runnable = byMem.filter((d) => canRun(model, d).verdict !== "no");
@@ -38,14 +40,14 @@ export function modelMarkdown(model: ModelRow): string {
   return [
     `# ${model.name}: RAM and VRAM requirements`,
     ``,
-    `> ${model.name} is a ${paramLabel} ${model.family} model${model.is_moe ? ` (Mixture-of-Experts, ${model.active_params_b}B active per token)` : ""}. At Q4_K_M it needs about **${q4.totalGb} GB** to run and fits **${runnable.length} of ${devices.length}** tracked devices. Minimum to run: ${minDevice ? minDevice.name : "high-memory hardware"}.`,
+    `> ${model.name} is a ${paramLabel} ${model.family} model${model.is_moe ? ` (Mixture-of-Experts, ${model.active_params_b}B active per token)` : ""}. At ${qLabel} it needs about **${q4.totalGb} GB** to run and fits **${runnable.length} of ${devices.length}** tracked devices. Minimum to run: ${minDevice ? minDevice.name : "high-memory hardware"}.`,
     ``,
     `Catalog updated: ${meta.updated}. Sources: Ollama, HuggingFace GGUF repos, vendor specs.`,
     ``,
     `## Memory by quantization`,
     `| Quant | On disk | To run (4k context) |`,
     `| --- | --- | --- |`,
-    `| Q4_K_M | ${model.q4_k_m_gb ?? q4.weightsGb} GB | ~${q4.totalGb} GB |`,
+    `| ${qLabel} | ${model.q4_k_m_gb ?? q4.weightsGb} GB | ~${q4.totalGb} GB |`,
     model.q8_0_gb ? `| Q8_0 | ${model.q8_0_gb} GB | ~${q8.totalGb} GB |` : null,
     model.fp16_gb ? `| FP16 | ${model.fp16_gb} GB | ~${fp16.totalGb} GB |` : null,
     ``,
@@ -60,7 +62,10 @@ export function modelMarkdown(model: ModelRow): string {
     `Full table of all ${devices.length} devices: https://localmodel.run/model/${model.id}`,
     ``,
     `## How to run`,
-    model.ollama_tag
+    ...(model.engine_note ? [model.engine_note] : []),
+    model.stock_runtime === false
+      ? null
+      : model.ollama_tag
       ? "Quickest path: `ollama run " +
         model.ollama_tag +
         "`. On Mac, LM Studio (ships MLX) is fastest; on Linux, Ollama for chat or vLLM to serve; on Windows, LM Studio or Ollama."
@@ -79,11 +84,9 @@ export function modelMarkdown(model: ModelRow): string {
     ``,
     `## FAQ`,
     `### How much VRAM or RAM does ${model.name} need?`,
-    `About ${q4.totalGb} GB at Q4_K_M (weights ${model.q4_k_m_gb ?? q4.weightsGb} GB + KV cache + overhead) at a 4k context.${model.q8_0_gb ? ` Budget ~${q8.totalGb} GB for Q8_0.` : ""}`,
+    `About ${q4.totalGb} GB at ${qLabel} (weights ${model.q4_k_m_gb ?? q4.weightsGb} GB + KV cache + overhead) at a 4k context.${model.q8_0_gb ? ` Budget ~${q8.totalGb} GB for Q8_0.` : ""}`,
     `### Can ${model.name} run on a laptop?`,
-    model.params_b <= 8
-      ? `Yes. ${model.name} fits on a 16 GB laptop or Mac at Q4_K_M, and runs on Apple Silicon or a 12 GB+ GPU comfortably.`
-      : `${model.name} is large; you need a high-memory Mac or a 24 GB+ GPU at Q4_K_M.`,
+    laptopAnswer(model),
     ...(model.commercial_use != null
       ? [
           `### Can I use ${model.name} commercially?`,

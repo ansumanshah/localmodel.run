@@ -4,7 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import GuideToc from "@/components/GuideToc.astro";
 import Sources from "@/components/Sources.astro";
 import { models, meta, dedupeSources } from "@/lib/data";
-import { canRun, estimateMemory } from "@/lib/compute";
+import { canRun, estimateMemory, quantLabel, weightsGb } from "@/lib/compute";
 import { interpretationsFor, TYPE_LABEL } from "@/lib/budgets";
 import { macPick } from "@/lib/mac-picks";
 import { breadcrumbLd, faqLd, techArticleLd, truncate, type FaqItem } from "@/lib/seo";
@@ -30,7 +30,7 @@ const tiers = SIZES.map((size) => {
     );
     const biggest = [...results].sort((a, b) => b.model.params_b - a.model.params_b)[0];
     const q8Count = results.filter(
-      (r) => estimateMemory(r.model, "q8_0", 4).totalGb <= interp.usable,
+      (r) => !r.model.native_quant && estimateMemory(r.model, "q8_0", 4).totalGb <= interp.usable,
     ).length;
     return {
       ...interp,
@@ -207,14 +207,14 @@ const jsonLd = [
             >
               {t.best.biggest?.model.name}
             </a>{" "}
-            at {t.best.biggest?.model.q4_k_m_gb} GB on disk, and {t.best.q8Count} of the{" "}
+            at {weightsGb(t.best.biggest.model, "q4_k_m")} GB on disk{t.best.biggest.model.native_quant ? ` as ${quantLabel(t.best.biggest.model)}` : ""}, and {t.best.q8Count} of the{" "}
             {t.best.fitCount} fitting models also run at near-lossless Q8_0. Picks worth starting
             with:
           </p>
           <div class="panel mt-3 overflow-hidden">
             <div class="panel-head">
               <span class="panel-label">Top picks at {t.size} GB</span>
-              <span class="panel-label">Q4_K_M on disk</span>
+              <span class="panel-label">Q4_K_M on disk unless noted</span>
             </div>
             <ul class="divide-y divide-border">
               {t.best.top.map((r) => (
@@ -223,7 +223,7 @@ const jsonLd = [
                     {r.model.name}
                   </a>
                   <span class="font-mono text-sm text-muted-foreground">
-                    {r.model.q4_k_m_gb} GB
+                    {weightsGb(r.model, "q4_k_m")} GB{r.model.native_quant ? ` ${quantLabel(r.model)}` : ""}
                   </span>
                 </li>
               ))}

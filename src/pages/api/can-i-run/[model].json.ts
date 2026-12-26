@@ -72,6 +72,8 @@ export const GET: APIRoute = ({ params }) => {
       is_moe: model.is_moe,
       active_params_b: model.active_params_b,
       q4_k_m_gb: model.q4_k_m_gb,
+      native_quant: model.native_quant ?? null, // the file used when there is no Q4_K_M
+      engine_note: model.engine_note ?? null,
     },
     devices: deviceEntries,
     sources: model.sources,

@@ -17,7 +17,7 @@ import {
   meta,
 } from "@/lib/data";
 import { macPick, MAC_PICK_SOURCES } from "@/lib/mac-picks";
-import { canRun, estimateMemory, usableGb, QUANT_LABEL } from "@/lib/compute";
+import { canRun, estimateMemory, usableGb, quantLabel } from "@/lib/compute";
 import {
   breadcrumbLd,
   faqLd,
@@ -100,7 +100,7 @@ const faqs: FaqItem[] = [
   {
     q: `What is the best local LLM for ${device.name}?`,
     a: topPick
-      ? `${topPick.model.name} is a suggested fit, using ~${topPick.result.estimate?.totalGb} GB at ${topPick.result.quant ? QUANT_LABEL[topPick.result.quant] : "Q4_K_M"} of the ~${usable} GB usable on ${device.name}.`
+      ? `${topPick.model.name} is a suggested fit, using ~${topPick.result.estimate?.totalGb} GB at ${quantLabel(topPick.model, topPick.result.quant)} of the ~${usable} GB usable on ${device.name}.`
       : `${device.name} has limited memory; stick to 1B-4B models at Q4_K_M.`,
   },
   {
@@ -153,7 +153,7 @@ const jsonLd = [
             },
             {
               name: "Pick a model that fits",
-              text: `${device.name} has about ${usable} GB usable for a model. ${topPick.model.name} is a suggested fit, using ~${topPick.result.estimate?.totalGb} GB at ${topPick.result.quant ? QUANT_LABEL[topPick.result.quant] : "Q4_K_M"}. Stay under ~${usable} GB.`,
+              text: `${device.name} has about ${usable} GB usable for a model. ${topPick.model.name} is a suggested fit, using ~${topPick.result.estimate?.totalGb} GB at ${quantLabel(topPick.model, topPick.result.quant)}. Stay under ~${usable} GB.`,
             },
             {
               name: `Run ${topPick.model.name}`,
@@ -232,7 +232,7 @@ const jsonLd = [
       <div class="panel mt-6">
         <div class="panel-head">
           <span class="panel-label">Suggested fit</span>
-          <span class="panel-label">{topPick.result.quant ? QUANT_LABEL[topPick.result.quant] : "Q4_K_M"}</span>
+          <span class="panel-label">{quantLabel(topPick.model, topPick.result.quant)}</span>
         </div>
         <div class="p-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -285,7 +285,7 @@ const jsonLd = [
                 <EntityIcon maker={r.model.family} size={18} class="text-muted-foreground shrink-0" />
                 <div class="min-w-0 flex-1">
                   <div class="truncate text-sm font-medium">{r.model.name}</div>
-                  <div class="stat-label mt-0.5">{r.model.params_b}B{r.model.is_moe ? ` MoE` : ""} &middot; ~{r.result.estimate?.totalGb} GB at {r.result.quant ? QUANT_LABEL[r.result.quant] : "Q4_K_M"}</div>
+                  <div class="stat-label mt-0.5">{r.model.params_b}B{r.model.is_moe ? ` MoE` : ""} &middot; ~{r.result.estimate?.totalGb} GB at {quantLabel(r.model, r.result.quant)}</div>
                 </div>
                 <VerdictBadge verdict={r.result.verdict} />
               </a>

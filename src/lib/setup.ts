@@ -11,7 +11,7 @@ export function supportsSetupModel(model: ModelRow): boolean {
   return (model.modality ?? "text") === "text"
     && model.subtype !== "embedding" && model.subtype !== "vlm"
     && Number.isFinite(model.q4_k_m_gb) && (model.q4_k_m_gb ?? 0) > 0
-    && hfRepo(model) !== null;
+    && model.stock_runtime !== false && hfRepo(model) !== null;
 }
 
 /** A small, fit-first starter list. Ordering is recorded Ollama pulls, not quality. */
