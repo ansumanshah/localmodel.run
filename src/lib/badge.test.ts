@@ -6,10 +6,11 @@ import {
   browserBadgeContent,
   browserBadgeWeight,
   BADGE_COLOR,
+  BADGE_DEVICE_IDS,
   BROWSER_BADGE_HEAVY_MIN_BYTES,
   BROWSER_BADGE_SMALL_MAX_BYTES,
 } from './badge'
-import { browserModels, formatBytes } from './data'
+import { browserModels, devices, formatBytes } from './data'
 import type { RunResult } from './compute'
 import type { BrowserModelRow } from '@/data/types'
 
@@ -210,5 +211,14 @@ describe('browserBadgeContent', () => {
   test('the byte string always matches formatBytes exactly, MB and GB alike', () => {
     expect(browserBadgeContent(browserModel({ headline: { webgpu: { variant: 'fp16', bytes: Math.round(112.2 * MB) }, wasm: { variant: 'q8', bytes: 1 } } })).value).toBe('112.2 MB')
     expect(browserBadgeContent(browserModel({ headline: { webgpu: { variant: 'q4f16', bytes: Math.round(4.16 * 1024 * MB) }, wasm: { variant: 'q8', bytes: 1 } } })).value).toBe('4.16 GB')
+  })
+})
+
+describe('BADGE_DEVICE_IDS', () => {
+  test('every flagship badge device id exists in the device catalog', () => {
+    const known = new Set(devices.map((d) => d.id))
+    for (const id of BADGE_DEVICE_IDS) {
+      expect(known.has(id)).toBe(true)
+    }
   })
 })

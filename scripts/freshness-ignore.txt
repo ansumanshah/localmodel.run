@@ -121,3 +121,11 @@ kimi-k3.1-pro   # Ollama lists cloud only; 2.81T parameters, smallest verified G
 autotrust-jev   # decision scorer, not general generation
 pplx-decider-flash   # decision scorer, not general generation
 muse-glimmer-1.5   # in catalog (2026-12-26) as muse-glimmer-1.5-30b
+
+# Triaged 2026-12-26 freshness check (issue #77).
+nemotron-3.5-decision   # NVIDIA 8B decision/classification scorer, not general generation
+clef-2   # Cloudflare multimodal decision scorer, not general generation
+d3.1-nano   # Semantic Router Labs 2.2B decision scorer, not general generation
+embeddinggemma-biomed   # embedding-only medical model, outside the generation catalog
+ergo   # Ollama lists cloud only (no local GGUF tag sizes)
+glm-5.4   # Ollama lists cloud only (no local GGUF tag sizes)

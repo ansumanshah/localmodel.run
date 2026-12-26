@@ -19,6 +19,34 @@ const FONT = "Verdana,DejaVu Sans,Geneva,sans-serif";
 // for DARK text on light fills and don't render in SVG; a badge needs solid
 // hex with enough contrast for white text, so these are darker on purpose.
 export const BADGE_COLOR = { yes: "#1f9d57", tight: "#bd7d09", no: "#d23f3f" } as const;
+
+// Flagship devices that emit static pair badges (/badge/[model]/[device].svg).
+// Keeps dist/ well under Cloudflare Pages' 20,000-file limit while covering the
+// most-embedded Macs, desktop GPUs, laptop baseline, and iPhones.
+export const BADGE_DEVICE_IDS = new Set([
+  "apple-m4-16gb",
+  "apple-m4-24gb",
+  "apple-m4-pro-48gb",
+  "apple-m4-max-64gb",
+  "apple-m4-max-128gb",
+  "apple-m3-ultra-256gb",
+  "apple-m5-16gb",
+  "apple-m5-32gb",
+  "apple-m5-pro-48gb",
+  "apple-m6-16gb",
+  "apple-m6-32gb",
+  "nvidia-rtx-3060-12gb",
+  "nvidia-rtx-3090-24gb",
+  "nvidia-rtx-4080-16gb",
+  "nvidia-rtx-4090-24gb",
+  "nvidia-rtx-5090-32gb",
+  "amd-rx-7900-xtx-24gb",
+  "laptop-16gb",
+  "iphone-16-pro",
+  "iphone-17-pro",
+]);
+
+export const hasPairBadge = (deviceId: string): boolean => BADGE_DEVICE_IDS.has(deviceId);
 const LABEL_BG = "#3b3f4a";
 
 const esc = (s: string) =>

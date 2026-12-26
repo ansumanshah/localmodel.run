@@ -41,7 +41,7 @@ import {
   quantLabel,
 } from "@/lib/compute";
 import { canRunModality, modalitySpec } from "@/lib/compute-mm";
-import { badgeContent, badgeWidth } from "@/lib/badge";
+import { badgeContent, badgeWidth, hasPairBadge } from "@/lib/badge";
 import {
   breadcrumbLd,
   faqLd,
@@ -690,7 +690,7 @@ if (fits && commands.length > 0) {
       </div>
     </section>
 
-    {isText && fits && (
+    {isText && fits && hasPairBadge(device.id) && (
       <section class="mt-10">
         <p class="eyebrow mb-3"><span class="dot" aria-hidden="true"></span>Embed this</p>
         <div class="panel p-4">
