@@ -74,14 +74,18 @@ https://localmodel-run.pages.dev/*
 # https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy#csp_in_workers
 /_astro/*
   ! Content-Security-Policy
+  ! Cache-Control
   Content-Security-Policy: default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; connect-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'none'
   Cache-Control: public, max-age=31536000, immutable
 
 /og/*
+  ! Cache-Control
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=86400
 
 # Embeddable SVG badges (HuggingFace/GitHub READMEs). Long cache; deploy-purge busts it.
 /badge/*
+  ! Cache-Control
   Content-Type: image/svg+xml; charset=utf-8
   Cache-Control: public, max-age=86400
 
@@ -98,16 +102,21 @@ https://localmodel-run.pages.dev/*
   Content-Type: text/plain; charset=utf-8
 
 /.well-known/api-catalog
+  ! Cache-Control
   Content-Type: application/linkset+json; charset=utf-8
   Cache-Control: public, max-age=3600
 
 /api/*
+  ! Cache-Control
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=3600
 
 /llms.txt
+  ! Cache-Control
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600
 
 /llms-full.txt
+  ! Cache-Control
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600

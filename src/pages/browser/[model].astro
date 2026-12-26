@@ -61,11 +61,11 @@ const result = await pipe(/* your input */);`
   : (model.code_snippet ?? null));
 
 const title = localTask
-  ? `${localTask.title} locally with ${model.name} · localmodel.run`
+  ? localTask.seoTitle
   : `${model.name}: browser download size (WebGPU/WASM) · localmodel.run`;
 const description = truncate(
   localTask
-    ? `${localTask.description} Try it locally with ${model.name}, follow the steps, and use the implementation example in your own app.`
+    ? localTask.description
     : `${model.name} downloads ${webgpuSize} over WebGPU (${model.headline.webgpu.variant}), or ${wasmSize} over WebAssembly (${model.headline.wasm.variant}), to run entirely in the browser with Transformers.js. Measured sizes for every quant, a live WebGPU check, and a copy-paste snippet.`,
 );
 
@@ -105,6 +105,20 @@ const jsonLd = [
     sources: model.sources.map((s) => s.url),
   }),
   faqLd(faqs),
+  ...(localTask
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: localTask.h1,
+          applicationCategory: "MultimediaApplication",
+          operatingSystem: "Any (Web Browser)",
+          url: new URL(path, Astro.site!.href).href,
+          description: localTask.description,
+          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        },
+      ]
+    : []),
 ];
 
 // Fed to the client-side WebGPU check (no recompute needed, just labels).
@@ -135,13 +149,13 @@ const playgroundModel = playgroundTask
   <div class="mx-auto max-w-3xl px-4 py-8">
     <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Browser", url: "/browser" }, { name: model.name, url: path }]} />
 
-    <p class="eyebrow mt-4"><span class="dot" aria-hidden="true"></span>Runs in the browser &middot; {taskLabel}</p>
+    <p class="eyebrow mt-4"><span class="dot" aria-hidden="true"></span>{localTask ? localTask.eyebrow : `Runs in the browser · ${taskLabel}`}</p>
     <h1 class="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-      {localTask ? localTask.title : `Run ${model.name} in your browser`}
+      {localTask ? localTask.h1 : `Run ${model.name} in your browser`}
     </h1>
     <p class="verdict-text mt-4 text-pretty text-lg text-foreground">
       {localTask ? (
-        <><strong>{model.name} downloads <span class="font-mono">{formatBytes(localTask.run.webgpu.bytes)}</span> on GPU</strong>, or <span class="font-mono">{formatBytes(localTask.run.wasm.bytes)}</span> on CPU, plus runtime and supporting files. {localTask.description} No account or app install.</>
+        <>{localTask.summary} <strong>{model.name}</strong> downloads <span class="font-mono">{formatBytes(localTask.run.webgpu.bytes)}</span> on GPU or <span class="font-mono">{formatBytes(localTask.run.wasm.bytes)}</span> on CPU (plus runtime files).</>
       ) : (
         <><strong>{model.name} downloads {webgpuSize}</strong> over WebGPU ({model.headline.webgpu.variant}), or {wasmSize} over WebAssembly ({model.headline.wasm.variant}), to {ledeAction} entirely in the tab with <a href="https://huggingface.co/docs/transformers.js" rel="noopener nofollow" class="underline">Transformers.js</a>. No install, no server.</>
       )}
@@ -169,13 +183,33 @@ const playgroundModel = playgroundTask
     )}
 
     {localTask && (
+      <section class="mt-6" aria-labelledby="task-fit-heading">
+        <h2 id="task-fit-heading" class="sr-only">When to use this tool</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="panel p-4">
+            <p class="stat-label mb-2">Good fit for</p>
+            <ul class="list-disc space-y-1.5 pl-4 text-sm text-muted-foreground">
+              {localTask.bestFor.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="panel p-4">
+            <p class="stat-label mb-2">Skip it if</p>
+            <ul class="list-disc space-y-1.5 pl-4 text-sm text-muted-foreground">
+              {localTask.skipIf.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-muted-foreground">{localTask.privacyProof}</p>
+      </section>
+    )}
+
+    {localTask && (
       <section class="mt-6" aria-labelledby="task-steps-heading">
-        <h2 id="task-steps-heading" class="text-xl font-semibold">Try it on your device</h2>
+        <h2 id="task-steps-heading" class="text-xl font-semibold">How it works</h2>
         <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
           {localTask.steps.map((step) => <li>{step}</li>)}
         </ol>
         <p class="mt-3 text-sm text-muted-foreground">{localTask.caveat}</p>
-        <p class="mt-3 text-sm text-muted-foreground">The model downloads from Hugging Face when you press {localTask.runner === "rmbg" ? "Remove background" : "Run"}. Your input is processed in this tab.</p>
         <div class="mt-4 flex flex-wrap gap-3">
           <a href="#playground" class="btn">Back to the tool ↑</a>
           <a href="#implement" class="btn">Implement it in your app →</a>

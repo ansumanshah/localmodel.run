@@ -105,7 +105,7 @@ export function isIndexable(pathname: string): boolean {
     case "rig-for":
       return false;
     case "browser":
-      return id === "check" || id === "task";
+      return id === "check" || id === "task" || id === "whisper-tiny" || id === "kokoro-82m" || id === "modnet";
     default:
       return true; // best-llm-for/<device>, best-llm-for-ram, best-for, best-local, family, guides, leaderboard
   }

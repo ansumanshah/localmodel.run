@@ -32,6 +32,18 @@ export const GET: APIRoute = ({ site }) => {
   );
   lines.push("");
 
+  lines.push("## Top guides & in-browser tools");
+  lines.push(`- [Best local LLM for a 16GB Mac](${origin}/guides/best-local-llm-16gb-mac): tested picks by job with memory at 4K to 64K context.`);
+  lines.push(`- [Which LLMs fit 16GB, 24GB and 32GB](${origin}/guides/which-llms-fit-16-24-32gb): memory ladder across common desktop and Mac tiers.`);
+  lines.push(`- [Can you run Claude locally?](${origin}/guides/can-you-run-claude-locally): weights availability and open-weight alternatives that fit local hardware.`);
+  lines.push(`- [Local vs cloud LLM comparison](${origin}/compare/local-vs-cloud): capability and hardware tradeoff against hosted APIs.`);
+  lines.push(`- [Hosted API pricing](${origin}/compare/api-pricing): current per-token cloud model pricing for breakeven math.`);
+  lines.push(`- [Browser Speech-to-Text (Whisper Tiny)](${origin}/browser/whisper-tiny): record or test audio transcription in the browser with no upload.`);
+  lines.push(`- [Browser Text-to-Speech (Kokoro 82M)](${origin}/browser/kokoro-82m): generate English speech and download WAV files locally in-tab.`);
+  lines.push(`- [Browser Portrait Background Removal (MODNet)](${origin}/browser/modnet): cut out portrait backgrounds to transparent PNG in the browser.`);
+  lines.push(`- [OpenAPI specification](${origin}/api/openapi.json): machine-readable schema for all JSON endpoints.`);
+  lines.push("");
+
   lines.push("## Which model to run");
   lines.push("One pick per job, each backed by tests run by someone other than the model's maker.");
   for (const d of devices) {

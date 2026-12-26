@@ -115,7 +115,7 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.0
+          bun-version: 1.5.0
 
       # Cache the resolved package store so installs are near-instant after the first run.
       - name: Cache bun install
