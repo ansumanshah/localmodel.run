@@ -6,8 +6,8 @@ import EntityIcon from "@/components/EntityIcon.astro";
 import Sources from "@/components/Sources.astro";
 import { devices, modelsBySize, dedupeSources, getModel, meta } from "@/lib/data";
 import { canRun, estimateMemory } from "@/lib/compute";
-import { setupModels, type SetupTask } from "@/lib/setup";
-import { setupHref } from "@/lib/setup-link";
+import JobPicks from "@/components/JobPicks.astro";
+import { jobPicks } from "@/lib/job-picks";
 import type { DeviceRow, ModelRow } from "@/data/types";
 import { BUDGETS, desktopDevicesAt, interpretationsFor, TYPE_LABEL, TYPE_SHORT, type Interp } from "@/lib/budgets";
 import {
@@ -78,18 +78,7 @@ const largestFit =
     return v?.result.verdict === "yes";
   });
 
-const tasks: { task: SetupTask; label: string }[] = [
-  { task: "chat", label: "Chat and writing" },
-  { task: "coding", label: "Coding" },
-  { task: "reasoning", label: "Math and reasoning" },
-];
-const starters = gb === 16 ? interps.map((interp) => ({
-  interp,
-  choices: tasks.flatMap(({ task, label }) => {
-    const pick = setupModels(interp.device, task, 4)[0];
-    return pick ? [{ task, label, ...pick }] : [];
-  }),
-})) : [];
+const starters = gb === 16 ? interps.map((interp) => ({ interp, picks: jobPicks(interp.device) })) : [];
 const contextModel = gb === 16 ? getModel("qwen2.5-coder-14b") : undefined;
 if (gb === 16 && !contextModel) throw new Error("16GB guide: context example model is missing");
 const contextExamples = contextModel ? [4, 16].map((contextK) => ({
@@ -117,7 +106,7 @@ const headline = gb === 16 ? "Best local LLMs for 16GB RAM and VRAM" : `Best loc
 const title = `${headline} (${year}) · localmodel.run`;
 const description = truncate(
   gb === 16
-    ? "Choose a local LLM for 16GB RAM, a Mac or a 16GB GPU. Compare chat, coding and reasoning starters, Q4 memory at 4K and 16K context, and setup steps."
+    ? "Choose a local LLM for 16GB RAM, a Mac or a 16GB GPU. One tested pick each for general use, coding and tool use, Q4 memory at 4K and 16K context, and setup steps."
     : interps.length > 1
     ? `${gb}GB is not one number: ${usableList} usable. See which of ${rows.length} local LLMs fit ${gb}GB, ranked by size with a ${typesSlash} verdict each.`
     : `${fitting.length} of ${rows.length} local LLMs fit ${gb}GB: ${usableList} usable on the ${mostGenerous.device.name}. Ranked by size, with a verdict for each.`,
@@ -133,7 +122,7 @@ const faqs: FaqItem[] = [
   {
     q: `What is the best local LLM for ${gb}GB?`,
     a: gb === 16
-      ? "Choose for your task and memory type first. The starter lists below use recorded Ollama popularity among models estimated to fit comfortably at Q4_K_M and 4K context. They are starting points, not quality rankings or tested speed results. A 16GB Mac, CPU laptop and GPU have different usable budgets."
+      ? `It depends on the job and the machine. ${starters.map(({ interp, picks }) => `On a ${TYPE_SHORT[interp.type]}: ${picks.map((p) => `${p.label.toLowerCase()}, ${p.model.name}`).join("; ")}`).join(". ")}. Each pick fits with room to spare at 4K context and is backed by tests run by someone other than its maker.`
       : largestFit
       ? `${largestFit.model.name} (${largestFit.model.params_b}B) is the largest model by parameter count estimated to fit comfortably at Q4_K_M on the ${mostGenerous.device.name} (~${mostGenerous.usable} GB usable). This is a memory ceiling, not a quality recommendation. On a tighter ${gb}GB device the ceiling is lower.`
       : `At ${gb}GB, stick to the smallest models; see the ranked list above.`,
@@ -157,7 +146,7 @@ const faqs: FaqItem[] = [
 const sources = dedupeSources(
   ...interps.map((i) => i.device.sources),
   largestFit?.model.sources ?? [],
-  ...starters.flatMap(({ choices }) => choices.map(({ model }) => model.sources)),
+  ...starters.flatMap(({ picks }) => picks.flatMap((p) => [[p.source.url], p.model.sources])),
   contextModel?.sources ?? [],
 );
 
@@ -275,36 +264,19 @@ const jsonLd = [
         <section id="choose-model" class="mt-8 scroll-mt-20" aria-labelledby="choose-model-heading">
           <h2 id="choose-model-heading" class="text-xl font-semibold">Which local model should you try first?</h2>
           <p class="mt-3 text-sm text-muted-foreground">
-            These starters reuse the setup guide's task filters and recorded Ollama popularity.
-            Each has a measured Q4_K_M download and an estimated comfortable fit at <span class="font-mono">4K</span> context.
-            Popularity and parameter count do not establish answer quality. Compare
-            <a href="/leaderboard" class="underline">recorded benchmarks</a> separately.
+            One model per job, for each kind of 16 GB machine. Every pick fits with room to spare at
+            <span class="font-mono">4K</span> context and is backed by tests run by someone other than its maker.
+            Scores are for the original models; a compressed local copy may do a little worse.
           </p>
-          <div class="mt-4 space-y-4">
-            {starters.map(({ interp, choices }) => (
-              <div class="panel p-4">
+          <div class="mt-6 space-y-8">
+            {starters.map(({ interp }) => (
+              <div>
                 <h3 class="text-xl font-semibold">{TYPE_LABEL[interp.type]}</h3>
                 <p class="mt-1 text-sm text-muted-foreground">
                   <a href={`/best-llm-for/${interp.device.id}`} class="underline">{interp.device.name}</a>
                   {" · "}<span class="font-mono">~{interp.usable} GB</span> usable
                 </p>
-                <ul class="mt-3 divide-y divide-border">
-                  {choices.map(({ task, label, model, result }) => (
-                    <li class="flex flex-wrap items-center justify-between gap-3 py-3">
-                      <div>
-                        <p class="text-sm font-medium">{label}: <a href={`/model/${model.id}`} class="underline">{model.name}</a></p>
-                        <p class="mt-1 text-sm text-muted-foreground">
-                          <span class="font-mono">{model.q4_k_m_gb} GB</span> Q4 download ·
-                          <span class="font-mono"> ~{result.estimate!.totalGb} GB</span> estimated memory ·
-                          <span class="font-mono"> {result.headroomGb} GB</span> headroom
-                        </p>
-                      </div>
-                      <a class="btn" href={setupHref({ deviceId: interp.device.id, modelId: model.id, task, contextK: 4 })}
-                        aria-label={`Set up ${model.name} for ${label.toLowerCase()} on ${interp.device.name}`}>Set up this model →</a>
-                    </li>
-                  ))}
-                  {choices.length === 0 && <li class="py-3 text-sm text-muted-foreground">No comfortable starter is recorded for this device. Try the <a href="/calculator" class="underline">fit calculator</a>.</li>}
-                </ul>
+                <div class="mt-3"><JobPicks device={interp.device} /></div>
                 {interp.type === "ram" && <p class="mt-2 text-sm text-muted-foreground">CPU memory fit does not guarantee usable speed. If replies are too slow, try a smaller model in the setup guide.</p>}
               </div>
             ))}

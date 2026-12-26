@@ -24,7 +24,7 @@
     "pulls": 111000000,
     "pulls_text": "111M",
     "arena_elo": 1211,
-    "arena_rank": 293,
+    "arena_rank": 363,
     "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
     "hf_downloads": 3453697,
     "hf_likes": 8476,
@@ -59,7 +59,7 @@
     "pulls": 3400000,
     "pulls_text": "3.4M",
     "arena_elo": 1318,
-    "arena_rank": 215,
+    "arena_rank": 283,
     "hf_id": "meta-llama/Llama-3.3-70B-Instruct",
     "hf_downloads": 357910,
     "hf_likes": 3210,
@@ -93,8 +93,8 @@
     "notes": "Released September 25, 2024. Text-only edge model. Ollama default tag is 3B at 2.0GB. HF unsloth repo confirms 2.02GB Q4_K_M and 3.42GB Q8_0.",
     "pulls": 59500000,
     "pulls_text": "59.5M",
-    "arena_elo": 1166,
-    "arena_rank": 319,
+    "arena_elo": 1167,
+    "arena_rank": 389,
     "hf_id": "meta-llama/Llama-3.2-3B-Instruct",
     "hf_downloads": 559346,
     "hf_likes": 3256,
@@ -128,8 +128,8 @@
     "notes": "Released September 25, 2024. Smallest Llama model for edge/on-device use. Ollama tag shows 1.3GB (Q8_0 equivalent default). HF unsloth confirms Q4_K_M at 808MB (~0.81GB) and Q8_0 at 1.32GB.",
     "pulls": 59500000,
     "pulls_text": "59.5M",
-    "arena_elo": 1110,
-    "arena_rank": 348,
+    "arena_elo": 1111,
+    "arena_rank": 418,
     "hf_id": "meta-llama/Llama-3.2-1B-Instruct",
     "hf_downloads": 1482484,
     "hf_likes": 2140,
@@ -162,8 +162,8 @@
     "notes": "Latest is v0.3 (released May 2024), adds function calling and extended vocabulary. Ollama default tag shows 4.4GB; bartowski HF repo gives precise 4.37GB Q4_K_M and 7.70GB Q8_0 for v0.3.",
     "pulls": 26100000,
     "pulls_text": "26.1M",
-    "arena_elo": 1149,
-    "arena_rank": 327,
+    "arena_elo": null,
+    "arena_rank": null,
     "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
     "hf_downloads": 1449813,
     "hf_likes": 2892,
@@ -195,8 +195,8 @@
     "notes": "Mistral Small 3.2 released June 20, 2025. Latest in the Mistral Small 3 line. Context 128K confirmed by official Mistral docs. Q4_K_M=14.33GB and Q8_0=25.05GB from bartowski HF repo (mistralai_Mistral-Small-3.2-24B-Instruct-2506-GGUF). Ollama page shows 15GB for the default tag.",
     "pulls": 1300000,
     "pulls_text": "1.3M",
-    "arena_elo": 1357,
-    "arena_rank": 163,
+    "arena_elo": 1356,
+    "arena_rank": 230,
     "hf_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
     "hf_downloads": 84378,
     "hf_likes": 631,
@@ -229,7 +229,7 @@
     "pulls": 7300000,
     "pulls_text": "7.3M",
     "arena_elo": 1256,
-    "arena_rank": 270,
+    "arena_rank": 340,
     "hf_id": "microsoft/phi-4",
     "hf_downloads": 268299,
     "hf_likes": 2343,
@@ -292,8 +292,8 @@
     "notes": "Released June 27, 2024. Uses sliding window attention with 8K context. Ollama default tag shows 16GB; bartowski HF repo gives precise 16.65GB Q4_K_M and 28.94GB Q8_0.",
     "pulls": 17200000,
     "pulls_text": "17.2M",
-    "arena_elo": 1289,
-    "arena_rank": 244,
+    "arena_elo": 1290,
+    "arena_rank": 313,
     "hf_id": "google/gemma-2-27b-it",
     "hf_downloads": 16513,
     "hf_likes": 576,
@@ -327,7 +327,7 @@
     "pulls": 32800000,
     "pulls_text": "32.8M",
     "arena_elo": 1303,
-    "arena_rank": 237,
+    "arena_rank": 304,
     "hf_id": "google/gemma-3-4b-it",
     "hf_downloads": 788571,
     "hf_likes": 1796,
@@ -362,7 +362,7 @@
     "pulls": 32800000,
     "pulls_text": "32.8M",
     "arena_elo": 1342,
-    "arena_rank": 186,
+    "arena_rank": 253,
     "hf_id": "google/gemma-3-12b-it",
     "hf_downloads": 246812,
     "hf_likes": 967,
@@ -397,8 +397,8 @@
     "notes": "Released March 12, 2025. Multimodal (text + image), 140+ languages. Ollama shows 17GB default; bartowski HF (google_gemma-3-27b-it-GGUF) gives precise 16.55GB Q4_K_M and 28.71GB Q8_0.",
     "pulls": 32800000,
     "pulls_text": "32.8M",
-    "arena_elo": 1366,
-    "arena_rank": 156,
+    "arena_elo": 1365,
+    "arena_rank": 220,
     "hf_id": "google/gemma-3-27b-it",
     "hf_downloads": 254438,
     "hf_likes": 2094,
@@ -407,7 +407,8 @@
     "license_note": "Gemma Terms of Use apply to commercial use.",
     "aider_polyglot_pct": 4.9,
     "bfcl_v3_acc": 29.5,
-    "ollama_default_gb": 15.42
+    "ollama_default_gb": 15.42,
+    "aider_polyglot_date": "2025-03-15"
   },
   {
     "id": "qwen2.5-7b",
@@ -594,7 +595,7 @@
     "pulls": 23000000,
     "pulls_text": "23M",
     "arena_elo": 1347,
-    "arena_rank": 177,
+    "arena_rank": 243,
     "hf_id": "Qwen/Qwen3-32B",
     "hf_downloads": 3948480,
     "hf_likes": 770,
@@ -602,7 +603,8 @@
     "commercial_use": "yes",
     "aider_polyglot_pct": 40,
     "bfcl_v3_acc": 48.7,
-    "ollama_default_gb": 18.81
+    "ollama_default_gb": 18.81,
+    "aider_polyglot_date": "2025-05-08"
   },
   {
     "id": "qwen3-30b-a3b",
@@ -628,8 +630,8 @@
     "notes": "MoE: 30.5B total / 3.3B active (128 total experts, 8 activated per token). Q4_K_M=18.6GB and Q8_0=32.5GB from official unsloth/Qwen3-30B-A3B-GGUF HF repo, cross-confirmed with Qwen/Qwen3-30B-A3B-GGUF. Native context 32K, extendable to 128K via YaRN. Despite large Q4 size, inference is fast due to only 3.3B active params.",
     "pulls": 23000000,
     "pulls_text": "23M",
-    "arena_elo": 1383,
-    "arena_rank": 140,
+    "arena_elo": 1326,
+    "arena_rank": 270,
     "hf_id": "Qwen/Qwen3-30B-A3B",
     "hf_downloads": 970230,
     "hf_likes": 982,
@@ -1173,7 +1175,9 @@
     "hf_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
     "hf_downloads": 976158,
     "hf_likes": 882,
-    "ollama_default_gb": 4.36
+    "ollama_default_gb": 4.36,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "qwen2.5-coder-14b",
@@ -1204,7 +1208,9 @@
     "hf_id": "Qwen/Qwen2.5-Coder-14B-Instruct",
     "hf_downloads": 1139848,
     "hf_likes": 221,
-    "ollama_default_gb": 8.37
+    "ollama_default_gb": 8.37,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "qwen2.5-coder-32b",
@@ -1235,7 +1241,9 @@
     "hf_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
     "hf_downloads": 409514,
     "hf_likes": 2224,
-    "ollama_default_gb": 18.49
+    "ollama_default_gb": 18.49,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "deepseek-r1",
@@ -1268,7 +1276,10 @@
     "hf_downloads": 2283397,
     "hf_likes": 13738,
     "aider_polyglot_pct": 56.9,
-    "ollama_default_gb": 376.65
+    "ollama_default_gb": 376.65,
+    "arena_elo": 1398,
+    "arena_rank": 184,
+    "aider_polyglot_date": "2025-01-20"
   },
   {
     "id": "deepseek-v3",
@@ -1301,7 +1312,10 @@
     "hf_downloads": 80865,
     "hf_likes": 3151,
     "aider_polyglot_pct": 55.1,
-    "ollama_default_gb": 376.65
+    "ollama_default_gb": 376.65,
+    "arena_elo": 1395,
+    "arena_rank": 186,
+    "aider_polyglot_date": "2025-03-24"
   },
   {
     "id": "qwen3-235b-a22b",
@@ -1334,7 +1348,10 @@
     "hf_downloads": 156662,
     "hf_likes": 1122,
     "aider_polyglot_pct": 59.6,
-    "ollama_default_gb": 132.39
+    "ollama_default_gb": 132.39,
+    "arena_elo": 1375,
+    "arena_rank": 212,
+    "aider_polyglot_date": "2025-05-09"
   },
   {
     "id": "llama-4-scout",
@@ -1368,7 +1385,9 @@
     "hf_downloads": 91432,
     "hf_likes": 1417,
     "bfcl_v3_acc": 28.1,
-    "ollama_default_gb": 62.81
+    "ollama_default_gb": 62.81,
+    "arena_elo": 1321,
+    "arena_rank": 279
   },
   {
     "id": "gpt-oss-20b",
@@ -1399,7 +1418,9 @@
     "hf_id": "openai/gpt-oss-20b",
     "hf_downloads": 5103392,
     "hf_likes": 5354,
-    "ollama_default_gb": 12.85
+    "ollama_default_gb": 12.85,
+    "arena_elo": 1318,
+    "arena_rank": 285
   },
   {
     "id": "gpt-oss-120b",
@@ -1432,7 +1453,10 @@
     "hf_downloads": 1606480,
     "hf_likes": 5536,
     "aider_polyglot_pct": 41.8,
-    "ollama_default_gb": 60.88
+    "ollama_default_gb": 60.88,
+    "arena_elo": 1352,
+    "arena_rank": 235,
+    "aider_polyglot_date": "2025-08-06"
   },
   {
     "id": "falcon3-10b",
@@ -1465,7 +1489,9 @@
     "hf_downloads": 7882,
     "hf_likes": 117,
     "bfcl_v3_acc": 27,
-    "ollama_default_gb": 5.86
+    "ollama_default_gb": 5.86,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "granite-4.0-h-small",
@@ -1496,7 +1522,9 @@
     "hf_id": "ibm-granite/granite-4.0-h-small",
     "hf_downloads": 20165,
     "hf_likes": 313,
-    "ollama_default_gb": 18.14
+    "ollama_default_gb": 18.14,
+    "arena_elo": 1287,
+    "arena_rank": 317
   },
   {
     "id": "smollm3-3b",
@@ -1524,7 +1552,9 @@
     "hf_repo": "unsloth/SmolLM3-3B-GGUF",
     "hf_id": "HuggingFaceTB/SmolLM3-3B",
     "hf_downloads": 165078,
-    "hf_likes": 1100
+    "hf_likes": 1100,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "qwen2.5-vl-3b",
@@ -1554,7 +1584,9 @@
     "hf_repo": "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen2.5-VL-3B-Instruct",
     "hf_downloads": 1883095,
-    "hf_likes": 747
+    "hf_likes": 747,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "qwen2.5-vl-7b",
@@ -1584,7 +1616,9 @@
     "hf_repo": "ggml-org/Qwen2.5-VL-7B-Instruct-GGUF",
     "hf_id": "Qwen/Qwen2.5-VL-7B-Instruct",
     "hf_downloads": 2541513,
-    "hf_likes": 1762
+    "hf_likes": 1762,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "qwen3-vl-4b",
@@ -1616,7 +1650,9 @@
     "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
     "hf_downloads": 1107707,
     "hf_likes": 549,
-    "ollama_default_gb": 2.33
+    "ollama_default_gb": 2.33,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "qwen3-vl-8b",
@@ -1648,7 +1684,9 @@
     "hf_id": "Qwen/Qwen3-VL-8B-Instruct",
     "hf_downloads": 2748929,
     "hf_likes": 1257,
-    "ollama_default_gb": 4.68
+    "ollama_default_gb": 4.68,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "qwen3-vl-30b-a3b",
@@ -1680,7 +1718,9 @@
     "hf_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
     "hf_downloads": 200725,
     "hf_likes": 629,
-    "ollama_default_gb": 18.25
+    "ollama_default_gb": 18.25,
+    "arena_elo": null,
+    "arena_rank": null
   },
   {
     "id": "glm-4.5-air",
@@ -1704,8 +1744,8 @@
       "https://docs.z.ai/guides/llm/glm-4.5"
     ],
     "notes": "MoE: 128 routed experts + 1 shared expert, activates 9 per token. 106B total / 12B active per zai-org HF card and artificialanalysis.ai. Context 128K (max_position_embeddings=131072) per search results and llm-stats. MIT license, commercial use explicitly permitted per zai-org HF card. Released July 28 2025 per artificialanalysis.ai and llm-stats. Q4_K_M 73.50 GB and Q8_0 117.46 GB measured from bartowski GGUF file listing. fp16_gb not listed in bartowski repo (only goes to Q8_0 at 117.46 GB). No official ollama.com/library tag; community tag MichelRosselli/GLM-4.5-Air exists but is unofficial.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1373,
+    "arena_rank": 215,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "bartowski/zai-org_GLM-4.5-Air-GGUF",
@@ -1962,8 +2002,8 @@
       "https://ollama.com/library/mistral-small3.1/tags"
     ],
     "notes": "Mistral Small 3.1: multimodal with a 128K context, and the base both Magistral and Devstral build on.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1303,
+    "arena_rank": 306,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "bartowski/mistralai_Mistral-Small-3.1-24B-Instruct-2503-GGUF",
@@ -2026,8 +2066,8 @@
       "https://gigazine.net/gsc_news/en/20250627-google-gemma-3n-full-release/"
     ],
     "notes": "Google's on-device Gemma 3n (MatFormer): about 8B raw params but a ~4B effective memory footprint. Multimodal, built for phones and laptops.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1318,
+    "arena_rank": 286,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "unsloth/gemma-3n-E4B-it-GGUF",
@@ -2061,8 +2101,8 @@
       "https://gorilla.cs.berkeley.edu/leaderboard.html"
     ],
     "notes": "The larger Llama 4: 400B total / 17B active across 128 experts, 1M context. Needs server-class memory even at Q4.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1327,
+    "arena_rank": 269,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF",
@@ -2074,7 +2114,8 @@
     "bfcl_v3_acc": 37.3,
     "ollama_default_gb": 228.03,
     "hf_downloads": 19521,
-    "hf_likes": 538
+    "hf_likes": 538,
+    "aider_polyglot_date": "2025-04-06"
   },
   {
     "id": "deepseek-r1-0528",
@@ -2101,8 +2142,8 @@
       "https://aider.chat/docs/leaderboards/"
     ],
     "notes": "The May 2025 update to DeepSeek-R1 (671B MoE, 37B active). Deeper reasoning; runs only on a multi-GPU rig or a large Mac cluster.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1421,
+    "arena_rank": 147,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "unsloth/DeepSeek-R1-0528-GGUF",
@@ -2112,7 +2153,8 @@
     "aider_polyglot_pct": 71.4,
     "ollama_default_gb": 376.65,
     "hf_downloads": 119644,
-    "hf_likes": 2461
+    "hf_likes": 2461,
+    "aider_polyglot_date": "2025-06-06"
   },
   {
     "id": "deepseek-r1-0528-qwen3-8b",
@@ -2199,8 +2241,8 @@
       "https://ollama.com/library/nemotron/tags"
     ],
     "notes": "NVIDIA's reasoning-tuned Llama 3.3 derivative. 49B dense; fits a 32GB+ GPU or a high-memory Mac at Q4.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1328,
+    "arena_rank": 268,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "bartowski/nvidia_Llama-3_3-Nemotron-Super-49B-v1-GGUF",
@@ -2265,8 +2307,8 @@
       "https://ollama.com/library/olmo2/tags"
     ],
     "notes": "AI2's fully open 32B (weights, training data and code all public). Note the small 4K context. Q4_K_M, Q8_0 and BF16 sizes are measured GGUF bytes from unsloth/OLMo-2-0325-32B-Instruct-GGUF, converted to GiB (revision c10a156f8a43b8f175c306dc5e341281eb2f7cf0).",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1252,
+    "arena_rank": 341,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "unsloth/OLMo-2-0325-32B-Instruct-GGUF",
@@ -2300,8 +2342,8 @@
       "https://gorilla.cs.berkeley.edu/leaderboard.html"
     ],
     "notes": "Cohere's 111B flagship with a 256K context, strong for RAG and tool use. Non-commercial license.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1354,
+    "arena_rank": 232,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "CohereLabs/c4ai-command-a-03-2025",
@@ -2313,7 +2355,8 @@
     "bfcl_v3_acc": 46.5,
     "ollama_default_gb": 62.52,
     "hf_downloads": 2085,
-    "hf_likes": 396
+    "hf_likes": 396,
+    "aider_polyglot_date": "2025-03-14"
   },
   {
     "id": "glm-4.6",
@@ -2336,8 +2379,8 @@
       "https://github.com/ollama/ollama/issues/13391"
     ],
     "notes": "Z.ai's GLM-4.6 flagship: 357B MoE, 32B active, 200K context, MIT. Needs a multi-GPU rig or a large Mac cluster.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1424,
+    "arena_rank": 140,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "zai-org/GLM-4.6",
@@ -2368,8 +2411,8 @@
       "https://x.com/Alibaba_Qwen/status/1947766835023335516"
     ],
     "notes": "Qwen3's flagship coding MoE: 480B total / 35B active, 256K context. Server-class hardware; the 30B-A3B sibling runs on consumer machines.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1387,
+    "arena_rank": 200,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "unsloth/Qwen3-Coder-480B-A35B-Instruct-GGUF",
@@ -2403,8 +2446,8 @@
       "https://gorilla.cs.berkeley.edu/leaderboard.html"
     ],
     "notes": "Moonshot's 1T-parameter MoE (32B active). One of the largest open models; needs a serious cluster even at Q4. Q4_K_M and Q8_0 are complete sharded GGUF sums from unsloth/Kimi-K2-Instruct-GGUF (revision 23bf90d8196ddfcb3328a6f60c99a9bdb5c1dadf), converted to GiB. The Ollama listing has no downloadable local tag; use the GGUF installation commands.",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1418,
+    "arena_rank": 150,
     "pulls": null,
     "pulls_text": null,
     "hf_repo": "unsloth/Kimi-K2-Instruct-GGUF",
@@ -2415,7 +2458,8 @@
     "aider_polyglot_pct": 59.1,
     "bfcl_v3_acc": 59.1,
     "hf_downloads": 154197,
-    "hf_likes": 2372
+    "hf_likes": 2372,
+    "aider_polyglot_date": "2025-07-17"
   },
   {
     "id": "hunyuan-a13b",
@@ -2790,8 +2834,8 @@
     "notes": "Google's first MoE Gemma: 25.2B total per the model card (26.5B in safetensors incl. vision tower), 3.8B active. Q4_K_M from bartowski, Q8_0/BF16 from unsloth. Multimodal. 256K context. Despite the 17GB Q4 file, inference speed tracks the 3.8B active params.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1438,
+    "arena_rank": 114,
     "hf_id": "google/gemma-4-26B-A4B-it",
     "hf_downloads": 2848967,
     "hf_likes": 1948,
@@ -2821,8 +2865,8 @@
     "notes": "Gemma 4 flagship dense model: 30.7B text params per the model card, 32.7B in safetensors incl. vision tower. Multimodal, 256K context. Sizes from unsloth HF repo; Ollama default pulls 20GB Q4_K_M. Successor slot to Gemma 3 27B.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1452,
+    "arena_rank": 90,
     "hf_id": "google/gemma-4-31B-it",
     "hf_downloads": 4810378,
     "hf_likes": 4518,
@@ -2947,8 +2991,8 @@
     "notes": "Z.ai's flagship long-horizon model: 744B MoE, 40B active, DeepSeek Sparse Attention, 1M context, MIT. Quant sums from unsloth's split GGUFs (Q4_K_M and Q8_0 are UD dynamic quants). Even the 2-bit UD-Q2_K_XL is 254GB, beyond any single consumer machine; Ollama lists it as cloud-only. Multi-node or big-cluster territory.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1475,
+    "arena_rank": 43,
     "hf_id": "zai-org/GLM-5.2",
     "hf_downloads": 699051,
     "hf_likes": 5109,
@@ -3195,8 +3239,8 @@
     "notes": "The mid Granite 4.1: dense 8.8B, 128K context, Apache-2.0. The most-downloaded of the 4.1 line; comfortable on a 16GB machine at Q4.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1304,
+    "arena_rank": 303,
     "hf_id": "ibm-granite/granite-4.1-8b",
     "hf_downloads": 26063,
     "hf_likes": 257,
@@ -3286,8 +3330,8 @@
     "notes": "Moonshot's K2 successor: 1T total, 32B active (384 experts), now vision-capable, 256K context. Q4 figure is unsloth's UD-Q4_K_XL dynamic quant (583.71GB, split GGUFs); even the 2-bit UD-Q2_K_XL is 340GB. Ollama lists it as cloud-only; multi-node territory locally.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1462,
+    "arena_rank": 69,
     "hf_id": "moonshotai/Kimi-K2.6",
     "hf_downloads": 120338,
     "hf_likes": 1632,
@@ -3405,8 +3449,8 @@
     "notes": "MiniMax's natively multimodal flagship: 428B total, 23B active, 1M context. Q4 figure is unsloth's UD-Q4_K_M (264GB); the 2-bit UD-Q2_K_XL at 143GB is the realistic single-big-rig floor. Cloud-only on Ollama.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1432,
+    "arena_rank": 126,
     "hf_id": "MiniMaxAI/MiniMax-M3",
     "hf_downloads": 311506,
     "hf_likes": 1333,
@@ -3469,8 +3513,8 @@
     "notes": "MoE: 30B total / 3.5B active (128 experts + 1 shared, 6 activated per token), hybrid Mamba-2 + Attention layers. 256K context by default, extendable to 1M. Sizes from bartowski's GGUF repo. NVIDIA Nemotron Open Model License.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1314,
+    "arena_rank": 291,
     "hf_repo": "bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF",
     "hf_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
     "hf_downloads": 336965,
@@ -3502,8 +3546,8 @@
     "notes": "MoE: 120B total / 12B active, hybrid Latent-MoE (Mamba-2 + MoE + multi-token-prediction layers), NVFP4-trained. 256K context by default, up to 1M. Needs a multi-GPU rig or a high-memory Mac Studio even at Q4. Sizes from unsloth's UD-quant GGUF repo. NVIDIA Nemotron Open Model License.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1360,
+    "arena_rank": 227,
     "hf_repo": "unsloth/NVIDIA-Nemotron-3-Super-120B-A12B-GGUF",
     "hf_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
     "hf_downloads": 700093,
@@ -3535,8 +3579,8 @@
     "notes": "NVIDIA's largest Nemotron 3: 550B total / 55B active, Latent-MoE + multi-token-prediction, NVFP4-trained. 256K context by default, up to 1M. Q4 is ~335GB split across 9 GGUF shards (unsloth UD-Q4_K_M); strictly multi-GPU or big-cluster territory, listed for the record like DeepSeek-V4-Pro. Cloud-only on Ollama (no downloadable tag). Linux Foundation's OpenMDW-1.1 license: permissive, free commercial use.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1426,
+    "arena_rank": 134,
     "hf_repo": "unsloth/NVIDIA-Nemotron-3-Ultra-550B-A55B-GGUF",
     "hf_id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
     "hf_downloads": 280887,
@@ -3631,8 +3675,8 @@
     "notes": "AI2's fully-open dense 32B, instruct-tuned. A matching -Think reasoning variant ships at the same size but isn't cataloged as a separate row here. 64K context (config max_position_embeddings). Fully open data, code, and checkpoints. Apache-2.0.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1329,
+    "arena_rank": 266,
     "hf_repo": "bartowski/allenai_Olmo-3.1-32B-Instruct-GGUF",
     "hf_id": "allenai/Olmo-3.1-32B-Instruct",
     "hf_downloads": 29295,
@@ -3663,8 +3707,8 @@
     "notes": "MoE: 30B total / 3B active (64 routed experts, 4 activated per token). Z.ai calls it the strongest model in the 30B class. ~200K context (config max_position_embeddings 202752). Sizes from unsloth's GGUF repo. MIT.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1365,
+    "arena_rank": 221,
     "hf_repo": "unsloth/GLM-4.7-Flash-GGUF",
     "hf_id": "zai-org/GLM-4.7-Flash",
     "hf_downloads": 614297,
@@ -3759,8 +3803,8 @@
     "notes": "Meta's return to open weights under the meta-models org, built for always-on local agents: ~29B language model plus a frozen ~1.8B ViT vision encoder (image-text-to-text), Apache-2.0. Q4_K_M and Q8_0 are bartowski's main-model files; Ollama's default tag adds the vision projector (18.16GB). fp16 omitted: the bf16 splits bundle the projector.",
     "pulls": 174800,
     "pulls_text": "174.8K",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1425,
+    "arena_rank": 137,
     "hf_repo": "bartowski/Muse-Glimmer-30B-GGUF",
     "hf_id": "meta-models/Muse-Glimmer-30B",
     "hf_downloads": 154263,
@@ -3791,8 +3835,8 @@
     "notes": "NVIDIA's Nemotron 3.5 generation: 30B total / 3B active, 1M context, OpenMDW-1.1. Quants run heavier than the older Nano 30B-A3B (the bf16 is 65.85GB, so Q4_K_M lands at 25.48GB). Sizes from bartowski's repo, main files only (the separate 2.18GB MTP draft GGUF is excluded).",
     "pulls": 139800,
     "pulls_text": "139.8K",
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1352,
+    "arena_rank": 236,
     "hf_repo": "bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF",
     "hf_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
     "hf_downloads": 140829,
@@ -3891,8 +3935,8 @@
     "notes": "The largest open-weight model tracked here alongside DeepSeek-V4-Pro: 2.8T total / 104B active (LatentMoE, 16 of 896 experts), Kimi Delta Attention, native vision, 1M context, trained quantization-aware in MXFP4. Q4 figure is unsloth's UD-Q4_K_XL split sum (32 files); no full-precision GGUF exists. Ollama lists it cloud-only; strictly multi-node territory locally.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1488,
+    "arena_rank": 26,
     "hf_id": "moonshotai/Kimi-K3",
     "hf_downloads": 341262,
     "hf_likes": 11910,
@@ -4211,8 +4255,8 @@
     "notes": "IBM's compact dense reasoning model: 3B parameters, 128K native context with a documented 512K extension, and Apache-2.0. Q4_K_M and Q8_0 are exact files from IBM's GGUF repository; the default Ollama tag has the Q4_K_M model-layer size.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1290,
+    "arena_rank": 311,
     "hf_repo": "ibm-granite/granite-4.2-3b-GGUF",
     "hf_id": "ibm-granite/granite-4.2-3b",
     "license": "Apache-2.0",
@@ -4243,8 +4287,8 @@
     "notes": "IBM's dense reasoning model: 8B parameters, 128K native context with a documented 512K extension, and Apache-2.0. Q4_K_M and Q8_0 are exact files from IBM's GGUF repository; the default Ollama tag has the Q4_K_M model-layer size.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1290,
+    "arena_rank": 310,
     "hf_repo": "ibm-granite/granite-4.2-8b-GGUF",
     "hf_id": "ibm-granite/granite-4.2-8b",
     "license": "Apache-2.0",
@@ -4275,8 +4319,8 @@
     "notes": "IBM's flagship dense reasoning model: 30B parameters, 128K native context with a documented 512K extension, and Apache-2.0. Q4_K_M and Q8_0 are exact files from IBM's GGUF repository; the default Ollama tag has the Q4_K_M model-layer size.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1340,
+    "arena_rank": 255,
     "hf_repo": "ibm-granite/granite-4.2-30b-GGUF",
     "hf_id": "ibm-granite/granite-4.2-30b",
     "license": "Apache-2.0",
@@ -4307,8 +4351,8 @@
     "notes": "Z.ai's fast tier of the 5.3 generation (the full GLM-5.3 has no public weights): MoE 320B total / 18B active (288 routed experts, 8 per token), 1M context, MIT. Q4 figure is unsloth's UD-Q4_K_XL split sum; even the 2-bit UD-Q2_K_XL is 108.72GB, so a 128GB unified-memory machine is the local entry point. Ollama lists it cloud-only.",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1475,
+    "arena_rank": 45,
     "hf_repo": "unsloth/GLM-5.3-Flash-GGUF",
     "hf_id": "zai-org/GLM-5.3-Flash",
     "hf_downloads": 3049492,
@@ -4436,8 +4480,8 @@
     "release": "2026-10",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1415,
+    "arena_rank": 157,
     "license": "OpenMDW-1.1",
     "commercial_use": "yes",
     "subtype": "vlm",
@@ -4577,8 +4621,8 @@
     "release": "2026-11",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1368,
+    "arena_rank": 218,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "subtype": "vlm",

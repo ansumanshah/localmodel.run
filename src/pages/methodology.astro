@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import Sources from "@/components/Sources.astro";
 import { allModels, devices, meta, dedupeSources } from "@/lib/data";
 import { BPW, DEFAULT_KWH_USD, DEFAULT_CLOUD_USD_PER_MTOK } from "@/lib/compute";
+import { ARENA_DATE } from "@/lib/leaderboard";
 import { breadcrumbLd, datasetLd, faqLd, truncate, type FaqItem } from "@/lib/seo";
 
 const path = "/methodology";
@@ -174,8 +175,8 @@ const jsonLd = [
         </p>
         <ul class="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
           <li><strong class="text-foreground">Coding</strong> is the Aider polyglot benchmark (share of 225 Exercism exercises solved across six languages), read from the Aider repo's published leaderboard data.</li>
-          <li><strong class="text-foreground">Tool use</strong> records Berkeley Function-Calling Leaderboard (BFCL) Overall Acc. Where a model has a native function-calling (FC) result we use that, otherwise its prompted result. The legacy field name is not sufficient to establish the benchmark version: the exact source snapshot needs re-verification before comparison with the current BFCL board.</li>
-          <li><strong class="text-foreground">Chat</strong> is LMArena (Chatbot Arena) Elo from blind human votes.</li>
+          <li><strong class="text-foreground">Tool use</strong> records Berkeley Function-Calling Leaderboard (BFCL) Overall Acc. Where a model has a native function-calling (FC) result we use that, otherwise its prompted result. Scores are from the BFCL v4 board last updated 12 Apr 2026.</li>
+          <li><strong class="text-foreground">Chat</strong> is LMArena (Chatbot Arena) Elo from blind human votes, read from Arena's own dataset ({ARENA_DATE}). A model gets a score only when one Arena entry is clearly the same weights.</li>
         </ul>
         <p class="mt-2 text-sm text-muted-foreground">
           We list a model on a board only after verifying its score against the canonical leaderboard for that
@@ -184,9 +185,8 @@ const jsonLd = [
           score does not establish performance for a Q4_K_M run on the hardware we suggest.
         </p>
         <p class="mt-2 text-sm text-muted-foreground">
-          Benchmark verification dates and complete evaluation configurations are not yet recorded in our dataset.
-          The scheduled catalog refresh updates model sizes, not benchmark scores. Its date should not be read as
-          a benchmark review date. Rankings cover the scored subset of our catalog; consult the source boards for
+          Coding scores show the date of each Aider run. Chat scores refresh with the weekly Arena import; coding and
+          tool-use scores were last checked against their boards on 26 Dec 2026. Rankings cover the scored subset of our catalog; consult the source boards for
           current results. Compare scores only within the same benchmark version and evaluation conditions.
         </p>
       </div>

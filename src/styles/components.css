@@ -1477,6 +1477,13 @@
   vertical-align: middle;
   border-top: 1px solid color-mix(in oklch, var(--border) 60%, transparent);
 }
+.lb-grid tbody .lb-band {
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: color-mix(in oklch, var(--color-brand) 6%, transparent);
+}
 .lb-grid tbody tr:hover {
   background: color-mix(in oklch, var(--foreground) 3%, transparent);
 }

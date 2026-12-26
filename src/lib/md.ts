@@ -11,6 +11,7 @@ import {
   meta,
   laptopAnswer,
 } from "@/lib/data";
+import { jobPicks } from "@/lib/job-picks";
 
 // Clean Markdown renderings of the key pages, for AI agents that prefer
 // markdown over HTML (agent-ready "content negotiation"). Linked via
@@ -153,6 +154,7 @@ function nonTextModelMarkdown(model: ModelRow): string {
 }
 
 export function deviceMarkdown(device: DeviceRow): string {
+  const picks = jobPicks(device);
   const usable = usableGb(device);
   const ranked = [...models]
     .map((m) => ({ m, r: canRun(m, device) }))
@@ -165,6 +167,14 @@ export function deviceMarkdown(device: DeviceRow): string {
     ``,
     `${device.name}: ${device.memory_gb} GB ${device.memory_type}, ~${usable} GB usable. Runs ${ranked.length} of ${models.length} tracked models.`,
     ``,
+    ...(picks.length
+      ? [
+          `## Which model to use`,
+          ...picks.map((p) => `- ${p.label}: ${p.model.name} (~${p.result.estimate?.totalGb} GB in use). ${p.reason} Source: ${p.source.url}`),
+          ``,
+          `## Largest models that fit`,
+        ]
+      : []),
     ...ranked
       .slice(0, 12)
       .map(

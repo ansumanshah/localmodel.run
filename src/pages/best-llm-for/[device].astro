@@ -16,7 +16,8 @@ import {
   dedupeSources,
   meta,
 } from "@/lib/data";
-import { macPick, MAC_PICK_SOURCES } from "@/lib/mac-picks";
+import JobPicks from "@/components/JobPicks.astro";
+import { jobPicks } from "@/lib/job-picks";
 import { canRun, estimateMemory, usableGb, quantLabel } from "@/lib/compute";
 import {
   breadcrumbLd,
@@ -47,22 +48,20 @@ const notFitting = ranked.filter((r) => r.result.verdict === "no");
 const yesCount = ranked.filter((r) => r.result.verdict === "yes").length;
 const tightCount = ranked.filter((r) => r.result.verdict === "tight").length;
 const noCount = notFitting.length;
-// Prefer a recorded Arena score among comfortable fits; coverage is partial.
-// Fall back to the existing size-ordered list when no scored fit is available.
-// Macs suggest the tier pick Mac apps default to (src/lib/mac-picks.ts) when it fits.
-const macPickId = device.category === "mac" ? macPick(device.memory_gb) : null;
+// One model per job, each backed by someone else's test (src/lib/job-picks.ts). The
+// all-round pick is the page's single suggestion; a device too small for any falls
+// back to its largest usable fit.
+const picks = jobPicks(device);
 const topPick =
-  fitting.find((r) => r.model.id === macPickId) ??
-  [...fitting]
-    .filter((r) => r.result.verdict === "yes" && r.model.arena_elo != null)
-    .sort((a, b) => (b.model.arena_elo ?? 0) - (a.model.arena_elo ?? 0))[0] ??
+  picks.find((p) => p.job === "all-round") ??
   fitting.find((r) => r.result.speed === "fast" || r.result.speed === "ok") ??
   fitting[0];
+const picksSentence = picks.map((p) => `${p.label}: ${p.model.name}`).join(". ");
 
 const setupPick = [topPick, ...fitting].find((row) => row && supportsSetupModel(row.model) && row.result.verdict === "yes" && (row.model.default_context_k ?? 0) >= 4);
 const selectionIds: Record<string, string[]> = {
-  "nvidia-rtx-2060-6gb": ["qwen3-4b", "qwen3-8b"],
-  "apple-m5-pro-48gb": ["qwen3-14b", "qwen3-32b"],
+  "nvidia-rtx-2060-6gb": ["qwen3.5-4b", "qwen3.5-9b"],
+  "apple-m5-pro-48gb": ["qwen3.5-9b", "qwen3.8-27b"],
 };
 const selection = (selectionIds[device.id] ?? []).map((id) => {
   const model = modelsBySize.find((model) => model.id === id);
@@ -93,14 +92,14 @@ const path = `/best-llm-for/${device.id}`;
 const year = new Date(meta.updated).getFullYear();
 const title = `Best local LLMs for ${device.name} (${year}) · localmodel.run`;
 const description = truncate(
-  `${device.name} has ~${usable} GB usable; ${fitting.length} of ${ranked.length} tracked models fit the estimated memory budget.${topPick ? ` Suggested fit: ${topPick.model.name}.` : ""} Best tool: ${tool?.beginner.name ?? "Ollama"}. Ranked list with sizes and commands.`,
+  `${device.name} has ~${usable} GB usable; ${fitting.length} of ${ranked.length} tracked models fit the estimated memory budget.${picks.length ? ` ${picksSentence}.` : ""}`,
 );
 
 const faqs: FaqItem[] = [
   {
     q: `What is the best local LLM for ${device.name}?`,
     a: topPick
-      ? `${topPick.model.name} is a suggested fit, using ~${topPick.result.estimate?.totalGb} GB at ${quantLabel(topPick.model, topPick.result.quant)} of the ~${usable} GB usable on ${device.name}.`
+      ? `${picks.length ? `It depends on the job. ${picksSentence}. ` : ""}${topPick.model.name} uses ~${topPick.result.estimate?.totalGb} GB at ${quantLabel(topPick.model, topPick.result.quant)} of the ~${usable} GB usable on ${device.name}.`
       : `${device.name} has limited memory; stick to 1B-4B models at Q4_K_M.`,
   },
   {
@@ -113,7 +112,7 @@ const faqs: FaqItem[] = [
   },
 ];
 
-const sources = dedupeSources(device.sources, macPickId ? MAC_PICK_SOURCES : [], tool?.sources ?? [], topPick?.model.sources ?? [], ...selection.map((row) => row.model.sources));
+const sources = dedupeSources(device.sources, picks.map((p) => p.source.url), tool?.sources ?? [], topPick?.model.sources ?? [], ...picks.map((p) => p.model.sources), ...selection.map((row) => row.model.sources));
 const jsonLd = [
   breadcrumbLd(
     [
@@ -186,6 +185,14 @@ const jsonLd = [
       {tool && <> Best tool: <strong class="text-foreground">{tool.beginner.name}</strong>.</>}
     </p>
 
+    {picks.length > 0 && (
+      <section class="mt-6" aria-labelledby="picks-heading">
+        <h2 id="picks-heading" class="mb-3 text-xl font-semibold">Which model should I use on {device.name}?</h2>
+        <JobPicks device={device} />
+        <p class="mt-3 text-sm text-muted-foreground">Each pick is the strongest model we track that fits with room to spare, going by tests run by someone other than its maker. Scores are for the original models; a compressed local copy may do a little worse. Speed and memory are estimates.</p>
+      </section>
+    )}
+
     <!-- Fit distribution: how the tracked catalog splits on this device, scannable
          in one glance in the verdict palette (runs well / tight fit / too heavy). -->
     <div class="mt-5">
@@ -222,37 +229,20 @@ const jsonLd = [
       </div>
       {topPick && (
         <div class="stat">
-          <dt class="stat-label">Suggested fit</dt>
+          <dt class="stat-label">All-round pick</dt>
           <dd class="stat-val stat-yes">{topPick.model.params_b}B</dd>
         </div>
       )}
     </dl>
 
-    {topPick && (
-      <div class="panel mt-6">
-        <div class="panel-head">
-          <span class="panel-label">Suggested fit</span>
-          <span class="panel-label">{quantLabel(topPick.model, topPick.result.quant)}</span>
-        </div>
-        <div class="p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <a href={`/can-i-run/${topPick.model.id}/${device.id}`} class="text-xl font-bold hover:underline">{topPick.model.name}</a>
-            <VerdictBadge verdict={topPick.result.verdict} />
-          </div>
-          <p class="verdict-text mt-1 text-sm text-muted-foreground">{topPick.result.reason}</p>
-        </div>
-      </div>
-    )}
-
-    <p class="mt-3 text-sm text-muted-foreground">The suggested model uses recorded Arena scores where available, then estimated fit and speed. Score coverage is partial; it does not establish the best model for every task. Fit is an estimate, not a benchmark on this device.</p>
-    {setupPick && <p class="mt-3"><a href={setupHref({ deviceId: device.id, modelId: setupPick.model.id, contextK: 4 })} class="cta-link">Set up {setupPick.model.name} on this device &rarr;</a></p>}
+    {setupPick && picks.length === 0 && <p class="mt-3"><a href={setupHref({ deviceId: device.id, modelId: setupPick.model.id, contextK: 4 })} class="cta-link">Set up {setupPick.model.name} on this device &rarr;</a></p>}
 
     {selection.length > 0 && (
       <section id="choose-model" class="mt-8" aria-labelledby="selection-heading">
-        <h2 id="selection-heading" class="text-xl font-semibold">Choose a model before downloading</h2>
+        <h2 id="selection-heading" class="text-xl font-semibold">How context changes the memory</h2>
         <p class="mt-2 text-sm text-muted-foreground">{device.memory_type === "vram"
-          ? <>The <span class="num">{device.memory_gb} GB</span> VRAM pool leaves an estimated <span class="num">{usable} GB</span> after display and driver headroom. Start with Qwen3 4B; Qwen3 8B exceeds this GPU budget even before a longer conversation.</>
-          : <>The <span class="num">{device.memory_gb} GB</span> unified pool has an estimated <span class="num">{usable} GB</span> available to the model. Qwen3 14B leaves more room for other apps; Qwen3 32B is a larger option when you can spare the memory.</>}
+          ? <>The <span class="num">{device.memory_gb} GB</span> VRAM pool leaves an estimated <span class="num">{usable} GB</span> after display and driver headroom. Start with Qwen3.5 4B; Qwen3.5 9B exceeds this GPU budget even before a longer conversation.</>
+          : <>The <span class="num">{device.memory_gb} GB</span> unified pool has an estimated <span class="num">{usable} GB</span> available to the model. Qwen3.5 9B leaves more room for other apps; Qwen3.8 27B is a larger option when you can spare the memory.</>}
         </p>
         <div class="panel mt-4 overflow-x-auto">
           <table class="w-full text-left text-sm">

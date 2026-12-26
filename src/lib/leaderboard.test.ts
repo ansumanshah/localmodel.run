@@ -5,8 +5,10 @@ import {
   BOARDS,
   BOARD_ORDER,
   benchmarkedModels,
+  byMemoryBand,
   lightestFit,
   rankedFor,
+  scoreDate,
   scoreOf,
 } from "@/lib/leaderboard";
 
@@ -127,4 +129,25 @@ describe("lightestFit", () => {
       expect(devices.every((d) => canRun(m, d).verdict === "no")).toBe(true);
     }
   });
+});
+
+describe("memory bands", () => {
+  test("keep every ranked model once, with its rank on the full board", () => {
+    for (const key of BOARD_ORDER) {
+      const ranked = rankedFor(key);
+      const banded = byMemoryBand(ranked).flatMap((b) => b.rows);
+      expect(banded.length).toBe(ranked.length);
+      expect([...banded].sort((a, b) => a.rank - b.rank)).toEqual(ranked);
+    }
+  });
+
+  test("a model in the first band fits a 16 GB Mac", () => {
+    const mac = devices.find((d) => d.id === "apple-m4-16gb")!;
+    const band = byMemoryBand(rankedFor("chat")).find((b) => b.label === "Fits a 16 GB computer")!;
+    for (const r of band.rows) expect(canRun(r.model, mac).verdict).not.toBe("no");
+  });
+});
+
+test("every coding score carries the date it was run", () => {
+  for (const { model } of rankedFor("coding")) expect(scoreDate(model, "coding"), model.id).toBeTruthy();
 });

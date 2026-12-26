@@ -3,17 +3,18 @@ import Base from "@/layouts/Base.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
 import { meta } from "@/lib/data";
-import { BOARDS, BOARD_ORDER, rankedFor, scoreOf, benchmarkedModels, lightestFit } from "@/lib/leaderboard";
+import { ARENA_DATE, BOARDS, BOARD_ORDER, rankedFor, scoreOf, benchmarkedModels, byMemoryBand, lightestFit } from "@/lib/leaderboard";
 import { breadcrumbLd, faqLd, itemListLd, truncate, type FaqItem } from "@/lib/seo";
 
 const path = "/leaderboard";
 const tops = Object.fromEntries(BOARD_ORDER.map((k) => [k, rankedFor(k)[0] ?? null]));
-// Reference grid: every model with at least one sourced score, biggest first.
-const grid = benchmarkedModels().sort((a, b) => b.params_b - a.params_b);
+// Reference grid: every model with at least one sourced score, least memory first,
+// so the models most readers can run are at the top.
+const grid = benchmarkedModels().sort((a, b) => lightestFit(a).neededGb - lightestFit(b).neededGb);
 // Precompute each row (scores + lightest-fit device) in the frontmatter so the
 // template map stays a flat paren-body return — a block-body arrow with a nested
 // arrow next to a <table> trips the Astro compiler's expression scanner.
-const gridRows = grid.map((m) => {
+const gridRow = (m: (typeof grid)[number]) => {
   const fit = lightestFit(m);
   const chat = scoreOf(m, "chat");
   return {
@@ -28,7 +29,8 @@ const gridRows = grid.map((m) => {
     fitTitle: fit.device ? `Hardware that runs ${m.name}` : `${m.name} needs ~${fit.neededGb} GB, more than any single tracked device`,
     neededGb: fit.neededGb,
   };
-});
+};
+const gridBands = byMemoryBand(grid.map((model) => ({ model }))).map((band) => ({ label: band.label, rows: band.rows.map((r) => gridRow(r.model)) }));
 
 const title = "Local LLM leaderboard: coding, tool use & chat, with hardware fit · localmodel.run";
 const description = truncate(
@@ -38,7 +40,7 @@ const description = truncate(
 const faqs: FaqItem[] = [
   {
     q: "Which tracked models have the highest recorded scores?",
-    a: `Among the models with scores in our catalog, ${tops.coding ? `${tops.coding.model.name} leads coding at ${tops.coding.score}% on Aider polyglot. ` : ""}${tops["tool-use"] ? `${tops["tool-use"].model.name} has the highest recorded BFCL score at ${tops["tool-use"].score}%. ` : ""}${tops.chat ? `${tops.chat.model.name} has the highest recorded chat Elo at ${Math.round(tops.chat.score)}. ` : ""}Coverage is partial and score verification dates are not yet recorded, so these are not claims about the current overall leaders.`,
+    a: `Among the models with scores in our catalog, ${tops.coding ? `${tops.coding.model.name} leads coding at ${tops.coding.score}% on Aider polyglot. ` : ""}${tops["tool-use"] ? `${tops["tool-use"].model.name} has the highest recorded BFCL score at ${tops["tool-use"].score}%. ` : ""}${tops.chat ? `${tops.chat.model.name} has the highest recorded chat Elo at ${Math.round(tops.chat.score)}. ` : ""}Coverage is partial, so these are not claims about the current overall leaders.`,
   },
   {
     q: "Why is this leaderboard different?",
@@ -75,8 +77,8 @@ const jsonLd = [
         Short answer: the boards rank {grid.length} benchmarked models. Match one to your memory on <a href="/best-llm-for-ram" class="text-[var(--brand-ink)] underline">best LLM by RAM</a> or <a href="/best-llm-for" class="text-[var(--brand-ink)] underline">by device</a>.
       </p>
       <p class="mt-3 text-sm text-muted-foreground">
-        These are recorded third-party results with partial coverage. Benchmark verification dates are not yet tracked;
-        the catalog refresh updates model sizes, not these scores. Open each source board for its latest results.
+        These are third-party results with partial coverage. Coding scores carry the date of each Aider run, tool-use scores
+        are from the BFCL board of 12 Apr 2026, and chat scores are from Arena's data of {ARENA_DATE}.
       </p>
     </div>
 
@@ -129,8 +131,10 @@ const jsonLd = [
                 <th scope="col" class="lb-runs">Runs on</th>
               </tr>
             </thead>
+            {gridBands.map((band) => (
             <tbody>
-              {gridRows.map((r) => (
+              <tr><th scope="rowgroup" colspan="5" class="lb-band">{band.label}</th></tr>
+              {band.rows.map((r) => (
                 <tr>
                   <td class="lb-model">
                     <a href={`/model/${r.id}`} class="flex items-center gap-2 hover:text-[var(--brand-ink)]">
@@ -148,12 +152,13 @@ const jsonLd = [
                 </tr>
               ))}
             </tbody>
+            ))}
           </table>
         </div>
         <p class="mt-3 text-xs text-muted-foreground">
           A model appears once it has at least one recorded score; a dot means no checked score on that board yet.
           Scores describe the source's evaluation setup, not a measured Q4_K_M run on the listed device.
-          Memory and the "runs on" device are estimates at Q4_K_M. Sorted by size, biggest first.
+          Memory and the "runs on" device are estimates at Q4_K_M. Grouped by Mac memory, least memory first.
           See each board above for the ranked view.
         </p>
       </section>
@@ -172,7 +177,7 @@ const jsonLd = [
     </section>
 
     <p class="mt-6 text-xs text-muted-foreground">
-      Sources: Aider polyglot, BFCL and LMArena. Memory-data refresh: {meta.updated}; this is not a benchmark verification date.
+      Sources: Aider polyglot, BFCL and LMArena. Memory data refreshed {meta.updated}.
       See <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>

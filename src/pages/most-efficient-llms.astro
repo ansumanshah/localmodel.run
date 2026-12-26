@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import EntityIcon from "@/components/EntityIcon.astro";
 import Sources from "@/components/Sources.astro";
 import { models, modelsByArena, dedupeSources, meta } from "@/lib/data";
+import { ARENA_DATE } from "@/lib/leaderboard";
 import { breadcrumbLd, faqLd, itemListLd, techArticleLd, truncate, type FaqItem } from "@/lib/seo";
 
 // Efficiency = LMArena Elo per GB of memory (sourced min_ram_q4_gb). Only models
@@ -197,7 +198,7 @@ const jsonLd = [
     <Sources urls={sources} />
 
     <p class="mt-6 text-xs text-muted-foreground">
-      Elo is a snapshot from LMArena around {meta.updated} and drifts over time. Memory is the sourced
+      Elo is a snapshot from LMArena dated {ARENA_DATE} and drifts over time. Memory is the sourced
       Q4_K_M minimum; see <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>
