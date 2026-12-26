@@ -160,7 +160,7 @@ const clientData = JSON.stringify(comparison).replace(/</g, "\\u003c");
 
     <section class="mt-10" aria-labelledby="faq-heading"><p class="eyebrow mb-3"><span class="dot" aria-hidden="true"></span>FAQ</p><h2 id="faq-heading" class="sr-only">Frequently asked questions</h2><div class="panel divide-y divide-border">{faqs.map((faq) => <div class="p-4"><h3 class="font-medium">{faq.q}</h3><p class="mt-2 text-sm text-muted-foreground">{faq.a}</p></div>)}</div></section>
 
-    <p class="mt-6 text-xs text-muted-foreground">Source retrieved {comparison.snapshot.retrievedAt.slice(0, 10)}. <a href="/api/local-vs-cloud.json" class="underline underline-offset-2">Download the comparison data</a>. Selection is editorial and does not claim a global rank. Ratings are rounded for display; source and license links above carry the full dataset context.</p>
+    <p class="mt-6 text-xs text-muted-foreground">Source retrieved {calver(comparison.snapshot.retrievedAt)}. <a href="/api/local-vs-cloud.json" class="underline underline-offset-2">Download the comparison data</a>. Selection is editorial and does not claim a global rank. Ratings are rounded for display; source and license links above carry the full dataset context.</p>
   </article>
 
   <script type="application/json" id="cloud-comparison-data" set:html={clientData} is:inline />
