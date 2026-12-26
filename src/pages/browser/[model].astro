@@ -160,7 +160,7 @@ const playgroundModel = playgroundTask
         <><strong>{model.name} downloads {webgpuSize}</strong> over WebGPU ({model.headline.webgpu.variant}), or {wasmSize} over WebAssembly ({model.headline.wasm.variant}), to {ledeAction} entirely in the tab with <a href="https://huggingface.co/docs/transformers.js" rel="noopener nofollow" class="underline">Transformers.js</a>. No install, no server.</>
       )}
     </p>
-    <p class="mt-2 text-pretty text-muted-foreground" hidden={localTask?.runner === "rmbg"}>
+    <p class="mt-2 text-pretty text-muted-foreground">
       {taskLabel} &middot; <code class="rounded bg-card px-1.5 py-0.5 text-sm">{model.hf_repo}</code>
     </p>
 
@@ -357,7 +357,7 @@ const playgroundModel = playgroundTask
           </tbody>
         </table>
       </div>
-      <p class="mt-2 text-xs text-muted-foreground">Sizes measured from the HuggingFace API file tree for <code class="rounded bg-card px-1 py-0.5">{model.hf_repo}</code>, not estimated.</p>
+      <p class="mt-2 text-xs text-muted-foreground">Sizes measured from the Hugging Face API file tree for <code class="rounded bg-card px-1 py-0.5">{model.hf_repo}</code>, not estimated.</p>
     </section>
 
     <section id="implement" class="mt-8 scroll-mt-20">
@@ -384,7 +384,7 @@ const playgroundModel = playgroundTask
         </>
       ) : (
         <p class="text-sm text-muted-foreground">
-          There is no stable transformers.js <code class="rounded bg-card px-1 py-0.5">pipeline()</code> call for this model yet, and no verified low-level snippet either (see the Reading panel above). Check the <a href={`https://huggingface.co/${model.hf_repo}`} rel="noopener nofollow" class="underline">model card on HuggingFace</a> for current usage examples.
+          There is no stable transformers.js <code class="rounded bg-card px-1 py-0.5">pipeline()</code> call for this model yet, and no verified low-level snippet either (see the Reading panel above). Check the <a href={`https://huggingface.co/${model.hf_repo}`} rel="noopener nofollow" class="underline">model card on Hugging Face</a> for current usage examples.
         </p>
       )}
       {localTask && <p class="mt-3 text-sm text-muted-foreground">Serve your app over HTTPS or localhost. Model and runtime files need an initial network download; test browser support and check the model license before distribution. See the <a href={localTask.docs} class="underline" rel="noopener nofollow">implementation reference</a> and <a href={`https://huggingface.co/${model.hf_repo}`} class="underline" rel="noopener nofollow">model card</a>.</p>}
@@ -427,7 +427,7 @@ const playgroundModel = playgroundTask
     </section>
 
     <p class="mt-6 text-xs text-muted-foreground">
-      Sizes measured from the HuggingFace API. See <a href="/browser" class="underline">all browser models</a> or the <a href="/methodology" class="underline">methodology</a>.
+      Sizes measured from the Hugging Face API. See <a href="/browser" class="underline">all browser models</a> or the <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>
 </Base>

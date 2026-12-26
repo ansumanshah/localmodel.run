@@ -33,7 +33,7 @@ const hubTasks = new Set(browserTaskGroups().map((g) => g.task));
 
 const title = `${browserModels.length} AI models that run in your browser · localmodel.run`;
 const description = truncate(
-  `${browserModels.length} models that run entirely in the browser with Transformers.js over WebGPU or WebAssembly: no server, no install, no account. Measured download sizes from the HuggingFace API, not estimates.`,
+  `${browserModels.length} models that run entirely in the browser with Transformers.js over WebGPU or WebAssembly: no server, no install, no account. Measured download sizes from the Hugging Face API, not estimates.`,
 );
 
 const faqs: FaqItem[] = [
@@ -84,7 +84,7 @@ const jsonLd = [
         Local AI that runs <span class="accent">in the browser</span>
       </h1>
       <p class="verdict-text mt-4 text-pretty text-lg text-muted-foreground">
-        {browserModels.length} models, one tab each: no install, no server, no Ollama. They run with <a href="https://huggingface.co/docs/transformers.js" rel="noopener nofollow" class="underline">Transformers.js</a> over WebGPU or WebAssembly, and every download size below is <strong class="text-foreground">measured from the HuggingFace API</strong>, not estimated.
+        {browserModels.length} models, one tab each: no install, no server, no Ollama. They run with <a href="https://huggingface.co/docs/transformers.js" rel="noopener nofollow" class="underline">Transformers.js</a> over WebGPU or WebAssembly, and every download size below is <strong class="text-foreground">measured from the Hugging Face API</strong>, not estimated.
       </p>
       <p class="mt-3 text-sm text-muted-foreground">
         Want bigger models on your own hardware? See <a href="/can-i-run" class="text-[var(--brand-ink)] underline">can I run</a> or <a href="/best-llm-for" class="text-[var(--brand-ink)] underline">best local LLM by device</a>.
@@ -175,7 +175,7 @@ const jsonLd = [
     </section>
 
     <p class="mt-6 text-xs text-muted-foreground">
-      Sizes measured from the HuggingFace API file tree for each repo. See <a href="/methodology" class="underline">methodology</a>.
+      Sizes measured from the Hugging Face API file tree for each repo. See <a href="/methodology" class="underline">methodology</a>.
     </p>
   </div>
 </Base>

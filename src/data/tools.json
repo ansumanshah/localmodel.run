@@ -8,11 +8,12 @@
       { "name": "LM Studio", "what": "GUI app, MLX + GGUF backends", "status": "stable", "url": "https://lmstudio.ai" },
       { "name": "Ollama", "what": "CLI/server, simple ollama run UX", "status": "stable", "url": "https://ollama.com" },
       { "name": "llama.cpp (Metal)", "what": "Reference cross-platform engine", "status": "stable", "url": "https://github.com/ggml-org/llama.cpp" },
-      { "name": "Rapid-MLX", "what": "MLX inference server with an OpenAI-compatible API, prompt cache and tool calling; brew or pip install", "status": "stable", "url": "https://github.com/raullenchai/Rapid-MLX" }
+      { "name": "Rapid-MLX", "what": "MLX inference server with an OpenAI-compatible API, prompt cache and tool calling; brew or pip install", "status": "stable", "url": "https://github.com/raullenchai/Rapid-MLX" },
+      { "name": "Noodle", "what": "Lightweight Mac app (~7 MB idle) for MLX and GGUF models plus Docker containers, with local OpenAI and Anthropic APIs (macOS 26+, made by the developer of localmodel.run)", "status": "stable", "url": "https://getnoodle.dev" }
     ],
     "gotcha": "vLLM is NOT a Mac tool, it is a CUDA/Linux serving engine. Unified memory is not a fixed VRAM slice; ~70% is usable for weights.",
     "ceiling": "M-series with 16GB runs up to ~8B comfortably; 64GB+ runs 70B at Q4.",
-    "sources": ["https://github.com/ml-explore/mlx-lm", "https://lmstudio.ai", "https://github.com/raullenchai/Rapid-MLX"]
+    "sources": ["https://github.com/ml-explore/mlx-lm", "https://lmstudio.ai", "https://github.com/raullenchai/Rapid-MLX", "https://getnoodle.dev"]
   },
   {
     "platform": "windows",

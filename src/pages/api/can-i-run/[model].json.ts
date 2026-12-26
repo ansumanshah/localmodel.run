@@ -1,5 +1,6 @@
 import { BUILD_VERSION } from "@/lib/build-info";
 import type { APIRoute } from "astro";
+import type { ModelRow } from "@/data/types";
 import {
   getAnyModel,
   getTool,
@@ -7,6 +8,7 @@ import {
   allModels,
   devices,
   modelModality,
+  installCommands,
   meta,
 } from "@/lib/data";
 import { usableGb } from "@/lib/compute";
@@ -60,6 +62,7 @@ export const GET: APIRoute = ({ params }) => {
       platform,
       best_tool: isText ? (tool?.beginner.name ?? null) : (modalitySpec(model)?.tools[0] ?? null),
       command: result.verdict !== "no" && canOllama ? `ollama run ${model.ollama_tag}` : null,
+      commands: isText && result.verdict !== "no" ? installCommands(model as ModelRow, platform) : [],
     };
   }
 

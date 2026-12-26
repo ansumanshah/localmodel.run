@@ -7,6 +7,7 @@
 // component's markup.
 import type { BrowserModelRow } from "@/data/types";
 import { formatBytes } from "@/lib/data";
+import { playgroundRunConfig, playgroundTaskFor } from "@/components/playground/registry";
 import Command from "@/components/Command.astro";
 import { badgeWidth, browserBadgeContent } from "@/lib/badge";
 
@@ -19,6 +20,8 @@ const badgeSrc = `/badge/browser/${model.id}/size.svg`;
 const badgeUrl = `https://localmodel.run${badgeSrc}`;
 const pageUrl = `https://localmodel.run/browser/${model.id}`;
 const size = formatBytes(model.headline.webgpu.bytes);
+const runWebgpu = playgroundTaskFor(model) ? playgroundRunConfig(model).webgpu : null;
+const hasRunOverride = runWebgpu !== null && runWebgpu.bytes !== model.headline.webgpu.bytes;
 ---
 
 <section class="mt-10">
@@ -26,7 +29,9 @@ const size = formatBytes(model.headline.webgpu.bytes);
   <div class="panel p-4">
     <div class="flex flex-wrap items-center gap-3">
       <img src={badgeSrc} alt={`${model.name} in-browser download size badge`} width={badgeWidth("in browser", browserBadgeContent(model).value)} height="20" class="h-5 w-auto" loading="lazy" />
-      <span class="text-sm text-muted-foreground">A live badge for your model card or README: <span class="num">{size}</span> over WebGPU, updated as the data is.</span>
+      <span class="text-sm text-muted-foreground">
+        A live badge for your model card or README: <span class="num">{size}</span> ({model.headline.webgpu.variant}) over WebGPU{hasRunOverride && runWebgpu ? ` (catalog headline; the live tool above loads ${formatBytes(runWebgpu.bytes)} ${runWebgpu.variant})` : ""}, updated as the data is.
+      </span>
     </div>
     <div class="mt-3">
       <Command code={`[![${model.name} in browser](${badgeUrl})](${pageUrl})`} label="Markdown" />
