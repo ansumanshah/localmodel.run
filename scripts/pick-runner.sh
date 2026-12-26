@@ -4,10 +4,10 @@
 #
 # GitHub cannot list an idle Noodle: Noodle registers a runner only once a job waits
 # for it. So this queues a tiny job for Noodle (noodle-check.yml) and sees whether it
-# starts. A running Noodle takes one in 3 to 40 seconds; WAIT is how long to give it.
+# starts. A running Noodle takes one in 3 to 40 seconds, or about 70 on a busy Mac; WAIT is how long to give it.
 #   REPO=owner/name REF=main GH_TOKEN=<token with actions: write> scripts/pick-runner.sh
 set -uo pipefail
-WAIT=${WAIT:-75}
+WAIT=${WAIT:-120}
 EVERY=${EVERY:-4}
 API="${GITHUB_API_URL:-https://api.github.com}/repos/$REPO/actions"
 call() { curl -sf --max-time 10 -H "Authorization: Bearer ${GH_TOKEN:-}" -H "Accept: application/vnd.github+json" "$@"; }

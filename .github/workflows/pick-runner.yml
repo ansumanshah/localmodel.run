@@ -3,7 +3,7 @@ name: Pick runner
 # Called first by every other workflow. Answers "Noodle or GitHub?" for this run:
 # Noodle when it is running, GitHub otherwise. Nothing to switch by hand.
 # scripts/pick-runner.sh says how. It takes under a minute when Noodle is there and
-# about 80 seconds when it is not.
+# about two minutes when it is not.
 
 on:
   workflow_call:
