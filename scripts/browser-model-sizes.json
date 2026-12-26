@@ -2381,5 +2381,253 @@
         "model"
       ]
     }
+  },
+  "onnx-community/functiongemma-270m-it-ONNX": {
+    "fp16": {
+      "bytes": 570482065,
+      "files": [
+        "model"
+      ]
+    },
+    "fp32": {
+      "bytes": 1140004222,
+      "files": [
+        "model"
+      ]
+    },
+    "q4": {
+      "bytes": 801520195,
+      "files": [
+        "model"
+      ]
+    },
+    "q4f16": {
+      "bytes": 426243042,
+      "files": [
+        "model"
+      ]
+    }
+  },
+  "onnx-community/LFM3-1.7B-ONNX": {
+    "fp16": {
+      "bytes": 2066657807,
+      "files": [
+        "model"
+      ]
+    },
+    "q4": {
+      "bytes": 1297549403,
+      "files": [
+        "model"
+      ]
+    },
+    "q4f16": {
+      "bytes": 1088085770,
+      "files": [
+        "model"
+      ]
+    },
+    "q8": {
+      "bytes": 2084722265,
+      "files": [
+        "model"
+      ]
+    }
+  },
+  "onnx-community/cohere-transcribe-2.0-nano-ONNX": {
+    "fp32": {
+      "bytes": 1472681290,
+      "files": [
+        "decoder_model_merged",
+        "encoder_model"
+      ]
+    },
+    "q4": {
+      "bytes": 543808495,
+      "files": [
+        "decoder_model_merged",
+        "encoder_model"
+      ]
+    },
+    "q4f16": {
+      "bytes": 372679573,
+      "files": [
+        "decoder_model_merged",
+        "encoder_model"
+      ]
+    }
+  },
+  "onnx-community/phonon-31m-en-ONNX": {
+    "bnb4": {
+      "bytes": 48498092,
+      "files": [
+        "mimi_decoder",
+        "model"
+      ]
+    },
+    "fp16": {
+      "bytes": 83013223,
+      "files": [
+        "mimi_decoder",
+        "model"
+      ]
+    },
+    "fp32": {
+      "bytes": 233343976,
+      "files": [
+        "mimi_decoder",
+        "mimi_decoder_q2",
+        "mimi_decoder_q2f16",
+        "model",
+        "model_q2",
+        "model_q2f16"
+      ]
+    },
+    "q4": {
+      "bytes": 51284847,
+      "files": [
+        "mimi_decoder",
+        "model"
+      ]
+    },
+    "q4f16": {
+      "bytes": 34595552,
+      "files": [
+        "mimi_decoder",
+        "model"
+      ]
+    },
+    "q8": {
+      "bytes": 127960543,
+      "files": [
+        "mimi_decoder",
+        "model"
+      ]
+    },
+    "uint8": {
+      "bytes": 64007409,
+      "files": [
+        "mimi_decoder",
+        "model"
+      ]
+    }
+  },
+  "onnx-community/embeddinggemma-2-ONNX": {
+    "fp16": {
+      "bytes": 1465042534,
+      "files": [
+        "audio_encoder",
+        "model",
+        "vision_encoder"
+      ]
+    },
+    "fp32": {
+      "bytes": 2928694515,
+      "files": [
+        "audio_encoder",
+        "model",
+        "vision_encoder"
+      ]
+    },
+    "q4": {
+      "bytes": 472958149,
+      "files": [
+        "audio_encoder",
+        "model",
+        "vision_encoder"
+      ]
+    },
+    "q4f16": {
+      "bytes": 425724129,
+      "files": [
+        "audio_encoder",
+        "model",
+        "vision_encoder"
+      ]
+    },
+    "q8": {
+      "bytes": 849919214,
+      "files": [
+        "audio_encoder",
+        "model",
+        "vision_encoder"
+      ]
+    }
+  },
+  "onnx-community/granite-embedding-97m-multilingual-r2-ONNX": {
+    "bnb4": {
+      "bytes": 294460363,
+      "files": [
+        "model"
+      ]
+    },
+    "fp16": {
+      "bytes": 195200670,
+      "files": [
+        "model"
+      ]
+    },
+    "fp32": {
+      "bytes": 390004608,
+      "files": [
+        "model"
+      ]
+    },
+    "q4": {
+      "bytes": 294460363,
+      "files": [
+        "model"
+      ]
+    },
+    "q4f16": {
+      "bytes": 154468150,
+      "files": [
+        "model"
+      ]
+    },
+    "q8": {
+      "bytes": 195716198,
+      "files": [
+        "model"
+      ]
+    },
+    "uint8": {
+      "bytes": 97858133,
+      "files": [
+        "model"
+      ]
+    }
+  },
+  "onnx-community/Nemotron-3-Diarization-ONNX": {
+    "fp16": {
+      "bytes": 199639590,
+      "files": [
+        "model"
+      ]
+    },
+    "fp32": {
+      "bytes": 398487914,
+      "files": [
+        "model"
+      ]
+    },
+    "q4": {
+      "bytes": 83127731,
+      "files": [
+        "model"
+      ]
+    },
+    "q4f16": {
+      "bytes": 73484728,
+      "files": [
+        "model"
+      ]
+    },
+    "q8": {
+      "bytes": 120844247,
+      "files": [
+        "model"
+      ]
+    }
   }
 }

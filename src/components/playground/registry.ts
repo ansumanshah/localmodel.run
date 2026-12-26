@@ -94,6 +94,12 @@ export const PLAYGROUND_DENY: Record<string, string> = {
     "The clip runner's pipeline(\"zero-shot-image-classification\", ...) call loads this repo but throws \"Invalid array length\" at inference, verified by pressing Run in Chrome on Apple silicon 2026-08-22. CLIP ViT-B/32 covers the same task here and runs. Worth retrying against a non-q4f16 build before re-enabling.",
   "bge-reranker-v2-m3":
     "Rerankers score a (query, passage) pair, not a single string. The catalog's own pipeline_task for this row is text-classification, not feature-extraction, so the embed runner's single-text cosine-similarity flow does not apply.",
+  "lfm3-1.7b":
+    'Its config.json declares model_type "lfm3", which is not yet registered in @huggingface/transformers 4.2.0.',
+  "cohere-transcribe-2.0-nano":
+    'Its config.json declares model_type "cohere_asr_v2", which is not yet registered in @huggingface/transformers 4.2.0.',
+  "embeddinggemma-2":
+    'Its config.json declares model_type "embedding_gemma2", which is not yet registered in @huggingface/transformers 4.2.0.',
 };
 
 // Per-backend variant the live run loads when the headline pick is
@@ -117,7 +123,7 @@ export const PLAYGROUND_RUN_OVERRIDES: Record<
   },
   "kokoro-82m": {
     webgpu: "fp32",
-    note: "The live run loads the bigger fp32 build over WebGPU rather than the catalog's q4f16 pick, which sounds audibly degraded there (details in the reading above). The WebAssembly fallback keeps the small q8 build.",
+    note: "The live run loads the bigger fp32 build over WebGPU rather than the catalog's q4f16 pick, which sounds audibly degraded there (details in the model details below). The WebAssembly fallback keeps the small q8 build.",
   },
 };
 

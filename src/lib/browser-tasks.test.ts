@@ -257,10 +257,10 @@ describe("browserTaskGroups against the real catalog", () => {
     }
   });
 
-  test("excludes single-model tasks (reranker, speaker-diarization)", () => {
+  test("excludes single-model tasks (reranker) and includes multi-model speaker-diarization", () => {
     const tasks = browserTaskGroups().map((g) => g.task);
     expect(tasks).not.toContain("reranker");
-    expect(tasks).not.toContain("speaker-diarization");
+    expect(tasks).toContain("speaker-diarization");
   });
 
   test("browserTaskGroup looks up a single group by task slug", () => {

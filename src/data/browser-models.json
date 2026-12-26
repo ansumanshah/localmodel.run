@@ -27,7 +27,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct"
       }
     ]
@@ -60,7 +60,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct"
       }
     ]
@@ -91,7 +91,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/gemma-3-270m-it-ONNX"
       },
       {
@@ -128,7 +128,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct"
       },
       {
@@ -165,7 +165,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Llama-3.2-1B-Instruct"
       },
       {
@@ -202,7 +202,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX"
       }
     ],
@@ -236,7 +236,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Qwen2.5-1.5B-Instruct"
       }
     ],
@@ -270,7 +270,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/DeepSeek-R1-Distill-Qwen-1.5B-ONNX"
       }
     ],
@@ -304,7 +304,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/gemma-3-1b-it-ONNX"
       }
     ]
@@ -335,7 +335,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/LFM2.5-350M-ONNX"
       }
     ]
@@ -365,7 +365,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/granite-4.0-350m-ONNX-web"
       }
     ],
@@ -394,7 +394,7 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Bonsai-1.7B-ONNX"
       }
     ],
@@ -422,11 +422,81 @@
     "pipeline_task": "text-generation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Phi-3.5-mini-instruct-onnx-web"
       }
     ],
     "notes": "Only a single q4f16 web build (about 2.3 GB) is published, no fp16 or int8 alternative, which alone makes it a heavy download for a browser page. This is a multi-gigabyte download. Between the file size and current browser memory limits, it is impractical to run on most machines today."
+  },
+  {
+    "id": "functiongemma-270m-it",
+    "name": "FunctionGemma-270M-it",
+    "hf_repo": "onnx-community/functiongemma-270m-it-ONNX",
+    "task": "text-generation",
+    "params_m": 268.1,
+    "headline": {
+      "webgpu": {
+        "variant": "q4f16",
+        "bytes": 426243042
+      },
+      "wasm": {
+        "variant": "q4f16",
+        "bytes": 426243042
+      }
+    },
+    "variants": {
+      "fp16": 570482065,
+      "fp32": 1140004222,
+      "q4": 801520195,
+      "q4f16": 426243042
+    },
+    "pipeline_task": "text-generation",
+    "sources": [
+      {
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
+        "url": "https://huggingface.co/onnx-community/functiongemma-270m-it-ONNX"
+      },
+      {
+        "label": "Parameter count source",
+        "url": "https://huggingface.co/google/functiongemma-270m-it"
+      }
+    ],
+    "notes": "Google's compact 270M Gemma 3 model tuned for function calling and structured tool use in browser tabs."
+  },
+  {
+    "id": "lfm3-1.7b",
+    "name": "LFM3-1.7B",
+    "hf_repo": "onnx-community/LFM3-1.7B-ONNX",
+    "task": "text-generation",
+    "params_m": 1728.8,
+    "headline": {
+      "webgpu": {
+        "variant": "q4f16",
+        "bytes": 1088085770
+      },
+      "wasm": {
+        "variant": "q8",
+        "bytes": 2084722265
+      }
+    },
+    "variants": {
+      "fp16": 2066657807,
+      "q4": 1297549403,
+      "q4f16": 1088085770,
+      "q8": 2084722265
+    },
+    "pipeline_task": "text-generation",
+    "sources": [
+      {
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
+        "url": "https://huggingface.co/onnx-community/LFM3-1.7B-ONNX"
+      },
+      {
+        "label": "Parameter count source",
+        "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+      }
+    ],
+    "notes": "Liquid AI's LFM3 1.7B ONNX export; even q4f16 is slightly over 1 GB for a browser download. This is a multi-gigabyte download. Between the file size and current browser memory limits, it is impractical to run on most machines today."
   },
   {
     "id": "gemma-4-e2b-it",
@@ -454,7 +524,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/gemma-4-E2B-it-ONNX"
       }
     ],
@@ -486,7 +556,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/gemma-4-E4B-it-ONNX"
       }
     ],
@@ -520,7 +590,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Janus-Pro-1B-ONNX"
       }
     ],
@@ -554,7 +624,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct"
       }
     ],
@@ -589,7 +659,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Florence-2-base-ft"
       },
       {
@@ -626,7 +696,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Qwen3.5-0.8B-ONNX"
       }
     ],
@@ -658,7 +728,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/granite-docling-258M-ONNX"
       }
     ],
@@ -692,7 +762,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Florence-2-large-ft"
       }
     ],
@@ -726,7 +796,7 @@
     "pipeline_task": "automatic-speech-recognition",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/whisper-tiny"
       },
       {
@@ -762,7 +832,7 @@
     "pipeline_task": "automatic-speech-recognition",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/whisper-base"
       },
       {
@@ -798,7 +868,7 @@
     "pipeline_task": "automatic-speech-recognition",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/whisper-small"
       },
       {
@@ -835,7 +905,7 @@
     "pipeline_task": "automatic-speech-recognition",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/moonshine-base-ONNX"
       },
       {
@@ -872,7 +942,7 @@
     "pipeline_task": "automatic-speech-recognition",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/whisper-large-v3-turbo"
       }
     ]
@@ -905,7 +975,7 @@
     "pipeline_task": "automatic-speech-recognition",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/moonshine-tiny-ONNX"
       }
     ]
@@ -936,11 +1006,45 @@
     "pipeline_task": "automatic-speech-recognition",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Voxtral-Mini-4B-Realtime-2602-ONNX"
       }
     ],
     "notes": "Built for realtime streaming transcription; the standard automatic-speech-recognition pipeline() call works for one-shot audio, but streaming needs custom chunking beyond the default pipeline. This is a multi-gigabyte download. Between the file size and current browser memory limits, it is impractical to run on most machines today."
+  },
+  {
+    "id": "cohere-transcribe-2.0-nano",
+    "name": "Cohere Transcribe 2.0 Nano",
+    "hf_repo": "onnx-community/cohere-transcribe-2.0-nano-ONNX",
+    "task": "speech-to-text",
+    "params_m": 456.02,
+    "headline": {
+      "webgpu": {
+        "variant": "q4f16",
+        "bytes": 372679573
+      },
+      "wasm": {
+        "variant": "q4f16",
+        "bytes": 372679573
+      }
+    },
+    "variants": {
+      "fp32": 1472681290,
+      "q4": 543808495,
+      "q4f16": 372679573
+    },
+    "pipeline_task": "automatic-speech-recognition",
+    "sources": [
+      {
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
+        "url": "https://huggingface.co/onnx-community/cohere-transcribe-2.0-nano-ONNX"
+      },
+      {
+        "label": "Parameter count source",
+        "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano"
+      }
+    ],
+    "notes": "Cohere's compact encoder-decoder speech-to-text ONNX export for local transcription."
   },
   {
     "id": "pyannote-segmentation-3.0",
@@ -970,11 +1074,47 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/pyannote-segmentation-3.0"
       }
     ],
     "notes": "Frame-wise speaker segmentation, not transcription. transformers.js has no dedicated diarization pipeline() task; use AutoModel and decode the frame-level speaker-activity output yourself."
+  },
+  {
+    "id": "nemotron-3-diarization",
+    "name": "Nemotron-3-Diarization",
+    "hf_repo": "onnx-community/Nemotron-3-Diarization-ONNX",
+    "task": "speaker-diarization",
+    "params_m": 99.23,
+    "headline": {
+      "webgpu": {
+        "variant": "q4f16",
+        "bytes": 73484728
+      },
+      "wasm": {
+        "variant": "q8",
+        "bytes": 120844247
+      }
+    },
+    "variants": {
+      "fp16": 199639590,
+      "fp32": 398487914,
+      "q4": 83127731,
+      "q4f16": 73484728,
+      "q8": 120844247
+    },
+    "pipeline_task": null,
+    "sources": [
+      {
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
+        "url": "https://huggingface.co/onnx-community/Nemotron-3-Diarization-ONNX"
+      },
+      {
+        "label": "Parameter count source",
+        "url": "https://huggingface.co/nvidia/Nemotron-3-Diarization"
+      }
+    ],
+    "notes": "NVIDIA's compact speaker diarization ONNX export. Needs custom ONNX Runtime decoding rather than a generic pipeline() call."
   },
   {
     "id": "kokoro-82m",
@@ -1003,7 +1143,7 @@
     "pipeline_task": "text-to-speech",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX"
       },
       {
@@ -1011,7 +1151,7 @@
         "url": "https://huggingface.co/hexgrad/Kokoro-82M"
       }
     ],
-    "notes": "Sizes are not monotonic by quant here: q8 (about 88 MB) is smaller than q4f16 (about 147 MB) and is the community-standard build most demos ship. In practice Kokoro is usually driven through the dedicated kokoro-js package rather than a generic pipeline() call, and kokoro-js recommends the fp32 build on WebGPU: the q4f16 build produces audibly degraded audio there (verified in Chrome on Apple silicon)."
+    "notes": "Sizes are not monotonic by quant here: q8 (about 88 MB) is smaller than q4f16 (about 147 MB) and is the community-standard build most demos ship. In practice Kokoro is usually driven through the dedicated kokoro-js package rather than a generic pipeline() call, and kokoro-js recommends the fp32 build on WebGPU: the q4f16 build produces audibly degraded audio there (verified in Chrome on Apple silicon, 2026-08-01)."
   },
   {
     "id": "supertonic-tts-2",
@@ -1035,11 +1175,48 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Supertonic-TTS-2-ONNX"
       }
     ],
     "notes": "Ships as three separate ONNX parts (text encoder, latent denoiser, voice decoder) in fp32 only, no quantized build published yet. There is no pipeline() task that wires a 3-stage TTS graph together; expect custom ONNX Runtime code."
+  },
+  {
+    "id": "phonon-31m-en",
+    "name": "Phonon-31M-en",
+    "hf_repo": "onnx-community/phonon-31m-en-ONNX",
+    "task": "text-to-speech",
+    "params_m": 41.1,
+    "headline": {
+      "webgpu": {
+        "variant": "q4f16",
+        "bytes": 34595552
+      },
+      "wasm": {
+        "variant": "uint8",
+        "bytes": 64007409
+      }
+    },
+    "variants": {
+      "bnb4": 48498092,
+      "fp16": 83013223,
+      "q4": 51284847,
+      "q4f16": 34595552,
+      "q8": 127960543,
+      "uint8": 64007409
+    },
+    "pipeline_task": null,
+    "sources": [
+      {
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
+        "url": "https://huggingface.co/onnx-community/phonon-31m-en-ONNX"
+      },
+      {
+        "label": "Parameter count source",
+        "url": "https://huggingface.co/gradium/phonon-31m-en"
+      }
+    ],
+    "notes": "Gradium's ultra-compact English TTS ONNX export (mimi_decoder plus model). The fp32 bucket mixes in q2/q2f16 files and is excluded here; requires custom inference code rather than generic pipeline()."
   },
   {
     "id": "all-minilm-l6-v2",
@@ -1069,7 +1246,7 @@
     "pipeline_task": "feature-extraction",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2"
       },
       {
@@ -1106,7 +1283,7 @@
     "pipeline_task": "feature-extraction",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/Xenova/bge-small-en-v1.5"
       },
       {
@@ -1141,7 +1318,7 @@
     "pipeline_task": "feature-extraction",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/embeddinggemma-300m-ONNX"
       },
       {
@@ -1178,7 +1355,7 @@
     "pipeline_task": "feature-extraction",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/gte-multilingual-base"
       }
     ],
@@ -1212,7 +1389,7 @@
     "pipeline_task": "feature-extraction",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/Qwen3-Embedding-0.6B-ONNX"
       }
     ]
@@ -1244,7 +1421,7 @@
     "pipeline_task": "feature-extraction",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/bge-m3-ONNX"
       }
     ],
@@ -1276,10 +1453,84 @@
     "pipeline_task": "feature-extraction",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/voyage-4-nano-ONNX"
       }
     ]
+  },
+  {
+    "id": "embeddinggemma-2",
+    "name": "EmbeddingGemma-2",
+    "hf_repo": "onnx-community/embeddinggemma-2-ONNX",
+    "task": "embeddings",
+    "params_m": 744.37,
+    "headline": {
+      "webgpu": {
+        "variant": "q4f16",
+        "bytes": 425724129
+      },
+      "wasm": {
+        "variant": "q8",
+        "bytes": 849919214
+      }
+    },
+    "variants": {
+      "fp16": 1465042534,
+      "fp32": 2928694515,
+      "q4": 472958149,
+      "q4f16": 425724129,
+      "q8": 849919214
+    },
+    "pipeline_task": "feature-extraction",
+    "sources": [
+      {
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
+        "url": "https://huggingface.co/onnx-community/embeddinggemma-2-ONNX"
+      },
+      {
+        "label": "Parameter count source",
+        "url": "https://huggingface.co/google/embeddinggemma-2"
+      }
+    ],
+    "notes": "Google's multimodal EmbeddingGemma 2 ONNX export covering text, vision, and audio encoders."
+  },
+  {
+    "id": "granite-embedding-97m-multilingual-r2",
+    "name": "Granite-Embedding-97M-Multilingual-R2",
+    "hf_repo": "onnx-community/granite-embedding-97m-multilingual-r2-ONNX",
+    "task": "embeddings",
+    "params_m": 97.44,
+    "headline": {
+      "webgpu": {
+        "variant": "q4f16",
+        "bytes": 154468150
+      },
+      "wasm": {
+        "variant": "uint8",
+        "bytes": 97858133
+      }
+    },
+    "variants": {
+      "bnb4": 294460363,
+      "fp16": 195200670,
+      "fp32": 390004608,
+      "q4": 294460363,
+      "q4f16": 154468150,
+      "q8": 195716198,
+      "uint8": 97858133
+    },
+    "pipeline_task": "feature-extraction",
+    "sources": [
+      {
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
+        "url": "https://huggingface.co/onnx-community/granite-embedding-97m-multilingual-r2-ONNX"
+      },
+      {
+        "label": "Parameter count source",
+        "url": "https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2"
+      }
+    ],
+    "notes": "IBM's compact 97M ModernBERT-based multilingual embedding model, under 100 MB at uint8."
   },
   {
     "id": "bge-reranker-v2-m3",
@@ -1309,7 +1560,7 @@
     "pipeline_task": "text-classification",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/bge-reranker-v2-m3-ONNX"
       }
     ],
@@ -1343,7 +1594,7 @@
     "pipeline_task": "zero-shot-image-classification",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/Xenova/clip-vit-base-patch32"
       },
       {
@@ -1376,7 +1627,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/briaai/RMBG-1.4"
       }
     ],
@@ -1411,7 +1662,7 @@
     "pipeline_task": "background-removal",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/Xenova/modnet"
       },
       {
@@ -1448,7 +1699,7 @@
     "pipeline_task": "depth-estimation",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/depth-anything-v2-small"
       },
       {
@@ -1481,7 +1732,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/Xenova/slimsam-77-uniform"
       },
       {
@@ -1520,7 +1771,7 @@
     "pipeline_task": "zero-shot-image-classification",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX"
       }
     ]
@@ -1549,7 +1800,7 @@
     "pipeline_task": "image-feature-extraction",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/dinov3-vits16-pretrain-lvd1689m-ONNX"
       }
     ],
@@ -1583,7 +1834,7 @@
     "pipeline_task": "zero-shot-object-detection",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/grounding-dino-tiny-ONNX"
       }
     ]
@@ -1616,7 +1867,7 @@
     "pipeline_task": null,
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/sam2.1-hiera-tiny-ONNX"
       }
     ],
@@ -1646,7 +1897,7 @@
     "pipeline_task": "background-removal",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX"
       }
     ],
@@ -1674,7 +1925,7 @@
     "pipeline_task": "background-removal",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/BEN2-ONNX"
       }
     ],
@@ -1708,7 +1959,7 @@
     "pipeline_task": "background-removal",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/ormbg-ONNX"
       }
     ]
@@ -1741,7 +1992,7 @@
     "pipeline_task": "token-classification",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/punctuate-all-ONNX"
       }
     ],
@@ -1775,7 +2026,7 @@
     "pipeline_task": "token-classification",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/gliner_small-v2.1"
       }
     ],
@@ -1809,7 +2060,7 @@
     "pipeline_task": "token-classification",
     "sources": [
       {
-        "label": "HuggingFace (sizes measured from HF API 2026-09-23)",
+        "label": "HuggingFace (sizes measured from HF API 2026-12-26)",
         "url": "https://huggingface.co/onnx-community/piiranha-v1-detect-personal-information-ONNX"
       }
     ]

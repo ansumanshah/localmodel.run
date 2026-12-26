@@ -17,7 +17,7 @@ import { dirname, join } from "node:path";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SIZES_PATH = join(__dirname, "browser-model-sizes.json");
 const OUT_PATH = join(__dirname, "..", "src", "data", "browser-models.json");
-const MEASURED_DATE = "2026-09-23";
+const MEASURED_DATE = "2026-12-26";
 const LARGE_BYTES = 1500 * 1024 * 1024; // 1.5 GB: past this, flag the download-size caveat
 const LARGE_NOTE =
   "This is a multi-gigabyte download. Between the file size and current browser memory limits, it is impractical to run on most machines today.";
@@ -36,6 +36,8 @@ const EXCLUDE_VARIANTS = {
   "onnx-community/Bonsai-1.7B-ONNX": ["fp32"],
   "onnx-community/granite-docling-258M-ONNX": ["uint8", "bnb4"],
   "onnx-community/bge-m3-ONNX": ["fp16"],
+  // fp32 bucket mixes in mimi_decoder_q2 / q2f16 and model_q2 / q2f16 files.
+  "onnx-community/phonon-31m-en-ONNX": ["fp32"],
 };
 
 // task: hub grouping key. pipelineTask: the exact transformers.js pipeline()
@@ -161,6 +163,28 @@ const METADATA = [
     params_m: 3821.08,
     notes:
       "Only a single q4f16 web build (about 2.3 GB) is published, no fp16 or int8 alternative, which alone makes it a heavy download for a browser page.",
+  },
+  {
+    id: "functiongemma-270m-it",
+    name: "FunctionGemma-270M-it",
+    repo: "onnx-community/functiongemma-270m-it-ONNX",
+    task: "text-generation",
+    pipelineTask: "text-generation",
+    params_m: 268.1,
+    paramsSourceUrl: "https://huggingface.co/google/functiongemma-270m-it",
+    notes:
+      "Google's compact 270M Gemma 3 model tuned for function calling and structured tool use in browser tabs.",
+  },
+  {
+    id: "lfm3-1.7b",
+    name: "LFM3-1.7B",
+    repo: "onnx-community/LFM3-1.7B-ONNX",
+    task: "text-generation",
+    pipelineTask: "text-generation",
+    params_m: 1728.8,
+    paramsSourceUrl: "https://huggingface.co/LiquidAI/LFM3-1.7B",
+    notes:
+      "Liquid AI's LFM3 1.7B ONNX export; even q4f16 is slightly over 1 GB for a browser download.",
   },
 
   // ---- multimodal (any-to-any) ----
@@ -310,6 +334,17 @@ const METADATA = [
     notes:
       "Built for realtime streaming transcription; the standard automatic-speech-recognition pipeline() call works for one-shot audio, but streaming needs custom chunking beyond the default pipeline.",
   },
+  {
+    id: "cohere-transcribe-2.0-nano",
+    name: "Cohere Transcribe 2.0 Nano",
+    repo: "onnx-community/cohere-transcribe-2.0-nano-ONNX",
+    task: "speech-to-text",
+    pipelineTask: "automatic-speech-recognition",
+    params_m: 456.02,
+    paramsSourceUrl: "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+    notes:
+      "Cohere's compact encoder-decoder speech-to-text ONNX export for local transcription.",
+  },
 
   // ---- speaker-diarization ----
   {
@@ -321,6 +356,17 @@ const METADATA = [
     params_m: null,
     notes:
       "Frame-wise speaker segmentation, not transcription. transformers.js has no dedicated diarization pipeline() task; use AutoModel and decode the frame-level speaker-activity output yourself.",
+  },
+  {
+    id: "nemotron-3-diarization",
+    name: "Nemotron-3-Diarization",
+    repo: "onnx-community/Nemotron-3-Diarization-ONNX",
+    task: "speaker-diarization",
+    pipelineTask: null,
+    params_m: 99.23,
+    paramsSourceUrl: "https://huggingface.co/nvidia/Nemotron-3-Diarization",
+    notes:
+      "NVIDIA's compact speaker diarization ONNX export. Needs custom ONNX Runtime decoding rather than a generic pipeline() call.",
   },
 
   // ---- text-to-speech ----
@@ -344,6 +390,17 @@ const METADATA = [
     params_m: null,
     notes:
       "Ships as three separate ONNX parts (text encoder, latent denoiser, voice decoder) in fp32 only, no quantized build published yet. There is no pipeline() task that wires a 3-stage TTS graph together; expect custom ONNX Runtime code.",
+  },
+  {
+    id: "phonon-31m-en",
+    name: "Phonon-31M-en",
+    repo: "onnx-community/phonon-31m-en-ONNX",
+    task: "text-to-speech",
+    pipelineTask: null,
+    params_m: 41.1,
+    paramsSourceUrl: "https://huggingface.co/gradium/phonon-31m-en",
+    notes:
+      "Gradium's ultra-compact English TTS ONNX export (mimi_decoder plus model). The fp32 bucket mixes in q2/q2f16 files and is excluded here; requires custom inference code rather than generic pipeline().",
   },
 
   // ---- embeddings ----
@@ -408,6 +465,28 @@ const METADATA = [
     task: "embeddings",
     pipelineTask: "feature-extraction",
     params_m: 346.45,
+  },
+  {
+    id: "embeddinggemma-2",
+    name: "EmbeddingGemma-2",
+    repo: "onnx-community/embeddinggemma-2-ONNX",
+    task: "embeddings",
+    pipelineTask: "feature-extraction",
+    params_m: 744.37,
+    paramsSourceUrl: "https://huggingface.co/google/embeddinggemma-2",
+    notes:
+      "Google's multimodal EmbeddingGemma 2 ONNX export covering text, vision, and audio encoders.",
+  },
+  {
+    id: "granite-embedding-97m-multilingual-r2",
+    name: "Granite-Embedding-97M-Multilingual-R2",
+    repo: "onnx-community/granite-embedding-97m-multilingual-r2-ONNX",
+    task: "embeddings",
+    pipelineTask: "feature-extraction",
+    params_m: 97.44,
+    paramsSourceUrl: "https://huggingface.co/ibm-granite/granite-embedding-97m-multilingual-r2",
+    notes:
+      "IBM's compact 97M ModernBERT-based multilingual embedding model, under 100 MB at uint8.",
   },
 
   // ---- reranker ----

@@ -81,6 +81,14 @@ const CANDIDATES: { repo: string; note?: string }[] = [
   { repo: "onnx-community/punctuate-all-ONNX" },
   { repo: "onnx-community/gliner_small-v2.1" },
   { repo: "onnx-community/piiranha-v1-detect-personal-information-ONNX" },
+  // expansion 2026-12-26: latest efficient browser models
+  { repo: "onnx-community/functiongemma-270m-it-ONNX" },
+  { repo: "onnx-community/LFM3-1.7B-ONNX" },
+  { repo: "onnx-community/cohere-transcribe-2.0-nano-ONNX" },
+  { repo: "onnx-community/phonon-31m-en-ONNX" },
+  { repo: "onnx-community/embeddinggemma-2-ONNX" },
+  { repo: "onnx-community/granite-embedding-97m-multilingual-r2-ONNX" },
+  { repo: "onnx-community/Nemotron-3-Diarization-ONNX" },
 ];
 
 // suffix → variant label (order matters: longest match first)
