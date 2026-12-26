@@ -29,6 +29,8 @@ const FORBIDDEN = [
   /^\.env\..+/,
   /^\.claude\//,
   /^\.agents\//,
+  /^\.codex\//,
+  /^AGENTS\.md$/,
   /^\.research\//,
   /^\.design-sync\//,
   /(^|\/)skills-lock\.json$/,
@@ -42,11 +44,11 @@ for (const f of tracked) {
 // .research and .design-sync now live under .claude/ (covered by the .claude/
 // ignore); the FORBIDDEN entries above still guard against a root copy of either
 // reappearing and getting tracked.
-for (const dir of [".claude", ".agents"]) {
+for (const path of [".claude/x", ".agents/x", ".codex/x", "AGENTS.md"]) {
   try {
-    git(`check-ignore ${dir}/x`);
+    git(`check-ignore ${path}`);
   } catch {
-    warn.push(`${dir}/ is not gitignored (add it so private notes never get committed)`);
+    warn.push(`${path} is not gitignored (add it so private notes never get committed)`);
   }
 }
 
