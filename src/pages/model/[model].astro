@@ -24,7 +24,7 @@ import {
   meta,
   laptopAnswer,
 } from "@/lib/data";
-import { canRun, estimateMemory, quantLadderSizes, weightsGb, kvCacheGb, quantLabel } from "@/lib/compute";
+import { canRun, estimateMemory, quantLadderSizes, weightsGb, kvCacheGb, quantLabel, releasedLowBit } from "@/lib/compute";
 import { RIVAL_PAIRS, matchupsFor } from "@/lib/rivals";
 import { BOARDS, BOARD_ORDER, rankedFor, scoreOf } from "@/lib/leaderboard";
 import { canRunModality, modalityNeed, modalitySpec } from "@/lib/compute-mm";
@@ -526,7 +526,7 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
                     </tbody>
                   </table>
                 </div>
-                <p class="mt-2 text-xs text-muted-foreground">{hasQ8 ? "Lower quant = smaller and faster, slightly lower quality. Q4_K_M is the common default." : `${model.name} is trained for this low-bit file, so there is no Q4_K_M or Q8_0 to choose from.`}</p>
+                <p class="mt-2 text-xs text-muted-foreground">{hasQ8 ? (releasedLowBit(model) ? `${model.name} was released in 4-bit, so the bigger files repack the same weights and add no quality.` : "Lower quant = smaller and faster, slightly lower quality. Q4_K_M is the common default.") : `${model.name} is trained for this low-bit file, so there is no Q4_K_M or Q8_0 to choose from.`}</p>
               </div>
               <div class="min-w-0">
                 <h2 class="mb-3 text-lg font-semibold">Run it</h2>

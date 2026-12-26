@@ -53,7 +53,7 @@ const ctxRows = big.map((m) => {
   const w = estimateMemory(m, "q4_k_m", 0).weightsGb;
   return { m, w, kv32: kvCacheGb(m, 32), kv128: kvCacheGb(m, 128), t32: estimateMemory(m, "q4_k_m", 32).totalGb, t128: estimateMemory(m, "q4_k_m", 128).totalGb };
 });
-const quantRows = big.map((m) => ({ m, q: quantLadderSizes(m).filter((q) => ["Q4_K_M", "Q5_K_M", "Q8_0"].includes(q.label)) }));
+const quantRows = big.map((m) => ({ m, q: ["Q4_K_M", "Q5_K_M", "Q8_0"].map((label) => quantLadderSizes(m).find((q) => q.label === label)) }));
 
 const mac16 = getDevice("apple-m4-16gb")!;
 const best16 = (list: ModelRow[]) => biggest(list, mac16);
@@ -250,13 +250,13 @@ const Lineup = "grid grid-cols-[1.4fr_repeat(5,auto)] items-center gap-3 px-4 py
         <div class="min-w-[28rem]">
           <div class="grid grid-cols-[1.4fr_repeat(3,auto)] items-center gap-3 px-4 py-2.5 text-sm panel-head">
             <span class="panel-label">Model</span>
-            {quantRows[0].q.map((q) => <span class="panel-label text-right">{q.label}</span>)}
+            {["Q4_K_M", "Q5_K_M", "Q8_0"].map((label) => <span class="panel-label text-right">{label}</span>)}
           </div>
           <div class="divide-y divide-border">
             {quantRows.map((r) => (
               <div class="grid grid-cols-[1.4fr_repeat(3,auto)] items-center gap-3 px-4 py-2.5 text-sm">
                 <span>{r.m.name}</span>
-                {r.q.map((q) => <span class="text-right font-medium">{q.gb} GB{q.measured ? "" : "*"}</span>)}
+                {r.q.map((q) => <span class="text-right font-medium">{q ? `${q.gb} GB${q.measured ? "" : "*"}` : "n/a"}</span>)}
               </div>
             ))}
           </div>

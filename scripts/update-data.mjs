@@ -63,7 +63,7 @@ async function ollamaDefaultGb(ollamaTag) {
 }
 
 // A Hub repo can contain a plain GGUF, a sharded copy of it, and alternate
-// exports (MTP drafts, imatrix builds, etc.). Only use one complete artifact.
+// exports (MTP, EAGLE and DFlash drafts, imatrix or hardware-tuned builds, etc.). Only use one complete artifact.
 // Returning null on ambiguity preserves the curated value for review.
 export function completeGgufBytes(files, matcher, { excludeAuxiliary = true } = {}) {
   const candidates = files.filter(
@@ -71,7 +71,7 @@ export function completeGgufBytes(files, matcher, { excludeAuxiliary = true } = 
       f.size > 0 &&
       /\.gguf$/i.test(f.name) &&
       matcher.test(f.name) &&
-      (!excludeAuxiliary || !/(?:^|[\/_.-])(mmproj|mtp|draft|embedding|imatrix)(?:$|[\/_.-])/i.test(f.name)),
+      (!excludeAuxiliary || !/(?:^|[\/_.-])(mmproj|mtp|draft|dflash|eagle\d*|embedding|imatrix|hip-optimized)(?:$|[\/_.-])/i.test(f.name)),
   );
   const groups = new Map();
   for (const file of candidates) {

@@ -51,6 +51,14 @@ const differ = rows.filter((r) => (r.s.verdict !== "no") !== (r.l.verdict !== "n
 
 const sLadder = quantLadderSizes(s);
 const lLadder = quantLadderSizes(l);
+// A model released in 4-bit lists fewer files, so match the two columns by label.
+const sizeRows = (sLadder.length >= lLadder.length ? sLadder : lLadder).map(({ label }) => {
+  const cell = (ladder: typeof sLadder) => {
+    const q = ladder.find((r) => r.label === label);
+    return q ? `${q.gb} GB${q.measured ? "" : "*"}` : "n/a";
+  };
+  return { label, s: cell(sLadder), l: cell(lLadder) };
+});
 
 // Sibling head-to-head pages in the same family: pairs that share one of the two
 // models on this page. Lets these pair pages mesh laterally with each other, not
@@ -227,11 +235,11 @@ const SpecRow = "grid grid-cols-[1fr_auto_auto] items-center gap-3 px-4 py-2.5 t
           <span class="panel-label min-w-20 text-right">{l.name}</span>
         </div>
         <div class="divide-y divide-border">
-          {sLadder.map((q, i) => (
+          {sizeRows.map((q) => (
             <div class={SpecRow}>
               <span class="text-muted-foreground">{q.label}</span>
-              <span class="text-right font-medium">{q.gb} GB{q.measured ? "" : "*"}</span>
-              <span class="text-right font-medium">{lLadder[i].gb} GB{lLadder[i].measured ? "" : "*"}</span>
+              <span class="text-right font-medium">{q.s}</span>
+              <span class="text-right font-medium">{q.l}</span>
             </div>
           ))}
         </div>

@@ -72,6 +72,25 @@ test("retries only transient refresh failures, with bounded attempts", async (t)
   });
 });
 
+test("never takes a small draft model or a hardware-tuned copy for the model itself", () => {
+  const q8 = /(?:^|[-_.])Q8_0(?=$|[-_.])/i;
+  assert.equal(completeGgufBytes([{ name: "eagle3-gpt-oss-20b-Q8_0.gguf", size: 1 }], q8), null);
+  assert.equal(
+    completeGgufBytes(
+      [{ name: "Muse-Glimmer-30B-Q8_0.gguf", size: 27 }, { name: "dflash-Muse-Glimmer-30B-Q8_0.gguf", size: 2 }],
+      q8,
+    ),
+    27,
+  );
+  assert.equal(
+    completeGgufBytes(
+      [{ name: "LFM2-350M-Q4_K_M.gguf", size: 21 }, { name: "LFM2-350M-Q4_K_M-hip-optimized.gguf", size: 24 }],
+      q4,
+    ),
+    21,
+  );
+});
+
 test("uses one complete GGUF artifact and rejects alternate or incomplete copies", () => {
   assert.equal(
     completeGgufBytes(

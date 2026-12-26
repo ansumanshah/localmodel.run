@@ -74,6 +74,9 @@ for (const m of textModels) {
   if (m.kv_gb_per_ktok != null && !(m.kv_gb_per_ktok > 0)) errors.push(`${m.id}: kv_gb_per_ktok must be > 0`);
   if (m.stock_runtime === false && !m.engine_note) errors.push(`${m.id}: stock_runtime false needs an engine_note`);
   if (m.q4_k_m_gb == null && m.native_quant == null) warnings.push(`${m.id}: no Q4_K_M size`);
+  if (m.q4_k_m_gb && m.q8_0_gb && m.q8_0_gb < m.q4_k_m_gb)
+    errors.push(`${m.id}: Q8_0 (${m.q8_0_gb} GB) is smaller than Q4_K_M (${m.q4_k_m_gb} GB), so one is the wrong file`);
+  if (m.q8_0_gb && m.fp16_gb && m.fp16_gb < m.q8_0_gb) errors.push(`${m.id}: FP16 is smaller than Q8_0, so one is the wrong file`);
   if (m.q4_k_m_gb && m.q4_k_m_gb > m.params_b) warnings.push(`${m.id}: Q4 size > params (suspicious)`);
 }
 

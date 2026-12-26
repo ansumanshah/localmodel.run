@@ -51,13 +51,24 @@ export const QUANT_LADDER: { key: string; label: string; bpw: number }[] = [
   { key: "fp16", label: "FP16", bpw: 16 },
 ];
 
+/**
+ * Released in 4-bit (gpt-oss): the Q8_0 and FP16 files only repack the same
+ * weights, so they are about the same size and add no quality. Every other
+ * model in the catalog grows at least 1.2x from Q4_K_M to Q8_0.
+ */
+export function releasedLowBit(model: ModelRow): boolean {
+  return Boolean(
+    model.native_quant || (model.q4_k_m_gb && model.q8_0_gb && model.q8_0_gb < model.q4_k_m_gb * 1.1),
+  );
+}
+
 export function quantLadderSizes(
   model: ModelRow,
 ): { label: string; gb: number; measured: boolean }[] {
   // Bits-per-weight guesses would invent files nobody publishes for these.
   if (model.native_quant)
     return [{ label: model.native_quant.label, gb: model.native_quant.gb, measured: true }];
-  return QUANT_LADDER.map((q) => {
+  const ladder = QUANT_LADDER.map((q) => {
     if (q.key === "q4_k_m" && model.q4_k_m_gb)
       return { label: q.label, gb: model.q4_k_m_gb, measured: true };
     if (q.key === "q8_0" && model.q8_0_gb)
@@ -70,6 +81,7 @@ export function quantLadderSizes(
       measured: false,
     };
   });
+  return releasedLowBit(model) ? ladder.filter((q) => q.measured) : ladder;
 }
 
 const OVERHEAD_GB = 0.8; // compute buffers + runtime
@@ -181,7 +193,7 @@ export function canRun(
   // Best higher-quality quant that still fits (for the "you can go higher" note).
   let upgrade: Quant | null = null;
   for (const q of ["fp16", "q8_0"] as Quant[]) {
-    if (model.native_quant) break; // the low-bit file is the full-quality release
+    if (releasedLowBit(model)) break; // the low-bit file is the full-quality release
     if (estimateMemory(model, q, contextK).totalGb <= usable) {
       upgrade = q;
       break;

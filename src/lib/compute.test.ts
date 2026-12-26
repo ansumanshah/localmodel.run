@@ -266,6 +266,18 @@ describe("models with only their own low-bit file", () => {
     expect(canRun(native, mac).upgradeQuant).toBeNull();
   });
 
+  test("a 4-bit release repacked as Q8_0 shows only its real files and no upgrade", () => {
+    const repacked = model({ params_b: 21, q4_k_m_gb: 11.28, q8_0_gb: 11.28, fp16_gb: 12.85 });
+    expect(quantLadderSizes(repacked).map((q) => [q.label, q.gb])).toEqual([["Q4_K_M", 11.28], ["Q8_0", 11.28], ["FP16", 12.85]]);
+    expect(canRun(repacked, mac).upgradeQuant).toBeNull();
+  });
+
+  test("a real Q8_0 that is only a little larger is still an upgrade", () => {
+    const mixed = model({ params_b: 4.11, q4_k_m_gb: 3.3, q8_0_gb: 4.07, fp16_gb: 7.66 });
+    expect(quantLadderSizes(mixed)).toHaveLength(7);
+    expect(canRun(mixed, mac).upgradeQuant).toBe("fp16");
+  });
+
   test("ordinary models keep Q4_K_M", () => {
     expect(quantLabel(model())).toBe("Q4_K_M");
   });
