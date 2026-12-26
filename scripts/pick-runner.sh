@@ -4,7 +4,8 @@
 #
 # GitHub cannot list an idle Noodle: Noodle registers a runner only once a job waits
 # for it. So this queues a tiny job for Noodle (noodle-check.yml) and sees whether it
-# starts. A running Noodle takes one in 3 to 40 seconds, or about 70 on a busy Mac; WAIT is how long to give it.
+# starts. A running Noodle takes one in 3 to 40 seconds,
+# or about 70 on a busy Mac; WAIT is how long to give it.
 #   REPO=owner/name REF=main GH_TOKEN=<token with actions: write> scripts/pick-runner.sh
 set -uo pipefail
 WAIT=${WAIT:-120}
@@ -17,7 +18,21 @@ use_github() {
   exit 0
 }
 
-check="check-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}-$RANDOM"
+check="check-${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
+# "<id> <status> <conclusion>" of this run's test job, or nothing.
+find_check() {
+  call "$API/workflows/noodle-check.yml/runs?event=workflow_dispatch&per_page=30" |
+    jq -r --arg id "$check" '[.workflow_runs[] | select(.display_title | endswith($id))][0] | select(. != null) | "\(.id) \(.status) \(.conclusion)"' 2>/dev/null
+}
+
+# A newer push can cancel this run while it waits. The workflow then calls
+# `pick-runner.sh clear`, so the test job does not stay in the queue.
+if [ "${1:-}" = clear ]; then
+  read -r run status _ <<<"$(find_check)"
+  [ -n "${run:-}" ] && [ "$status" != completed ] && call -X POST "$API/runs/$run/cancel" >/dev/null
+  exit 0
+fi
+
 call -X POST "$API/workflows/noodle-check.yml/dispatches" \
   -d "$(jq -n --arg ref "${REF:-main}" --arg id "$check" '{ref: $ref, inputs: {id: $id}}')" >/dev/null ||
   use_github "Could not ask Noodle."
@@ -26,9 +41,7 @@ run=""
 end=$((SECONDS + WAIT))
 while [ "$SECONDS" -lt "$end" ]; do
   sleep "$EVERY"
-  found=$(call "$API/workflows/noodle-check.yml/runs?event=workflow_dispatch&per_page=30" |
-    jq -r --arg id "$check" '[.workflow_runs[] | select(.display_title | endswith($id))][0] | select(. != null) | "\(.id) \(.status) \(.conclusion)"' 2>/dev/null)
-  read -r id status conclusion <<<"$found"
+  read -r id status conclusion <<<"$(find_check)"
   run=${id:-$run}
   case "${status:-}" in
     in_progress) ;;

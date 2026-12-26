@@ -35,15 +35,17 @@ const server = Bun.serve({
 });
 afterAll(() => server.stop(true));
 
-async function pick(name: string, api = `http://localhost:${server.port}`) {
-  const run = Bun.spawn(["scripts/pick-runner.sh"], {
+async function runScript(name: string, api: string, ...args: string[]) {
+  const run = Bun.spawn(["scripts/pick-runner.sh", ...args], {
     env: { PATH: process.env.PATH, REPO: `me/${name}`, GH_TOKEN: "test", GITHUB_API_URL: api, WAIT: "2", EVERY: "0.2" },
     stderr: "ignore",
   });
   const out = await new Response(run.stdout).text();
   expect(await run.exited).toBe(0);
-  return JSON.parse(out);
+  return out;
 }
+const pick = async (name: string, api = `http://localhost:${server.port}`) => JSON.parse(await runScript(name, api));
+const clear = (name: string) => runScript(name, `http://localhost:${server.port}`, "clear");
 
 test("uses Noodle when it answers", async () => {
   for (const name of ["answers-at-once", "answers-later"]) {
@@ -55,6 +57,15 @@ test("uses Noodle when it answers", async () => {
 test("uses GitHub when Noodle does not answer, and clears the waiting test job", async () => {
   expect(await pick("never-answers")).toBe("ubuntu-latest");
   expect(asked["never-answers"].cancelled).toBe(true);
+});
+
+test("a cancelled run clears its waiting test job, and only that one", async () => {
+  asked["never-answers"] = { id: "check-local-1", looks: 0, cancelled: false };
+  await clear("never-answers");
+  expect(asked["never-answers"].cancelled).toBe(true);
+  asked["job-fails"] = { id: "check-local-1", looks: 0, cancelled: false };
+  await clear("job-fails");
+  expect(asked["job-fails"].cancelled, "already finished").toBe(false);
 });
 
 test("uses GitHub when the check itself cannot work", async () => {

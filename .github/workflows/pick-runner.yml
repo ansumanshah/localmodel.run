@@ -36,3 +36,9 @@ jobs:
           REF: ${{ github.event.repository.default_branch }}
           GH_TOKEN: ${{ github.token }}
         run: echo "runs_on=$(scripts/pick-runner.sh)" >> "$GITHUB_OUTPUT"
+      - name: Clear the test job if this run was cancelled
+        if: cancelled()
+        env:
+          REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: test ! -x scripts/pick-runner.sh || scripts/pick-runner.sh clear
