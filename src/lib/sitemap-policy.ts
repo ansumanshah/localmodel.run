@@ -87,8 +87,11 @@ export function isPairPage(pathname: string): boolean {
   return PAIR.test(pathname);
 }
 
+const EXCLUDED_UTILITY = new Set(["/notices", "/privacy", "/play"]);
+
 /** True when Google should index this pathname (no trailing slash). */
 export function isIndexable(pathname: string): boolean {
+  if (EXCLUDED_UTILITY.has(pathname)) return false;
   if (pathname.startsWith("/start/result/")) return false;
   if (IMPRESSIONS.has(pathname)) return true;
   if (isPairPage(pathname)) return false;

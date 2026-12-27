@@ -68,14 +68,22 @@ const {
 // Google shows ~60 chars; when a title runs long, drop the brand suffix first
 // (og:site_name still carries it) so the query-matching words stay visible.
 const BRAND_SUFFIX = " · localmodel.run";
-const pageTitle = title.length > 60 && title.endsWith(BRAND_SUFFIX) ? title.slice(0, -BRAND_SUFFIX.length) : title;
+let pageTitle = title.length > 60 && title.endsWith(BRAND_SUFFIX) ? title.slice(0, -BRAND_SUFFIX.length) : title;
+if (pageTitle.length > 60) {
+  pageTitle = pageTitle
+    .replace("Nvidia GeForce ", "")
+    .replace(", 1TB config only", "")
+    .replace(", 1TB config", "");
+}
+if (pageTitle.length > 60) {
+  const cut = pageTitle.slice(0, 59);
+  const space = cut.lastIndexOf(" ");
+  pageTitle = (space > 35 ? cut.slice(0, space) : cut).replace(/[\s,;:.–—|]+$/, "") + "…";
+}
 const site = Astro.site ?? new URL("https://localmodel.run");
-// Absolute URL with the root as the bare origin (no trailing slash) to match
-// trailingSlash:"never" and the sitemap (which strips the slash from every URL
-// including root). new URL("/", site) would force "<origin>/" and split the
-// crawl signal. Used for canonical, og:url and every hreflang so all root
-// references agree on one slash-free URL.
-const abs = (p: string) => (p === "/" ? site.origin : new URL(p, site).href);
+// Use URL() directly so "/" emits "https://localmodel.run/" matching sitemap-0.xml,
+// while all non-root paths stay slash-free (trailingSlash:"never").
+const abs = (p: string) => new URL(p, site).href;
 const canonical = abs(path);
 const ogImage = new URL(ogImagePath, site).href;
 const lang = langProp ?? getLangFromUrl(Astro.url);

@@ -127,11 +127,13 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      - name: Unit tests (compute/rig math)
-        run: bun test
-
-      - name: Validate dataset
-        run: bun run validate-data
+      - name: Unit tests & validate dataset (parallel)
+        run: |
+          bun test &
+          pid_test=$!
+          bun run validate-data &
+          pid_data=$!
+          wait $pid_test && wait $pid_data
 
       # Astro check and build both sync .astro/ types, so keep their writes serial.
       - name: Typecheck
@@ -187,16 +189,17 @@ jobs:
       - name: Install Playwright Chromium
         if: (steps.scope.outputs.gates == 'true' || github.event_name == 'push') && steps.pwcache.outputs.cache-hit != 'true'
         run: |
-          if [ "${{ runner.environment }}" != "github-hosted" ]; then
+          if [ "${{ runner.environment }}" != "github-hosted" ] && [ "${{ steps.scope.outputs.gates }}" = "true" ]; then
             bunx playwright install --with-deps chromium
           else
             bunx playwright install chromium
           fi
 
       # Self-hosted jobs start in a fresh container, so a browser cache hit still
-      # leaves Chromium without its OS libraries (libnspr4 and others).
+      # leaves Chromium without its OS libraries (libnspr4 and others). Only needed
+      # when the mobile audit actually runs (PRs / manual dispatch).
       - name: Install Chromium OS libraries (self-hosted)
-        if: (steps.scope.outputs.gates == 'true' || github.event_name == 'push') && steps.pwcache.outputs.cache-hit == 'true' && runner.environment != 'github-hosted'
+        if: steps.scope.outputs.gates == 'true' && steps.pwcache.outputs.cache-hit == 'true' && runner.environment != 'github-hosted'
         run: bunx playwright install-deps chromium
 
       # Sample caps: every route SHAPE is still tested (the 41 shapes with <= 40
