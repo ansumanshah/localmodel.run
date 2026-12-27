@@ -13,7 +13,7 @@
   "keywords": ["local-llm", "local-ai", "vram-calculator", "ollama", "gguf", "astro"],
   "scripts": {
     "dev": "node scripts/copy-ort-wasm.mjs && astro dev",
-    "build": "node scripts/copy-ort-wasm.mjs && astro build",
+    "build": "node scripts/copy-ort-wasm.mjs && astro build && node scripts/prune-dup-ort-wasm.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
