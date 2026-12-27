@@ -1272,8 +1272,8 @@
     "hf_downloads": 409514,
     "hf_likes": 2224,
     "ollama_default_gb": 18.49,
-    "arena_elo": null,
-    "arena_rank": null
+    "arena_elo": 1271,
+    "arena_rank": 331
   },
   {
     "id": "deepseek-r1",
@@ -3027,7 +3027,7 @@
       "https://github.com/zai-org/GLM-5",
       "https://z.ai/blog/glm-5.2"
     ],
-    "notes": "Z.ai's flagship long-horizon model: 744B MoE, 40B active, DeepSeek Sparse Attention, 1M context, MIT. Quant sums from unsloth's split GGUFs (Q4_K_M and Q8_0 are UD dynamic quants). Even the 2-bit UD-Q2_K_XL is 254GB, beyond any single consumer machine; Ollama lists it as cloud-only. Multi-node or big-cluster territory.",
+    "notes": "Z.ai's flagship long-horizon model: 744B MoE, 40B active, DeepSeek Sparse Attention, 1M context, MIT. Quant sums from unsloth's split GGUFs (Q4_K_M and Q8_0 are UD dynamic quants). Even the 2-bit UD-Q2_K_XL is 236GB, beyond any single consumer machine; Ollama lists it as cloud-only. Multi-node or big-cluster territory.",
     "pulls": null,
     "pulls_text": null,
     "arena_elo": 1475,
@@ -3379,7 +3379,7 @@
       "https://huggingface.co/moonshotai/Kimi-K2.6",
       "https://huggingface.co/unsloth/Kimi-K2.6-GGUF"
     ],
-    "notes": "Moonshot's K2 successor: 1T total, 32B active (384 experts), now vision-capable, 256K context. Q4 figure is unsloth's UD-Q4_K_XL dynamic quant (543.62GB, split GGUFs); even the 2-bit UD-Q2_K_XL is 340GB. Ollama lists it as cloud-only; multi-node territory locally.",
+    "notes": "Moonshot's K2 successor: 1T total, 32B active (384 experts), now vision-capable, 256K context. Q4 figure is unsloth's UD-Q4_K_XL dynamic quant (543.62GB, split GGUFs); even the 2-bit UD-Q2_K_XL is 317GB. Ollama lists it as cloud-only; multi-node territory locally.",
     "pulls": null,
     "pulls_text": null,
     "arena_elo": 1462,
@@ -3409,7 +3409,7 @@
       "https://huggingface.co/moonshotai/Kimi-K2.7-Code",
       "https://huggingface.co/unsloth/Kimi-K2.7-Code-GGUF"
     ],
-    "notes": "Moonshot's coding variant of the 1T K2 line: 32B active, vision-capable, 256K context. Q4 figure is unsloth's UD-Q4_K_XL (543.62GB); the 1-bit UD-IQ1_M floor is still 304GB. Cloud-only on Ollama; no single consumer machine runs it.",
+    "notes": "Moonshot's coding variant of the 1T K2 line: 32B active, vision-capable, 256K context. Q4 figure is unsloth's UD-Q4_K_XL (543.62GB); the 1-bit UD-IQ1_M floor is still 283GB. Cloud-only on Ollama; no single consumer machine runs it.",
     "pulls": null,
     "pulls_text": null,
     "arena_elo": null,
@@ -3498,7 +3498,7 @@
       "https://huggingface.co/MiniMaxAI/MiniMax-M3",
       "https://huggingface.co/unsloth/MiniMax-M3-GGUF"
     ],
-    "notes": "MiniMax's natively multimodal flagship: 428B total, 23B active, 1M context. Q4 figure is unsloth's UD-Q4_K_M (246.73GB); the 2-bit UD-Q2_K_XL at 143GB is the realistic single-big-rig floor. Cloud-only on Ollama.",
+    "notes": "MiniMax's natively multimodal flagship: 428B total, 23B active, 1M context. Q4 figure is unsloth's UD-Q4_K_M (246.73GB); the 2-bit UD-Q2_K_XL at 134GB is the realistic single-big-rig floor. Cloud-only on Ollama.",
     "pulls": null,
     "pulls_text": null,
     "arena_elo": 1432,
@@ -5399,8 +5399,8 @@
     "notes": "The 2023 mixture-of-experts model: 46.7B total, 12.9B active per token. Sizes are Ollama's files: Q4_K_M 28,448,467,872 bytes, Q8_0 49,626,319,776 bytes, F16 93,408,955,296 bytes, converted to GiB. The bare Ollama tag pulls the older Q4_0 file (26,443,590,560 bytes).",
     "pulls": null,
     "pulls_text": null,
-    "arena_elo": null,
-    "arena_rank": null,
+    "arena_elo": 1197,
+    "arena_rank": 369,
     "license": "Apache-2.0",
     "commercial_use": "yes",
     "hf_id": "mistralai/Mixtral-8x7B-Instruct-v0.1",

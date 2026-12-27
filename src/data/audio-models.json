@@ -24,10 +24,9 @@
       "backbone_params_b": 1.55,
       "precision": "int8 (faster-whisper) / fp16 (whisper.cpp)",
       "recommended": {
-        "gb": 2.5,
+        "gb": 2.9,
         "quant": "int8",
-        "source": "https://github.com/SYSTRAN/faster-whisper/issues/1030",
-        "synthesis": true
+        "source": "https://github.com/SYSTRAN/faster-whisper/issues/1030"
       },
       "cpu_ok": true,
       "device_classes": ["mac", "nvidia", "amd", "laptop", "iphone", "android"],
@@ -40,7 +39,7 @@
       "https://github.com/SYSTRAN/faster-whisper",
       "https://github.com/ggml-org/whisper.cpp"
     ],
-    "notes": "Most accurate Whisper (1.55B). Via faster-whisper int8 it peaks at ~2.5GB VRAM (2,953MB measured, beam=5); via whisper.cpp the ggml model is 2.9GB and runtime RAM ~3.9GB. Runs CPU-only and on Apple Silicon (Metal) and phones (whisper.cpp). The openai/whisper README's ~10GB figure is the original fp32 PyTorch path, not whisper.cpp/faster-whisper. License is MIT per the OpenAI repo. Sources: OpenAI Whisper repo, faster-whisper benchmark issue, whisper.cpp README."
+    "notes": "Most accurate Whisper (1.55B). Via faster-whisper int8 it peaks at ~2.9GB VRAM (2,953MB measured, beam=5); via whisper.cpp the ggml model is 2.9GB and runtime RAM ~3.9GB. Runs CPU-only and on Apple Silicon (Metal) and phones (whisper.cpp). The openai/whisper README's ~10GB figure is the original fp32 PyTorch path, not whisper.cpp/faster-whisper. License is MIT per the OpenAI repo. Sources: OpenAI Whisper repo, faster-whisper benchmark issue, whisper.cpp README."
   },
   {
     "id": "whisper-large-v3-turbo",
@@ -117,10 +116,7 @@
       "tools": ["whisper.cpp", "faster-whisper", "MacWhisper"],
       "task": "Speech to text"
     },
-    "sources": [
-      "https://github.com/openai/whisper",
-      "https://github.com/ggml-org/whisper.cpp"
-    ],
+    "sources": ["https://github.com/openai/whisper", "https://github.com/ggml-org/whisper.cpp"],
     "notes": "The phone-friendly Whisper tier (244M). whisper.cpp runtime RAM is ~852MB; the ggml model is ~466MB. Runs comfortably CPU-only and on-device on modern phones. Good accuracy/speed balance when large-v3 is too heavy. License MIT. Sources: OpenAI Whisper repo, whisper.cpp README."
   },
   {
@@ -170,7 +166,7 @@
     "id": "orpheus-3b",
     "name": "Orpheus 3B",
     "family": "orpheus",
-    "params_b": 3,
+    "params_b": 3.78,
     "is_moe": false,
     "active_params_b": null,
     "q4_k_m_gb": null,
@@ -188,7 +184,7 @@
     "license_note": null,
     "audio": {
       "subtype": "tts",
-      "backbone_params_b": 3,
+      "backbone_params_b": 3.78,
       "precision": "Q4_K_M GGUF (llama.cpp) / fp16 (vLLM)",
       "recommended": {
         "gb": 4,
@@ -436,11 +432,7 @@
       "subtype": "music",
       "backbone_params_b": 1.06,
       "precision": "fp32 / fp16",
-      "recommended": {
-        "gb": 15,
-        "quant": "fp32",
-        "source": "https://arxiv.org/html/2407.14358v1"
-      },
+      "recommended": { "gb": 15, "quant": "fp32", "source": "https://arxiv.org/html/2407.14358v1" },
       "cpu_ok": false,
       "device_classes": ["nvidia", "amd"],
       "tools": ["stable-audio-tools", "diffusers", "ComfyUI"],
@@ -486,13 +478,8 @@
         "source": "https://github.com/0xShug0/audio.cpp/blob/cd770076152085af5b166521185bec76f9d47808/docs/models/lfm3_audio.md#performance"
       },
       "cpu_ok": false,
-      "device_classes": [
-        "mac",
-        "nvidia"
-      ],
-      "tools": [
-        "audio.cpp (experimental)"
-      ],
+      "device_classes": ["mac", "nvidia"],
+      "tools": ["audio.cpp (experimental)"],
       "task": "Speech recognition"
     },
     "sources": [
@@ -535,13 +522,8 @@
         "source": "https://github.com/QwenLM/Qwen3-ASR/pull/191"
       },
       "cpu_ok": false,
-      "device_classes": [
-        "nvidia"
-      ],
-      "tools": [
-        "qwen-asr (Transformers)",
-        "vLLM"
-      ],
+      "device_classes": ["nvidia"],
+      "tools": ["qwen-asr (Transformers)", "vLLM"],
       "task": "Speech to text"
     },
     "sources": [
@@ -582,18 +564,8 @@
         "synthesis": true
       },
       "cpu_ok": true,
-      "device_classes": [
-        "mac",
-        "nvidia",
-        "amd",
-        "laptop",
-        "iphone"
-      ],
-      "tools": [
-        "NeMo",
-        "NeMo-Speech.cpp",
-        "FluidAudio (CoreML)"
-      ],
+      "device_classes": ["mac", "nvidia", "amd", "laptop", "iphone"],
+      "tools": ["NeMo", "NeMo-Speech.cpp", "FluidAudio (CoreML)"],
       "task": "Speech to text"
     },
     "sources": [
@@ -635,12 +607,8 @@
         "synthesis": true
       },
       "cpu_ok": false,
-      "device_classes": [
-        "nvidia"
-      ],
-      "tools": [
-        "qwen-tts (Transformers)"
-      ],
+      "device_classes": ["nvidia"],
+      "tools": ["qwen-tts (Transformers)"],
       "task": "Text to speech"
     },
     "sources": [
@@ -680,13 +648,8 @@
         "source": "https://huggingface.co/openbmb/VoxCPM2"
       },
       "cpu_ok": false,
-      "device_classes": [
-        "nvidia",
-        "mac"
-      ],
-      "tools": [
-        "voxcpm (Python)"
-      ],
+      "device_classes": ["nvidia", "mac"],
+      "tools": ["voxcpm (Python)"],
       "task": "Text to speech"
     },
     "sources": [
@@ -726,14 +689,8 @@
         "source": "https://huggingface.co/ACE-Music/Ace-Step1.5"
       },
       "cpu_ok": false,
-      "device_classes": [
-        "nvidia",
-        "mac",
-        "amd"
-      ],
-      "tools": [
-        "ACE-Step (Python)"
-      ],
+      "device_classes": ["nvidia", "mac", "amd"],
+      "tools": ["ACE-Step (Python)"],
       "task": "Music generation"
     },
     "sources": [

@@ -12,7 +12,7 @@ import type { DeviceRow, ModelRow, Verdict } from "@/data/types";
   - KV cache = 2 * n_layers * n_kv_heads * head_dim * ctx * bytes; GQA shrinks
     the n_kv_heads term. We approximate with a size-scaled per-1k-token cost
     when per-model architecture is not present.
-  - Apple Silicon: unified memory, ~70% usable for GPU working set
+  - Apple Silicon: unified memory, ~66% usable under 64 GB and ~75% at or above
     (Metal recommendedMaxWorkingSetSize).
 */
 

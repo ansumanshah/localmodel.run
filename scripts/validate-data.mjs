@@ -169,8 +169,10 @@ for (const m of browserModels) {
   // embeddinggemma-300m "model_no_gather" + "model" double-count). Warning,
   // not an error, since a handful of repos legitimately ship non-monotonic
   // sizes (see e.g. kokoro-82m's notes).
-  if (variants.q4 != null && variants.q8 != null && variants.q4 > variants.q8)
-    warnings.push(`${m.id}: q4 larger than q8 (suspicious)`);
+  // q4 files often outgrow q8 because they keep the embeddings at full precision.
+  // q8 and uint8 hold the same weights, so double means two copies were added up.
+  if (variants.q8 && variants.uint8 && variants.q8 > variants.uint8 * 1.9)
+    errors.push(`${m.id}: q8 is about twice uint8, two copies were counted`);
   if (variants.q4f16 != null && variants.fp16 != null && variants.q4f16 > variants.fp16)
     warnings.push(`${m.id}: q4f16 larger than fp16 (suspicious)`);
 }

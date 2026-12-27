@@ -15,8 +15,8 @@
       "https://developer.apple.com/forums/thread/732035",
       "https://blog.peddals.com/en/fine-tune-vram-size-of-mac-for-llm/",
       "https://en.wikipedia.org/wiki/Apple_M1",
-      "https://www.apple.com/newsroom/2020/03/new-macbook-air-has-more-to-love-and-is-now-just-999/",
-      "https://support.apple.com/en-us/103253"
+      "https://support.apple.com/en-us/103253",
+      "https://www.apple.com/newsroom/2020/11/introducing-the-next-generation-of-mac/"
     ],
     "notes": "Base MacBook Air M1 config. recommendedMaxWorkingSetSize ~66% of RAM for <64GB configs = ~5.3–5.5GB usable for model weights. macOS needs ~2–3GB for OS overhead on top. Practical limit: 3–4B parameter models at Q4_K_M."
   },
@@ -28,7 +28,7 @@
     "memory_type": "unified",
     "usable_memory_gb": 10.5,
     "bandwidth_gbs": 100,
-    "msrp_usd": 1199,
+    "msrp_usd": null,
     "tdp_w": 50,
     "best_runtime": "Ollama (llama.cpp Metal backend) / MLX",
     "sources": [
@@ -49,7 +49,7 @@
     "memory_type": "unified",
     "usable_memory_gb": 12,
     "bandwidth_gbs": 150,
-    "msrp_usd": 1299,
+    "msrp_usd": 1999,
     "tdp_w": 70,
     "best_runtime": "Ollama (llama.cpp Metal backend) / MLX",
     "sources": [
@@ -57,8 +57,8 @@
       "https://developer.apple.com/forums/thread/732035",
       "https://blog.peddals.com/en/fine-tune-vram-size-of-mac-for-llm/",
       "https://support.apple.com/en-us/118551",
-      "https://www.apple.com/newsroom/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/",
-      "https://support.apple.com/en-us/109513"
+      "https://support.apple.com/en-us/109513",
+      "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
     ],
     "notes": "Base M3 Pro config in MacBook Pro 14/16-inch 2023. recommendedMaxWorkingSetSize ~66% for <64GB = ~12GB. Fits 13B models at Q4_K_M, 7B with headroom. Apple tech specs list 150GB/s for M3 Pro (the base M3 is 100GB/s)."
   },
@@ -81,7 +81,7 @@
       "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
       "https://support.apple.com/en-us/103253"
     ],
-    "notes": "Base Mac mini M4 (2024) and MacBook Pro 14-inch M4 config. recommendedMaxWorkingSetSize ~66% for <64GB = ~10.5GB. MLX backend now available in Ollama. Fits 7–8B models at Q4_K_M."
+    "notes": "Base config of the Mac mini M4 (2024), MacBook Pro 14-inch M4 and MacBook Air M4 (2025); the price is the Air's. recommendedMaxWorkingSetSize ~66% for <64GB = ~10.5GB. MLX backend now available in Ollama. Fits 7–8B models at Q4_K_M."
   },
   {
     "id": "apple-m4-24gb",
@@ -154,7 +154,7 @@
     "memory_type": "unified",
     "usable_memory_gb": 48,
     "bandwidth_gbs": 546,
-    "msrp_usd": 3499,
+    "msrp_usd": null,
     "tdp_w": 145,
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
@@ -163,7 +163,7 @@
       "https://developer.apple.com/forums/thread/732035",
       "https://support.apple.com/en-us/102027"
     ],
-    "notes": "Base M4 Max config. At 64GB, rule shifts to ~75% (per Apple Metal docs) = ~48GB usable. 546GB/s memory bandwidth. Comfortably fits 34B models; 70B at lower quant."
+    "notes": "M4 Max with 64GB. At 64GB, rule shifts to ~75% (per Apple Metal docs) = ~48GB usable. 546GB/s memory bandwidth. Comfortably fits 34B models; 70B at lower quant."
   },
   {
     "id": "apple-m4-max-128gb",
@@ -173,7 +173,7 @@
     "memory_type": "unified",
     "usable_memory_gb": 96,
     "bandwidth_gbs": 546,
-    "msrp_usd": 3499,
+    "msrp_usd": null,
     "tdp_w": 145,
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
@@ -182,7 +182,7 @@
       "https://stencel.io/posts/apple-silicon-limitations-with-usage-on-local-llm%20.html",
       "https://support.apple.com/en-us/102027"
     ],
-    "notes": "Top M4 Max config. 75% rule at ≥64GB = 96GB confirmed usable (matches 128GB M1 Ultra precedent from stencel.io). Fits 70B models at full precision or Q8; handles 405B at lower quants."
+    "notes": "Top M4 Max config. 75% rule at ≥64GB = 96GB confirmed usable (matches 128GB M1 Ultra precedent from stencel.io). Fits 70B models at Q8."
   },
   {
     "id": "apple-m3-ultra-256gb",
@@ -192,7 +192,7 @@
     "memory_type": "unified",
     "usable_memory_gb": 192,
     "bandwidth_gbs": 819,
-    "msrp_usd": 3999,
+    "msrp_usd": 5599,
     "tdp_w": 270,
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
@@ -200,9 +200,10 @@
       "https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/",
       "https://stencel.io/posts/apple-silicon-limitations-with-usage-on-local-llm%20.html",
       "https://www.apple.com/mac-studio/specs/",
-      "https://support.apple.com/en-us/102027"
+      "https://support.apple.com/en-us/102027",
+      "https://macdailynews.com/2026/03/06/apple-drops-512gb-m3-ultra-mac-studio-option-ups-256gb-memory-upgrade-by-400/"
     ],
-    "notes": "Max config Mac Studio M3 Ultra (2025). 75% rule at ≥64GB = 192GB usable. The 512GB config was discontinued in March 2026; 256GB remains available. Supports the largest open-weight models (405B+) at reasonable quants."
+    "notes": "256GB config of the Mac Studio M3 Ultra (2025). 75% rule at ≥64GB = 192GB usable. Launch price: $3,999 base plus $1,600 for 256GB. The 512GB config was discontinued in March 2026. Runs 235B-class MoE models at Q4."
   },
   {
     "id": "nvidia-rtx-3060-12gb",
@@ -420,7 +421,6 @@
       "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
       "https://en.wikipedia.org/wiki/DDR5_SDRAM",
       "https://www.notebookcheck.net/Intel-Core-Ultra-7-155H-Processor-Benchmarks-and-Specs.783323.0.html",
-      "https://www.pcworld.com/article/436674/best-pc-laptops.html",
       "https://www.techpowerup.com/cpu-specs/core-ultra-7-155h.c3307"
     ],
     "notes": "OS overhead ~2-4GB, leaving ~12GB usable. Practical ceiling is 7B-8B Q4_K_M models. Llama 3.1 8B Q4_K_M ~4.7GB file, needs ~7GB at runtime. Mistral 7B Q4_K_M ~4.1GB file, needs ~6GB at runtime. 13B models are marginal and will be slow. Usable figure is community estimate, not vendor spec."
@@ -446,7 +446,7 @@
       "https://www.amazon.com/Lenovo-ThinkPad-Graphics-Thunderbolt-Fingerprint/dp/B0F32NHLCB",
       "https://www.walmart.com/ip/Lenovo-LOQ-AMD-Ryzen-7-8845HS-32-GB-DDR5-Ram-4-TB-PCle-SSD-15-6-FHD-1920-x-1080-Nvidia-Geforce-RTX-4060-Windows-11-Home/5699306109"
     ],
-    "notes": "OS overhead ~2-4GB, leaving ~28GB usable. Practical ceiling is 13B-34B Q4_K_M models comfortably; 70B at Q2_K (lossy) marginally fits (~28GB). Llama 3.1 13B Q4_K_M ~7.8GB file, needs ~11.7GB. Llama 3.3 70B Q4_K_M ~43GB, does NOT fit; Q2_K ~24GB fits but quality degraded. Usable figure is community estimate, not vendor spec."
+    "notes": "OS overhead ~2-4GB, leaving ~28GB usable. Practical ceiling is 13B-34B models at Q4_K_M; 70B at Q4_K_M (~40GB) does not fit, and 70B at Q2_K (~25GB, lossy) fits only marginally. Usable figure is a community estimate, not a vendor spec."
   },
   {
     "id": "iphone-15-pro",
@@ -460,13 +460,13 @@
     "tdp_w": 14,
     "best_runtime": "llama.cpp + Metal (via PocketPal or Off Grid app)",
     "sources": [
-      "https://www.gsmarena.com/apple_iphone_15_pro-12178.php",
       "https://wccftech.com/iphone-15-pro-ram-type-lpddr5-confirmed/",
       "https://www.techinsights.com/blog/apple-iphone-15-pro-teardown",
       "https://www.cpu-monkey.com/en/cpu-apple_a17_pro",
       "https://support.apple.com/en-us/111829",
       "https://forums.macrumors.com/threads/a17-pro-extremely-efficient.2408256/",
-      "https://helloexpress.net/iphone-15-pro-a17-pro-hot-power-efficient/"
+      "https://helloexpress.net/iphone-15-pro-a17-pro-hot-power-efficient/",
+      "https://www.gsmarena.com/apple_iphone_15_pro-12557.php"
     ],
     "notes": "8GB LPDDR5 unified memory confirmed via TechInsights teardown (Micron D1b LPDDR5 chips) and GSMArena. iOS reserves ~3-4GB for OS+system, leaving ~4-4.5GB usable for model weights (community estimate). Practical ceiling 1B-3B Q4_K_M on-device; Apple Intelligence models (Llama 3B class) run at ~3-4GB. CoreML path most memory-efficient but slowest gen speed; llama.cpp+Metal gives best throughput. Benchmarks for on-device LLM cite iPhone 15 Pro achieving ~20-30 tok/s on 3B Q4 models."
   },
@@ -482,11 +482,10 @@
     "tdp_w": 11,
     "best_runtime": "llama.cpp + Metal (via PocketPal or Off Grid app)",
     "sources": [
-      "https://www.gsmarena.com/apple_iphone_16-12557.php",
-      "https://www.macrumors.com/2024/09/09/all-iphone-16-models-equipped-with-8gb-of-ram/",
       "https://www.apple.com/iphone-16/specs/",
       "https://en.wikipedia.org/wiki/Apple_A18",
-      "https://en.wikipedia.org/wiki/IPhone_16"
+      "https://en.wikipedia.org/wiki/IPhone_16",
+      "https://www.gsmarena.com/apple_iphone_16-13317.php"
     ],
     "notes": "All iPhone 16 models confirmed 8GB RAM per MacRumors (Sep 2024, citing Apple Intelligence requirement). Apple specs page confirms 8GB. Unified memory architecture; iOS reserves ~3-4GB, leaving ~4-4.5GB usable (community estimate). Identical LLM capability envelope to iPhone 15 Pro. On-device model ceiling: 1B-3B Q4_K_M class. Apple Intelligence on-device model is ~3B parameter class."
   },
@@ -502,13 +501,12 @@
     "tdp_w": 12,
     "best_runtime": "llama.cpp + Metal (via PocketPal or Off Grid app)",
     "sources": [
-      "https://www.gsmarena.com/apple_iphone_16_pro-12560.php",
-      "https://www.macrumors.com/2024/09/09/all-iphone-16-models-equipped-with-8gb-of-ram/",
       "https://www.apple.com/iphone-16-pro/specs/",
       "https://en.wikipedia.org/wiki/Apple_A18",
       "https://versus.com/en/apple-a18-vs-apple-a18-pro",
       "https://www.apple.com/newsroom/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/",
-      "https://abachy.com/news/iphone-16-pros-a18-pro-chip-18-faster-a17-higher-power-draw"
+      "https://abachy.com/news/iphone-16-pros-a18-pro-chip-18-faster-a17-higher-power-draw",
+      "https://www.gsmarena.com/apple_iphone_16_pro-13315.php"
     ],
     "notes": "8GB unified memory confirmed (same MacRumors source as iPhone 16, all 4 iPhone 16 models have 8GB). A18 Pro chip with 6-core GPU gives higher inference throughput vs A16/A17 but same memory envelope. iOS overhead ~3-4GB; usable ~4.5GB (community estimate). Practical ceiling 1B-4B Q4_K_M. Off Grid app (llama.cpp+Metal) and PocketPal are primary consumer runtimes. Apple Intelligence 3B on-device model fits comfortably."
   },
@@ -526,10 +524,10 @@
     "sources": [
       "https://support.apple.com/en-us/119891",
       "https://www.apple.com/ipad-pro/specs/",
-      "https://www.gsmarena.com/apple_ipad_pro_13_(2024)-12342.php",
       "https://support.apple.com/en-us/119892",
       "https://www.apple.com/newsroom/2024/05/apple-unveils-stunning-new-ipad-pro-with-m4-chip-and-apple-pencil-pro/",
-      "https://www.phonearena.com/news/ipad-pro-2024-battery-charging_id156240"
+      "https://www.phonearena.com/news/ipad-pro-2024-battery-charging_id156240",
+      "https://www.gsmarena.com/apple_ipad_pro_13_(2024)-12987.php"
     ],
     "notes": "iPad, not iPhone, categorized as 'iphone' due to schema enum limitation. 16GB unified memory only available on 1TB and 2TB storage configurations per Apple Support KB article (support.apple.com/en-us/119891). 256GB/512GB configs ship with 8GB. M4 chip with 10-core GPU. iPadOS overhead ~3-4GB; ~12GB usable for model weights (community estimate, ~75% of total per Apple Silicon architecture). MLX framework (Apple's ML framework for Apple Silicon) achieves ~61 tok/s on Llama 3.2 3B. Practical ceiling: 7B-13B Q4_K_M models fit; 30B Q4_K_M (~19GB) also fits with headroom."
   },
@@ -544,9 +542,7 @@
     "msrp_usd": 999,
     "best_runtime": "llama.cpp (PocketPal) or MLC-LLM (Adreno GPU path)",
     "sources": [
-      "https://www.gsmarena.com/google_pixel_9_pro-12424.php",
       "https://www.androidpolice.com/google-pixel-9-pro-ram-partition-gemini/",
-      "https://mlc.ai/blog/2024/05/08/mlc-llm-android",
       "https://comparigon.com/mobilesocs/tensor-g4",
       "https://9to5google.com/2024/08/13/pixel-9-pro-and-pro-xl/",
       "https://www.gsmarena.com/google_pixel_9_pro-13218.php"
@@ -565,7 +561,6 @@
     "tdp_w": 8,
     "best_runtime": "llama.cpp (PocketPal) or MLC-LLM (Adreno GPU path)",
     "sources": [
-      "https://www.gsmarena.com/samsung_galaxy_s24_ultra-12419.php",
       "https://www.gsmarena.com/samsung_galaxy_s24_ultra-review-2754p5.php",
       "https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
       "https://comparigon.com/mobilesocs/snapdragon-8-gen-3",
@@ -582,18 +577,17 @@
     "memory_type": "ram",
     "usable_memory_gb": 12,
     "bandwidth_gbs": 84.8,
-    "msrp_usd": 1619,
+    "msrp_usd": 1660,
     "tdp_w": 8,
     "best_runtime": "llama.cpp (PocketPal) or MLC-LLM (Adreno GPU path)",
     "sources": [
-      "https://www.gsmarena.com/samsung_galaxy_s25_ultra-12750.php",
-      "https://www.sammyfans.com/2025/01/22/galaxy-s25-ultra-ram-lpddr5x-micron/",
       "https://www.sammyguru.com/samsung-galaxy-s25-ultra-ram-specs-confirmed/",
       "https://gadgetversus.com/processor/qualcomm-sm8750-ac-snapdragon-8-elite-specs/",
       "https://www.samsung.com/us/smartphones/galaxy-s25-ultra/buy/",
-      "https://www.gsmarena.com/samsung_galaxy_s25_ultra-13322.php"
+      "https://www.gsmarena.com/samsung_galaxy_s25_ultra-13322.php",
+      "https://www.gsmarena.com/here_is_the_samsung_galaxy_s26_series_pricing_breakdown-news-71720.php"
     ],
-    "notes": "16GB LPDDR5X (Micron, 12nm process) confirmed via SammyFans and SammyGuru. CRITICAL: 16GB RAM is ONLY available on the 1TB storage configuration. 256GB and 512GB configs ship with 12GB RAM. Android OS overhead ~3-4GB; usable ~12GB (community estimate). Snapdragon 8 Elite. Practical ceiling: 7B-13B Q4_K_M. Llama 3.1 8B Q4_K_M (~7GB runtime) fits with headroom; 13B Q4_K_M (~11.7GB) marginal. MLC-LLM + Adreno 830 GPU recommended for best throughput."
+    "notes": "16GB LPDDR5X (Micron, 12nm process) confirmed via SammyFans and SammyGuru. 16GB RAM is only available on the 1TB storage configuration. 256GB and 512GB configs ship with 12GB RAM. Android OS overhead ~3-4GB; usable ~12GB (community estimate). Snapdragon 8 Elite. Practical ceiling: 7B-13B Q4_K_M. Llama 3.1 8B Q4_K_M (~7GB runtime) fits with headroom; 13B Q4_K_M (~11.7GB) marginal. MLC-LLM + Adreno 830 GPU recommended for best throughput."
   },
   {
     "id": "android-generic-8gb",
@@ -642,7 +636,7 @@
       "https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/",
       "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/"
     ],
-    "notes": "Base MacBook Pro 14-inch M5 (2025). recommendedMaxWorkingSetSize ~66% for <64GB = ~10.5GB usable. Fits 7-8B models at Q4_K_M. M5 adds a Neural Accelerator per GPU core for faster prompt processing."
+    "notes": "Base config of the MacBook Air M5 (2026) and MacBook Pro 14-inch M5 (2025); the price is the 13-inch Air's. recommendedMaxWorkingSetSize ~66% for <64GB = ~10.5GB usable. Fits 7-8B models at Q4_K_M. M5 adds a Neural Accelerator per GPU core for faster prompt processing."
   },
   {
     "id": "apple-m5-32gb",
@@ -652,7 +646,7 @@
     "memory_type": "unified",
     "usable_memory_gb": 21,
     "bandwidth_gbs": 153,
-    "msrp_usd": 1299,
+    "msrp_usd": null,
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
       "https://support.apple.com/en-us/125405",
@@ -671,15 +665,16 @@
     "memory_type": "unified",
     "usable_memory_gb": 32,
     "bandwidth_gbs": 307,
-    "msrp_usd": 2199,
+    "msrp_usd": 2299,
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
       "https://support.apple.com/en-us/126318",
       "https://www.apple.com/macbook-pro/specs/",
       "https://blog.peddals.com/en/fine-tune-vram-size-of-mac-for-llm/",
-      "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+      "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/",
+      "https://daringfireball.net/2026/08/configurations_and_pricing_for_new_mac_minis_and_mac_studios"
     ],
-    "notes": "M5 Pro (MacBook Pro 14/16-inch). Configurable to 64GB; 48GB config shown. ~66% for <64GB = ~32GB usable. ~307GB/s memory bandwidth. Fits 34B at Q4_K_M."
+    "notes": "M5 Pro (MacBook Pro 14/16-inch, Mac mini). Configurable to 64GB; 48GB config shown. Price is the Mac mini: $1,699 plus $600 for 48GB. ~66% for <64GB = ~32GB usable. ~307GB/s memory bandwidth. Fits 34B at Q4_K_M."
   },
   {
     "id": "apple-m5-max-128gb",
@@ -689,15 +684,16 @@
     "memory_type": "unified",
     "usable_memory_gb": 96,
     "bandwidth_gbs": 614,
-    "msrp_usd": 3599,
+    "msrp_usd": 5099,
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
       "https://support.apple.com/en-us/126318",
       "https://support.apple.com/en-us/126319",
       "https://www.apple.com/macbook-pro/specs/",
-      "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+      "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/",
+      "https://daringfireball.net/2026/08/configurations_and_pricing_for_new_mac_minis_and_mac_studios"
     ],
-    "notes": "M5 Max top config. 75% rule at >=64GB = ~96GB usable. ~614GB/s memory bandwidth. Fits 70B at Q8, or 235B-class MoE at Q4 with room to spare."
+    "notes": "M5 Max top config. Price is the Mac Studio: $3,099 with the 40-core GPU plus $2,000 for 128GB. 75% rule at >=64GB = ~96GB usable. ~614GB/s memory bandwidth. Fits 70B at Q8, or 120B-class MoE models at Q4."
   },
   {
     "id": "iphone-17",
@@ -782,7 +778,7 @@
     "memory_type": "ram",
     "usable_memory_gb": 12,
     "bandwidth_gbs": 84.8,
-    "msrp_usd": 1299,
+    "msrp_usd": 1799,
     "best_runtime": "llama.cpp (PocketPal) or MLC-LLM (Adreno GPU path)",
     "sources": [
       "https://www.gsmarena.com/samsung_galaxy_s26_ultra_5g-14320.php",
@@ -967,7 +963,7 @@
     "memory_type": "unified",
     "usable_memory_gb": 192,
     "bandwidth_gbs": 1200,
-    "msrp_usd": 9499,
+    "msrp_usd": 10799,
     "tdp_w": 480,
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
@@ -976,7 +972,7 @@
       "https://www.apple.com/bw/newsroom/2026/08/apple-introduces-mac-studio-with-m5-max-and-m5-ultra/",
       "https://daringfireball.net/2026/08/configurations_and_pricing_for_new_mac_minis_and_mac_studios"
     ],
-    "notes": "Mac Studio M5 Ultra, 256GB unified memory (Apple's specs: 256GB and 512GB need the 36-core CPU, 80-core GPU M5 Ultra). Apple lists 1.2TB/s bandwidth (1200 GB/s used here) and 480W maximum continuous power for the whole machine. 75% rule at >=64GB = ~192GB usable. Price is the full configuration: $5,499 M5 Ultra start (96GB, 1TB; Apple press release, 2026-08-25) plus the $4,000 256GB upgrade (Daring Fireball's configurator table); the 256GB upgrade price is not on Apple's own pages. Shipped 2026-09-22. The 512GB config is listed separately (apple-m5-ultra-512gb). Runs 405B-class dense models at Q4 and 235B-class MoE at Q8."
+    "notes": "Mac Studio M5 Ultra, 256GB unified memory (Apple's specs: 256GB and 512GB need the 36-core CPU, 80-core GPU M5 Ultra). Apple lists 1.2TB/s bandwidth (1200 GB/s used here) and 480W maximum continuous power for the whole machine. 75% rule at >=64GB = ~192GB usable. Price is the full configuration: $5,499 M5 Ultra start (96GB, 1TB; Apple press release, 2026-08-25), plus $1,300 for the 36-core chip that 256GB requires and $4,000 for the memory (Daring Fireball's configurator table); the upgrade prices are not on Apple's own pages. Shipped 2026-09-22. The 512GB config is listed separately (apple-m5-ultra-512gb). Runs 235B-class MoE models at Q4."
   },
   {
     "id": "apple-m5-pro-mac-mini-64gb",
@@ -1168,14 +1164,15 @@
     "memory_type": "unified",
     "usable_memory_gb": 10.5,
     "bandwidth_gbs": 153,
-    "msrp_usd": null,
+    "msrp_usd": 899,
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
       "https://www.apple.com/mac-mini/specs/",
       "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
-      "https://developer.apple.com/forums/thread/732035"
+      "https://developer.apple.com/forums/thread/732035",
+      "https://daringfireball.net/2026/08/configurations_and_pricing_for_new_mac_minis_and_mac_studios"
     ],
-    "notes": "Base Mac mini with M6 (2026), 12-core CPU, 12-core GPU. Apple's Mac mini tech specs list 153GB/s with 16GB and 170GB/s once configured to 24GB or 32GB. recommendedMaxWorkingSetSize ~66% for <64GB = ~10.5GB usable. Price not on Apple's spec or press pages, so not listed."
+    "notes": "Base Mac mini with M6 (2026), 12-core CPU, 12-core GPU. Apple's Mac mini tech specs list 153GB/s with 16GB and 170GB/s once configured to 24GB or 32GB. recommendedMaxWorkingSetSize ~66% for <64GB = ~10.5GB usable. Price from Daring Fireball's configurator table."
   },
   {
     "id": "apple-m6-32gb",
@@ -1185,14 +1182,15 @@
     "memory_type": "unified",
     "usable_memory_gb": 21,
     "bandwidth_gbs": 170,
-    "msrp_usd": null,
+    "msrp_usd": 1299,
     "best_runtime": "MLX direct / Ollama (MLX backend)",
     "sources": [
       "https://www.apple.com/mac-mini/specs/",
       "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
-      "https://developer.apple.com/forums/thread/732035"
+      "https://developer.apple.com/forums/thread/732035",
+      "https://daringfireball.net/2026/08/configurations_and_pricing_for_new_mac_minis_and_mac_studios"
     ],
-    "notes": "Mac mini with M6 (2026) at its 32GB maximum. Apple: up to 32GB and 170GB/s (the 24GB and 32GB configs get 170GB/s; 16GB gets 153GB/s). recommendedMaxWorkingSetSize ~66% for <64GB = ~21GB usable. Price not on Apple's spec or press pages, so not listed."
+    "notes": "Mac mini with M6 (2026) at its 32GB maximum. Apple: up to 32GB and 170GB/s (the 24GB and 32GB configs get 170GB/s; 16GB gets 153GB/s). recommendedMaxWorkingSetSize ~66% for <64GB = ~21GB usable. Price from Daring Fireball's configurator table: $899 plus $400 for 32GB."
   },
   {
     "id": "apple-m5-ultra-512gb",

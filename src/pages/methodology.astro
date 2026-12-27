@@ -102,7 +102,7 @@ const jsonLd = [
         <ul class="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
           <li><strong class="text-foreground">Apple Silicon:</strong> unified memory, ~66% usable under 64 GB and ~75% at or above (Metal recommendedMaxWorkingSetSize).</li>
           <li><strong class="text-foreground">Discrete GPU:</strong> VRAM minus ~1 GB for driver and display.</li>
-          <li><strong class="text-foreground">CPU-only:</strong> ~60% of RAM, leaving room for the OS and apps.</li>
+          <li><strong class="text-foreground">CPU-only:</strong> RAM minus about 3 to 4 GB for the OS and apps, so 5 of 8 GB, 12 of 16 GB and 28 of 32 GB.</li>
         </ul>
       </div>
 
@@ -110,7 +110,7 @@ const jsonLd = [
         <p class="stat-label">Step 05</p>
         <h2 class="mt-1 text-xl font-semibold">The verdict</h2>
         <p class="mt-2 text-muted-foreground">
-          We pick the highest-quality quant that fits in usable memory. <span style="color:var(--color-verdict-yes)">Yes</span> means it fits with headroom, <span style="color:var(--color-verdict-tight)">tight</span> means it fits but barely, <span style="color:var(--color-verdict-no)">no</span> means it does not fit even at Q4_K_M. A few models are published only as their own low-bit file, such as a ternary Q2_0; for those we use that file and name it. These are estimates, always verify before a large download. This whole pipeline runs interactively on the <a href="/calculator" class="text-[var(--brand-ink)] hover:underline">VRAM calculator</a>.
+          We check Q4_K_M against usable memory, and say so when Q8_0 or FP16 would fit too. <span style="color:var(--color-verdict-yes)">Yes</span> means it fits with headroom, <span style="color:var(--color-verdict-tight)">tight</span> means it fits but barely, <span style="color:var(--color-verdict-no)">no</span> means it does not fit even at Q4_K_M. A few models are published only as their own low-bit file, such as a ternary Q2_0; for those we use that file and name it. These are estimates, always verify before a large download. This whole pipeline runs interactively on the <a href="/calculator" class="text-[var(--brand-ink)] hover:underline">VRAM calculator</a>.
         </p>
       </div>
 

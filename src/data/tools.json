@@ -9,10 +9,10 @@
       { "name": "Ollama", "what": "CLI/server, simple ollama run UX", "status": "stable", "url": "https://ollama.com" },
       { "name": "llama.cpp (Metal)", "what": "Reference cross-platform engine", "status": "stable", "url": "https://github.com/ggml-org/llama.cpp" },
       { "name": "Rapid-MLX", "what": "MLX inference server with an OpenAI-compatible API, prompt cache and tool calling; brew or pip install", "status": "stable", "url": "https://github.com/raullenchai/Rapid-MLX" },
-      { "name": "Noodle", "what": "Lightweight Mac app (~7 MB idle) for MLX and GGUF models plus Docker containers, with local OpenAI and Anthropic APIs (macOS 26+, made by the developer of localmodel.run)", "status": "stable", "url": "https://getnoodle.dev" }
+      { "name": "Noodle", "what": "Lightweight Mac app for MLX and GGUF models plus Docker containers, with local OpenAI and Anthropic APIs (macOS 26+, made by the developer of localmodel.run)", "status": "stable", "url": "https://getnoodle.dev" }
     ],
-    "gotcha": "vLLM is NOT a Mac tool, it is a CUDA/Linux serving engine. Unified memory is not a fixed VRAM slice; ~70% is usable for weights.",
-    "ceiling": "M-series with 16GB runs up to ~8B comfortably; 64GB+ runs 70B at Q4.",
+    "gotcha": "vLLM is NOT a Mac tool, it is a CUDA/Linux serving engine. Unified memory is not a fixed VRAM slice; about 66% is usable for weights under 64GB, 75% at 64GB and above.",
+    "ceiling": "M-series with 16GB runs up to ~9B comfortably; 64GB+ runs 70B at Q4.",
     "sources": ["https://github.com/ml-explore/mlx-lm", "https://lmstudio.ai", "https://github.com/raullenchai/Rapid-MLX", "https://getnoodle.dev"]
   },
   {
@@ -43,17 +43,16 @@
   },
   {
     "platform": "ios",
-    "beginner": { "name": "Apple Foundation Models", "why": "Built into iOS 26, ~3B on-device model, zero download, fully private.", "command": null },
+    "beginner": { "name": "Apple Foundation Models", "why": "Built into iOS 26 and later, zero download, fully private.", "command": null },
     "power": { "name": "PocketPal AI", "why": "Run any GGUF from HuggingFace fully offline.", "command": null },
     "runtimes": [
-      { "name": "Apple Foundation Models", "what": "On-device ~3B model API (iOS 26+)", "status": "stable", "url": "https://developer.apple.com/documentation/foundationmodels" },
+      { "name": "Apple Foundation Models", "what": "On-device model API (iOS 26+)", "status": "stable", "url": "https://developer.apple.com/documentation/foundationmodels" },
       { "name": "PocketPal AI", "what": "llama.cpp wrapper app, any GGUF", "status": "stable", "url": "https://github.com/a-ghorbani/pocketpal-ai" },
       { "name": "fullmoon", "what": "Open-source MLX Swift app (Apple Silicon)", "status": "stable", "url": "https://github.com/mainframecomputer/fullmoon-ios" },
       { "name": "Enclave AI", "what": "Free offline assistant with on-device voice", "status": "stable", "url": "https://enclaveai.app/" },
       { "name": "Private LLM", "what": "Paid app, 140+ models, Neural Engine accelerated", "status": "stable", "url": "https://privatellm.app/" },
       { "name": "Layla", "what": "Cross-platform offline app (GGUF + ExecuTorch)", "status": "stable", "url": "https://www.layla-network.ai/" },
-      { "name": "Google AI Edge Gallery", "what": "Google's on-device Gemma app", "status": "stable", "url": "https://github.com/google-ai-edge/gallery" },
-      { "name": "LLM Farm", "what": "Open-source on-device runner", "status": "stable", "url": "https://github.com/guinmoon/LLMFarm" }
+      { "name": "Google AI Edge Gallery", "what": "Google's on-device Gemma app", "status": "stable", "url": "https://github.com/google-ai-edge/gallery" }
     ],
     "gotcha": "Phones realistically run 1B-4B class models. Anything larger thermally throttles or OOMs.",
     "ceiling": "1B-4B at Q4 on 8GB iPhones; iPad Pro M4 (16GB) handles more.",

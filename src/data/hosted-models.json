@@ -18,6 +18,24 @@
     }
   },
   {
+    "id": "gpt-6.3-astra",
+    "name": "GPT-6.3 Astra",
+    "provider": "OpenAI",
+    "providerModelId": "gpt-6.3-astra",
+    "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "verifiedAt": "2026-12-27",
+    "accessNote": "Available through the OpenAI API.",
+    "pricing": {
+      "inputPerMillion": 8,
+      "outputPerMillion": 40,
+      "cacheReadPerMillion": 0.4,
+      "sourceUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "verifiedAt": "2026-12-27",
+      "validThrough": null,
+      "notes": "Standard text rates. Requests over 272K input tokens have higher rates; cache writes and tools are excluded."
+    }
+  },
+  {
     "id": "gpt-6.2-astra",
     "name": "GPT-6.2 Astra",
     "provider": "OpenAI",
@@ -54,13 +72,31 @@
     }
   },
   {
+    "id": "claude-opus-5-6",
+    "name": "Claude Opus 5.6",
+    "provider": "Anthropic",
+    "providerModelId": "claude-opus-5-6",
+    "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
+    "verifiedAt": "2026-12-27",
+    "accessNote": "Current Claude Opus model on the Claude API.",
+    "pricing": {
+      "inputPerMillion": 4,
+      "outputPerMillion": 20,
+      "cacheReadPerMillion": 0.2,
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verifiedAt": "2026-12-27",
+      "validThrough": null,
+      "notes": "Standard Claude API rates. Cache writes, batch discounts, fast mode, and US inference pricing are excluded."
+    }
+  },
+  {
     "id": "claude-opus-5-5",
     "name": "Claude Opus 5.5",
     "provider": "Anthropic",
     "providerModelId": "claude-opus-5-5",
     "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
     "verifiedAt": "2026-11-22",
-    "accessNote": "Current Claude Opus model on the Claude API.",
+    "accessNote": "Earlier Claude Opus model, still active on the Claude API.",
     "pricing": {
       "inputPerMillion": 4,
       "outputPerMillion": 20,
@@ -78,7 +114,7 @@
     "providerModelId": "claude-sonnet-5",
     "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
     "verifiedAt": "2026-11-22",
-    "accessNote": "Current Claude API model.",
+    "accessNote": "Earlier Claude Sonnet model, still active on the Claude API.",
     "pricing": {
       "inputPerMillion": 2,
       "outputPerMillion": 10,
@@ -90,13 +126,31 @@
     }
   },
   {
+    "id": "claude-sonnet-5-6",
+    "name": "Claude Sonnet 5.6",
+    "provider": "Anthropic",
+    "providerModelId": "claude-sonnet-5-6",
+    "sourceUrl": "https://platform.claude.com/docs/en/models/overview",
+    "verifiedAt": "2026-12-27",
+    "accessNote": "Current Claude Sonnet model on the Claude API.",
+    "pricing": {
+      "inputPerMillion": 2,
+      "outputPerMillion": 10,
+      "cacheReadPerMillion": 0.1,
+      "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "verifiedAt": "2026-12-27",
+      "validThrough": null,
+      "notes": "Standard Claude API rates. Cache writes, batch discounts, fast mode, and US inference pricing are excluded."
+    }
+  },
+  {
     "id": "claude-sonnet-5-5",
     "name": "Claude Sonnet 5.5",
     "provider": "Anthropic",
     "providerModelId": "claude-sonnet-5-5",
     "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
     "verifiedAt": "2026-11-22",
-    "accessNote": "Current Claude Sonnet model on the Claude API.",
+    "accessNote": "Earlier Claude Sonnet model, still active on the Claude API.",
     "pricing": {
       "inputPerMillion": 2,
       "outputPerMillion": 10,

@@ -97,7 +97,7 @@ const VARIANT_SUFFIXES: [string, string][] = [
   ["_uint8f16", "uint8f16"],
   ["_q8f16", "q8f16"],
   ["_uint8", "uint8"],
-  ["_int8", "q8"],
+  ["_int8", "int8"],
   ["_bnb4", "bnb4"],
   ["_q4f16", "q4f16"],
   ["_q4", "q4"],
@@ -177,6 +177,11 @@ for (const { repo } of candidates) {
     console.log(`✗ ${repo}: no .onnx files`);
     continue;
   }
+  // transformers.js loads dtype q8 from the _quantized files. _int8 is a second
+  // copy of the same thing, so it only stands in when no _quantized file exists.
+  const int8 = byVariant.get("int8");
+  if (int8 && !byVariant.has("q8")) byVariant.set("q8", int8);
+  byVariant.delete("int8");
   out[repo] = {};
   console.log(`\n■ ${repo}`);
   for (const [variant, parts] of [...byVariant.entries()].sort()) {

@@ -29,7 +29,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "What is GGUF and why does everyone use it?",
-    a: "GGUF is a single-file weights format from the llama.cpp project. It holds every quantization level in one self-describing file and is read natively by the major runtimes (Ollama, LM Studio, llama.cpp, GPT4All). Most open models on HuggingFace ship a GGUF release alongside the original weights.",
+    a: "GGUF is a single-file weights format from the llama.cpp project. Each file holds one quantization level plus everything needed to load it, and it is read natively by the major runtimes (Ollama, LM Studio, llama.cpp, GPT4All). Most open models on HuggingFace ship a GGUF release alongside the original weights.",
   },
   {
     q: "What is the KV cache and why does it matter?",
@@ -41,7 +41,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "Can I run local models on a phone?",
-    a: "Yes, within limits. Apps like PocketPal, LLM Farm and Private LLM run quantized models on iPhone and Android. A 1-4B model at Q4 is the realistic ceiling; anything larger thermally throttles or runs out of memory. See the per-device pages for what fits.",
+    a: "Yes, within limits. PocketPal runs quantized models on iPhone and Android; Private LLM is iPhone and Mac only. A 1-4B model at Q4 is the realistic ceiling; anything larger thermally throttles or runs out of memory. See the per-device pages for what fits.",
   },
 ];
 
@@ -150,7 +150,7 @@ const jsonLd = [
       <p class="mt-2 text-muted-foreground">
         Quantization stores each weight in fewer bits. The common local format is GGUF, and
         <strong class="text-foreground">Q4_K_M</strong> is the practical default: it keeps most weights at
-        4 bits, cutting a 7B model from ~14 GB at full precision to around 4-5 GB while holding most of the
+        4 bits, cutting a 7B model from ~13 GB at full precision to around 4-5 GB while holding most of the
         quality. Go higher (Q5, Q6, Q8) for more fidelity if you have the headroom, or lower (Q3, Q2) to
         squeeze into a tight budget. The
         <a href="/guides/quantization" class="text-[var(--brand-ink)] hover:underline">quantization guide</a>
