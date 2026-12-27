@@ -192,7 +192,7 @@ export default function SetupGuide() {
                         {estimate && <> · <span className="font-mono tabular-nums">{estimate.totalGb.toFixed(1)} GB</span> estimated memory · <span className="font-mono tabular-nums">{result.headroomGb.toFixed(1)} GB</span> headroom</>}
                       </span>
                     </span>
-                    <a href={`/can-i-run/${model.id}`} className="shrink-0 text-sm text-[var(--brand-ink)]" onClick={(event) => event.stopPropagation()}>Details</a>
+                    <a href={`/model/${model.id}`} className="shrink-0 text-sm text-[var(--brand-ink)]" onClick={(event) => event.stopPropagation()}>Details</a>
                   </label>
                 );
               })}

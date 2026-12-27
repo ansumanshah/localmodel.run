@@ -273,7 +273,7 @@ const jsonLd: JsonLd[] = [
     [
       { name: "Home", url: "/" },
       { name: "Can I run", url: "/can-i-run" },
-      { name: model.name, url: `/can-i-run/${model.id}` },
+      { name: model.name, url: `/model/${model.id}` },
       { name: device.name, url: path },
     ],
     Astro.site!.href,
@@ -309,7 +309,7 @@ if (fits && commands.length > 0) {
       items={[
         { name: "Home", url: "/" },
         { name: "Models", url: "/can-i-run" },
-        { name: model.name, url: `/can-i-run/${model.id}` },
+        { name: model.name, url: `/model/${model.id}` },
         { name: device.name, url: path },
       ]}
     />

@@ -10,7 +10,7 @@
   "metric": "Bradley-Terry rating",
   "snapshotDate": "2026-12-24",
   "revision": "05c3ac2c66f3a2cfba56b99dcec7895f549cbca7",
-  "retrievedAt": "2026-12-27T07:10:38.427Z",
+  "retrievedAt": "2026-12-27T07:34:55.560Z",
   "rows": [
     {
       "model_name": "GPT-6 Astra (Max)",

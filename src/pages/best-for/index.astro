@@ -10,9 +10,9 @@ const tasks = USE_CASES.filter((uc) => models.filter((m) => useCasesFor(m).inclu
   (uc) => ({ uc, count: models.filter((m) => useCasesFor(m).includes(uc)).length }),
 );
 const path = "/best-for";
-const title = "Best local LLMs by use case: coding, reasoning, multilingual · localmodel.run";
+const title = "Best local LLMs by use case: coding, reasoning, vision · localmodel.run";
 const description = truncate(
-  `Pick a local AI model by what you need it for, not just whether it fits. Best open coding, reasoning and multilingual models, each with the memory it needs across ${devices.length} devices.`,
+  `Pick a local AI model by what you need it for, not just whether it fits. Best open coding, reasoning and vision models, each with the memory it needs across ${devices.length} devices.`,
 );
 const jsonLd = [
   breadcrumbLd([{ name: "Home", url: "/" }, { name: "By use case", url: path }], Astro.site!.href),

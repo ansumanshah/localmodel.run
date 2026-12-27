@@ -132,3 +132,5 @@ medgemma2   # medical domain model, out of catalog scope
 mixtral   # dropped 2026-12-04 as outdated, its pages redirect to a newer model
 mistral-nemo   # dropped 2026-12-04 as outdated, its pages redirect to a newer model
 phi3.5   # dropped 2026-12-04 as outdated, its pages redirect to a newer model
+magistral   # dropped 2026-12-27 as outdated, its pages redirect to mistral-small-3-24b
+llama3.2-vision   # dropped earlier as outdated, its pages redirect to qwen3-vl-8b

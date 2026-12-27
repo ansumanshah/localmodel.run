@@ -46,7 +46,6 @@ const IMPRESSIONS = new Set([
   "/can-i-run/qwen2.5-vl-3b/laptop-16gb",
   "/can-i-run/stable-diffusion-3-5-large/iphone-16-pro",
   "/can-i-run/wan-2-1-t2v-1-3b/nvidia-rtx-3060-12gb",
-  "/can-i-run/wan-2-2-ti2v-5b",
   "/can-i-run/whisper-small/apple-m2-16gb",
   "/can-i-run/whisper-small/apple-m5-pro-48gb",
   "/can-i-run/yi-1.5-34b/apple-m4-max-64gb",
@@ -100,7 +99,7 @@ export function isIndexable(pathname: string): boolean {
       return topModels.has(id);
     case "compare":
       return COMPARE.has(pathname) || rivalSlugs.has(id);
-    case "can-i-run": // /model/<id> carries the same facts as /can-i-run/<id>
+    case "can-i-run": // /can-i-run/<id> redirects to /model/<id>
     case "rig":
     case "rig-for":
       return false;
