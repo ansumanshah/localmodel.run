@@ -24,6 +24,7 @@
     "audit:links": "bun scripts/audit-links.ts",
     "audit:mobile": "bun scripts/mobile-audit.mjs",
     "check:freshness": "bun scripts/check-freshness.ts",
+    "check:gsc": "bun scripts/check-gsc.ts",
     "check:public": "node scripts/pre-public-checklist.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "sync:hf-space": "node scripts/sync-hf-space.mjs"
