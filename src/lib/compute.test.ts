@@ -11,6 +11,7 @@ import {
   kvCacheGb,
   quantLabel,
   quantLadderSizes,
+  releasedLowBit,
   round1,
   usableGb,
   weightsGb,
@@ -270,6 +271,13 @@ describe("models with only their own low-bit file", () => {
     const repacked = model({ params_b: 21, q4_k_m_gb: 11.28, q8_0_gb: 11.28, fp16_gb: 12.85 });
     expect(quantLadderSizes(repacked).map((q) => [q.label, q.gb])).toEqual([["Q4_K_M", 11.28], ["Q8_0", 11.28], ["FP16", 12.85]]);
     expect(canRun(repacked, mac).upgradeQuant).toBeNull();
+  });
+
+  test("a full release close to Q4_K_M counts even when no Q8_0 file exists", () => {
+    const noQ8 = model({ params_b: 95.2, q4_k_m_gb: 49.38, fp16_gb: 55.78 });
+    expect(releasedLowBit(noQ8)).toBe(true);
+    expect(quantLadderSizes(noQ8).every((q) => q.measured)).toBe(true);
+    expect(releasedLowBit(model({ params_b: 8, q4_k_m_gb: 4.6, fp16_gb: 15 }))).toBe(false);
   });
 
   test("a real Q8_0 that is only a little larger is still an upgrade", () => {

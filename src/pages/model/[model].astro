@@ -127,7 +127,8 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
       const q4 = estimateMemory(model, "q4_k_m");
       const qLabel = quantLabel(model);
       // A model with only its own low-bit file has no Q8_0 to budget for.
-      const hasQ8 = !model.native_quant;
+      const lowBit = releasedLowBit(model);
+      const hasQ8 = lowBit ? Boolean(model.q8_0_gb) : true;
       const q8 = estimateMemory(model, "q8_0");
       const runnable = devicesByMemory.filter((d) => canRun(model, d).verdict !== "no");
       const minDevice = runnable[0];
@@ -526,7 +527,7 @@ const VERDICT_WORD: Record<string, string> = { yes: "Yes, it runs", tight: "Yes,
                     </tbody>
                   </table>
                 </div>
-                <p class="mt-2 text-xs text-muted-foreground">{hasQ8 ? (releasedLowBit(model) ? `${model.name} was released in 4-bit, so the bigger files repack the same weights and add no quality.` : "Lower quant = smaller and faster, slightly lower quality. Q4_K_M is the common default.") : `${model.name} is trained for this low-bit file, so there is no Q4_K_M or Q8_0 to choose from.`}</p>
+                <p class="mt-2 text-xs text-muted-foreground">{!model.native_quant ? (lowBit ? `${model.name} was released in 4-bit, so the bigger files repack the same weights and add no quality.` : "Lower quant = smaller and faster, slightly lower quality. Q4_K_M is the common default.") : `${model.name} is trained for this low-bit file, so there is no Q4_K_M or Q8_0 to choose from.`}</p>
               </div>
               <div class="min-w-0">
                 <h2 class="mb-3 text-lg font-semibold">Run it</h2>

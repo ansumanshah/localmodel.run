@@ -71,9 +71,12 @@ export const QUANT_LADDER: { key: string; label: string; bpw: number }[] = [
  * model in the catalog grows at least 1.2x from Q4_K_M to Q8_0.
  */
 export function releasedLowBit(model: ModelRow): boolean {
-  return Boolean(
-    model.native_quant || (model.q4_k_m_gb && model.q8_0_gb && model.q8_0_gb < model.q4_k_m_gb * 1.1),
-  );
+  if (model.native_quant) return true;
+  const q4 = model.q4_k_m_gb;
+  if (!q4) return false;
+  if (model.q8_0_gb) return model.q8_0_gb < q4 * 1.1;
+  // No Q8_0 published: a full release barely bigger than the Q4_K_M (Mistral 5).
+  return Boolean(model.fp16_gb && model.fp16_gb < q4 * 1.5);
 }
 
 export function quantLadderSizes(

@@ -79,8 +79,8 @@ def quant_ladder(model: dict) -> list:
     if native:
         return [{"key": "q4_k_m", "label": native["label"], "bpw": BPW["q4_k_m"]}]
     # Released in 4-bit (gpt-oss): only the real files. mirrors releasedLowBit.
-    q4, q8 = model.get("q4_k_m_gb"), model.get("q8_0_gb")
-    if q4 and q8 and q8 < q4 * 1.1:
+    q4, q8, full = (model.get(k) for k in ("q4_k_m_gb", "q8_0_gb", "fp16_gb"))
+    if q4 and (q8 < q4 * 1.1 if q8 else full and full < q4 * 1.5):
         return [q for q in QUANT_LADDER if is_measured(model, q["key"])]
     return QUANT_LADDER
 
