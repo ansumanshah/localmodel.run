@@ -8,6 +8,7 @@ Content-Signal: search=yes, ai-input=yes, ai-train=yes
 User-agent: *
 Allow: /
 Disallow: /og/
+Disallow: /badge/
 
 # Search + AI answer engines (allowed on purpose)
 User-agent: Googlebot
