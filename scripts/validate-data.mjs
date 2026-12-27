@@ -60,7 +60,9 @@ for (const m of comparisonModels.filter((m) => m.access === "hosted")) {
 }
 
 // --- Text models (the validated path; rules unchanged) ---
+const redirects = readFileSync(new URL("../public/_redirects", import.meta.url), "utf8");
 for (const m of textModels) {
+  if (redirects.includes(`\n/model/${m.id} `)) errors.push(`${m.id}: was dropped before, public/_redirects sends its page elsewhere`);
   if (!m.id || !m.name) errors.push(`model missing id/name: ${JSON.stringify(m).slice(0, 60)}`);
   if (!(m.params_b > 0)) errors.push(`${m.id}: params_b must be > 0`);
   if (!Array.isArray(m.sources) || m.sources.length === 0) errors.push(`${m.id}: no sources`);

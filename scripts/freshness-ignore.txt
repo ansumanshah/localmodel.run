@@ -129,3 +129,6 @@ embeddinggemma-biomed   # embedding-only medical model, outside the generation c
 ergo   # Ollama lists cloud only (no local GGUF tag sizes)
 glm-5.4   # Ollama lists cloud only (no local GGUF tag sizes)
 medgemma2   # medical domain model, out of catalog scope
+mixtral   # dropped 2026-12-04 as outdated, its pages redirect to a newer model
+mistral-nemo   # dropped 2026-12-04 as outdated, its pages redirect to a newer model
+phi3.5   # dropped 2026-12-04 as outdated, its pages redirect to a newer model

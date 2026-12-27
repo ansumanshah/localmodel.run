@@ -49,6 +49,5 @@
   "minimax-m3": "MiniMax-M3",
   "muse-glimmer-30b": "Muse Glimmer",
   "inkling-2-mini": "Inkling 2 Mini",
-  "qwen2.5-coder-32b": "Qwen2.5-Coder-32B-Instruct",
-  "mixtral-8x7b": "Mixtral 8x7B Instruct v0.1"
+  "qwen2.5-coder-32b": "Qwen2.5-Coder-32B-Instruct"
 }
