@@ -1,6 +1,6 @@
 import type { DeviceRow, ModelRow } from "@/data/types";
 import { canRun, type RunResult } from "@/lib/compute";
-import { hfRepo, models } from "@/lib/data";
+import { hfRepo, models } from "@/lib/client-data";
 import { useCasesFor } from "@/lib/usecases";
 
 export type SetupTask = "chat" | "coding" | "reasoning";

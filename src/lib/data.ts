@@ -1,11 +1,17 @@
 import { calver } from "@/lib/version";
 import { NOODLE_LAUNCHED } from "@/lib/noodle";
-import modelsData from "@/data/models.json";
+import {
+  models,
+  devices,
+  tools,
+  getTool,
+  devicePlatform,
+  platformLabel,
+  hfRepo,
+} from "@/lib/client-data";
 import imageModelsData from "@/data/image-models.json";
 import videoModelsData from "@/data/video-models.json";
 import audioModelsData from "@/data/audio-models.json";
-import devicesData from "@/data/devices.json";
-import toolsData from "@/data/tools.json";
 import metaData from "@/data/meta.json";
 import browserModelsData from "@/data/browser-models.json";
 import type {
@@ -14,23 +20,21 @@ import type {
   DeviceRow,
   ModelRow,
   Platform,
-  ToolRow,
 } from "@/data/types";
 import { canRun, estimateMemory, quantLabel } from "@/lib/compute";
 import { modalityRunsOnDevice } from "@/lib/compute-mm";
 import { FEATURED_DEVICE_IDS, FEATURED_MODEL_IDS } from "@/lib/featured";
 
+export { models, devices, tools, getTool, devicePlatform, platformLabel, hfRepo };
+
 // `models` is the validated TEXT array; every text-calibrated surface (rig
 // score, leaderboard, best-llm-for, popularity) iterates this and is untouched
 // by non-text models. Image/video/audio live in their own arrays; only the
 // can-i-run grid and model profiles consume the union via `allModels`.
-export const models = (modelsData as ModelRow[]).slice();
 export const imageModels = (imageModelsData as ModelRow[]).slice();
 export const videoModels = (videoModelsData as ModelRow[]).slice();
 export const audioModels = (audioModelsData as ModelRow[]).slice();
 export const allModels: ModelRow[] = [...models, ...imageModels, ...videoModels, ...audioModels];
-export const devices = (devicesData as DeviceRow[]).slice();
-export const tools = toolsData as ToolRow[];
 export const meta = metaData as DataMeta;
 // Browser/ONNX (Transformers.js) models: a separate catalog from the GGUF
 // text/image/video/audio arrays above, with its own page tree under /browser.
@@ -51,31 +55,6 @@ export function modelModality(model: ModelRow): string {
 }
 export function getDevice(id: string): DeviceRow | undefined {
   return devices.find((d) => d.id === id);
-}
-export function getTool(platform: Platform): ToolRow | undefined {
-  return tools.find((t) => t.platform === platform);
-}
-
-/** Map a device to the OS platform whose tool guide is most relevant. */
-export function devicePlatform(device: DeviceRow): Platform {
-  switch (device.category) {
-    case "mac":
-      return "mac";
-    case "iphone":
-      return "ios";
-    case "android":
-      return "android";
-    case "nvidia":
-    case "amd":
-      // Unified-memory AI boxes (DGX Spark, Ryzen AI Halo dev platform) ship Linux.
-      return device.memory_type === "unified" ? "linux" : "windows";
-    default:
-      return "windows"; // nvidia/amd/intel/laptop: Windows is the common case (Linux noted on page)
-  }
-}
-
-export function platformLabel(p: Platform): string {
-  return { mac: "macOS", windows: "Windows", linux: "Linux", ios: "iOS", android: "Android" }[p];
 }
 
 /** Sort helpers used across listing pages. */
@@ -139,15 +118,6 @@ export const popularModels = (() => {
 export const modelsByArena = models
   .filter((m) => m.arena_elo != null)
   .sort((a, b) => (b.arena_elo ?? 0) - (a.arena_elo ?? 0));
-
-/** Parse a HuggingFace GGUF repo (owner/name) from a model's sources, if present. */
-export function hfRepo(model: ModelRow): string | null {
-  for (const s of model.sources) {
-    const m = s.match(/huggingface\.co\/([^/]+\/[^/?#]+)/i);
-    if (m && /gguf/i.test(m[1])) return m[1];
-  }
-  return null;
-}
 
 /** "Can it run on a laptop?", answered by the fit on a 16 GB Mac rather than parameter count. */
 export function laptopAnswer(model: ModelRow): string {

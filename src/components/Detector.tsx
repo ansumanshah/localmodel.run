@@ -8,7 +8,7 @@ import {
   DEFAULT_CONTEXT_K,
   type SpeedClass,
 } from "@/lib/compute";
-import { models, devices, devicePlatform, getTool, platformLabel } from "@/lib/data";
+import { models, devices, devicePlatform, getTool, platformLabel } from "@/lib/client-data";
 import { setupHref } from "@/lib/setup-link";
 import { supportsSetupModel } from "@/lib/setup";
 import { fitRecovery } from "@/lib/fit-recovery";

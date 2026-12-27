@@ -32,4 +32,3 @@ function pkgVersion(): string {
 export const BUILD_VERSION = pkgVersion();
 // CI exposes the commit as GITHUB_SHA; locally we read git directly.
 export const BUILD_COMMIT = (process.env.GITHUB_SHA ?? "").slice(0, 7) || gitShortSha();
-export const BUILD_TIME = new Date().toISOString();

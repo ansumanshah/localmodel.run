@@ -1,4 +1,4 @@
-import { devices, models, getDevice } from "./data";
+import { models, getDevice } from "./data";
 import { canRun, estimateMemory } from "./compute";
 
 /** Largest text model that runs comfortably ("yes") on a device, or null. */
@@ -19,5 +19,3 @@ export function fitSentence(deviceIds: string[]): string {
     .map((f) => `${f.device.name} runs ${f.model.name} (~${Math.round(f.q4Gb * 10) / 10} GB at Q4_K_M)`)
     .join("; ");
 }
-
-export const textDeviceCount = devices.length;
