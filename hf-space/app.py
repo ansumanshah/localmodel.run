@@ -58,6 +58,7 @@ QUANT_LABEL = {q["key"]: q["label"] for q in QUANT_LADDER}
 # Quants for which the dataset carries a MEASURED on-disk GGUF size.
 MEASURED_FIELD = {"q4_k_m": "q4_k_m_gb", "q8_0": "q8_0_gb", "fp16": "fp16_gb"}
 
+GB = 1024**3 / 1e9  # billions of bytes in one GB. mirrors compute.ts: GB
 OVERHEAD_GB = 0.8  # mirrors compute.ts: OVERHEAD_GB
 KV_GB_PER_KTOK = 0.06  # mirrors compute.ts: KV_GB_PER_KTOK
 DEFAULT_CONTEXT_K = 4  # mirrors compute.ts: DEFAULT_CONTEXT_K
@@ -99,7 +100,14 @@ def weights_gb(model: dict, quant: str) -> float:
         return model[field]
     if quant == "q4_k_m" and model.get("native_quant"):
         return model["native_quant"]["gb"]
-    return round1((model["params_b"] * BPW[quant]) / 8)
+    if quant in ("q4_k_m", "q8_0", "fp16"):
+        return round1((model["params_b"] * BPW[quant]) / 8 / GB)
+    # Other quants sit relative to Q4_K_M and Q8_0. mirrors betweenRealFiles.
+    q4, bpw, low = weights_gb(model, "q4_k_m"), BPW[quant], BPW["q4_k_m"]
+    if bpw <= low:
+        return round1(q4 * bpw / low)
+    q8 = max(q4, weights_gb(model, "q8_0"))
+    return round1(q4 + (q8 - q4) * (bpw - low) / (BPW["q8_0"] - low))
 
 
 def kv_cache_gb(model: dict, context_k: float) -> float:

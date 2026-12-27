@@ -3,7 +3,7 @@
   "site_updated": "2026-11-22",
   "launched": "2026-06-14",
   "generated_by": "cron refresh (Ollama registry + HuggingFace Hub API)",
-  "formula_version": "1.1.0",
+  "formula_version": "1.1.1",
   "sources": [
     "https://bestgpuforllm.com/articles/nvidia-vs-amd-for-llm/",
     "https://blog.peddals.com/en/fine-tune-vram-size-of-mac-for-llm/",

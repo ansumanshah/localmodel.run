@@ -41,6 +41,20 @@ export function quantLabel(model: ModelRow, quant: Quant | null = "q4_k_m"): str
 
 // Full quant ladder for display. Sizes use measured values where we have them,
 // else bits-per-weight (llama.cpp k-quant table). MoE sizes scale with TOTAL params.
+// Billions of bytes in one GB (1024^3), so estimates use the same unit as the
+// measured file sizes and device memory.
+const GB = 1024 ** 3 / 1e9;
+const estimatedGb = (paramsB: number, bpw: number) => round1((paramsB * bpw) / 8 / GB);
+
+// Some models keep parts at high precision, so their Q4_K_M is bigger than the
+// formula says. Place the other quants relative to the Q4_K_M and Q8_0 sizes.
+function betweenRealFiles(model: ModelRow, bpw: number): number {
+  const q4 = weightsGb(model, "q4_k_m");
+  if (bpw <= BPW.q4_k_m) return round1((q4 * bpw) / BPW.q4_k_m);
+  const q8 = Math.max(q4, weightsGb(model, "q8_0"));
+  return round1(q4 + ((q8 - q4) * (bpw - BPW.q4_k_m)) / (BPW.q8_0 - BPW.q4_k_m));
+}
+
 export const QUANT_LADDER: { key: string; label: string; bpw: number }[] = [
   { key: "q2_k", label: "Q2_K", bpw: 3.35 },
   { key: "q3_k_m", label: "Q3_K_M", bpw: 3.91 },
@@ -77,7 +91,7 @@ export function quantLadderSizes(
       return { label: q.label, gb: model.fp16_gb, measured: true };
     return {
       label: q.label,
-      gb: Math.round(((model.params_b * q.bpw) / 8) * 10) / 10,
+      gb: q.key === "fp16" ? weightsGb(model, "fp16") : betweenRealFiles(model, q.bpw),
       measured: false,
     };
   });
@@ -100,7 +114,7 @@ export function weightsGb(model: ModelRow, quant: Quant): number {
   if (quant === "q4_k_m" && model.native_quant) return model.native_quant.gb;
   if (quant === "q8_0" && model.q8_0_gb) return model.q8_0_gb;
   if (quant === "fp16" && model.fp16_gb) return model.fp16_gb;
-  return round1((model.params_b * BPW[quant]) / 8);
+  return estimatedGb(model.params_b, BPW[quant]);
 }
 
 /** Approx KV-cache memory at a context length (GB), GQA-adjusted, sublinear in size. */

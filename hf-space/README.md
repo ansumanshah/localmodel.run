@@ -33,7 +33,7 @@ The memory estimate follows the [localmodel.run methodology](https://localmodel.
 total = weights_gb + kv_cache_gb + 0.8 GB overhead
 ```
 
-- **Weights:** measured GGUF sizes (from HuggingFace/Ollama) where available; otherwise `params_b × BPW / 8`
+- **Weights:** measured GGUF sizes (from HuggingFace/Ollama) where available; otherwise `params_b × BPW / 8 / 1.074` (1 GB = 1024³ bytes)
 - **KV cache:** `0.06 × √params_b × context_k` GB — GQA-adjusted, sublinear in model size
 - **Overhead:** 0.8 GB fixed (compute buffers + runtime)
 - **Usable memory:** device-specific (Mac: `usable_memory_gb` from recommendedMaxWorkingSetSize; discrete GPU: `memory_gb - 1`; CPU RAM: 60%)

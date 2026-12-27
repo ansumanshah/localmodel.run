@@ -70,15 +70,15 @@ describe("sourced constants (regression lock)", () => {
 
 describe("weightsGb", () => {
   test("derives from params x BPW when no measured size", () => {
-    expect(weightsGb(model({ params_b: 8 }), "q4_k_m")).toBe(4.9); // 8*4.89/8
-    expect(weightsGb(model({ params_b: 70 }), "q4_k_m")).toBe(42.8);
+    expect(weightsGb(model({ params_b: 8 }), "q4_k_m")).toBe(4.6); // 8*4.89/8 billion bytes, in 1024^3 GB
+    expect(weightsGb(model({ params_b: 70 }), "q4_k_m")).toBe(39.8);
   });
   test("prefers the measured on-disk size", () => {
     expect(weightsGb(model({ params_b: 8, q4_k_m_gb: 5.2 }), "q4_k_m")).toBe(5.2);
   });
   test("MoE weights scale with TOTAL params, not active", () => {
     const moe = model({ params_b: 30, is_moe: true, active_params_b: 3 });
-    expect(weightsGb(moe, "q4_k_m")).toBe(round1((30 * 4.89) / 8));
+    expect(weightsGb(moe, "q4_k_m")).toBe(17.1);
   });
 });
 
@@ -93,10 +93,10 @@ describe("kvCacheGb", () => {
 });
 
 describe("estimateMemory", () => {
-  test("total = weights + kv + overhead (8B Q4 @ 4k = 6.4 GB)", () => {
+  test("total = weights + kv + overhead (8B Q4 @ 4k = 6.1 GB)", () => {
     const e = estimateMemory(model({ params_b: 8 }), "q4_k_m", 4);
-    expect(e.weightsGb).toBe(4.9);
-    expect(e.totalGb).toBe(6.4);
+    expect(e.weightsGb).toBe(4.6);
+    expect(e.totalGb).toBe(6.1);
   });
 });
 
@@ -123,10 +123,10 @@ describe("canRun verdicts", () => {
   test("8B fits a 16 GB Mac comfortably", () => {
     const r = canRun(model({ params_b: 8 }), device({ memory_gb: 16, usable_memory_gb: 10.6 }));
     expect(r.verdict).toBe("yes");
-    expect(r.estimate?.totalGb).toBe(6.4);
+    expect(r.estimate?.totalGb).toBe(6.1);
   });
   test("a near-edge fit reads as tight, not yes", () => {
-    // 8B needs 6.4; give it ~7 usable -> headroom 0.6 < max(1, 10%) -> tight.
+    // 8B needs 6.1; give it ~7 usable -> headroom 0.9 < max(1, 10%) -> tight.
     expect(
       canRun(model({ params_b: 8 }), device({ memory_gb: 8, usable_memory_gb: 7 })).verdict,
     ).toBe("tight");
@@ -276,6 +276,12 @@ describe("models with only their own low-bit file", () => {
     const mixed = model({ params_b: 4.11, q4_k_m_gb: 3.3, q8_0_gb: 4.07, fp16_gb: 7.66 });
     expect(quantLadderSizes(mixed)).toHaveLength(7);
     expect(canRun(mixed, mac).upgradeQuant).toBe("fp16");
+  });
+
+  test("estimated sizes always sit between the real files around them", () => {
+    const heavy = model({ params_b: 9, q4_k_m_gb: 6.08, q8_0_gb: 8.81 });
+    const gb = quantLadderSizes(heavy).map((q) => q.gb);
+    expect(gb).toEqual([...gb].sort((a, b) => a - b));
   });
 
   test("ordinary models keep Q4_K_M", () => {
