@@ -198,7 +198,7 @@ const estimateStamp = externalProfile ? `${qLabel} exceeds budget` : verdictLabe
 const shareMarkdown = `**${model.name} on ${deviceTitle}: ${estimateStamp}.** Needs ~${neededGb} GB at ${quantWord}; ${deviceTitle} has ~${usable} GB usable.\nFull breakdown: ${pageUrl}`;
 
 const baselineAnswer = `At ${qLabel} and 4K context, ${model.name} needs an estimated ${q4.totalGb} GB. The calculator budgets ~${usable} GB on this Mac.`;
-const profileAnswer = `Model2Metal reports running ${model.name} on the ${deviceTitle} with ${QWEN4_M4_PROFILE.setup}. The profile stores the n-gram table on the SSD.`;
+const profileAnswer = `Model2Metal reports a text-only run of ${model.name} on the ${deviceTitle} with ${QWEN4_M4_PROFILE.setup}. The profile stores the n-gram table on the SSD.`;
 const verdictText = externalProfile ? `${profileAnswer} ${baselineAnswer}` : isText
   ? fits
     ? `Yes. ${model.name} runs on ${device.name} at ${quantLabel(model, result.quant)} (~${result.estimate?.totalGb} GB of ~${usable} GB usable).`
@@ -265,7 +265,7 @@ const faqs: FaqItem[] = isText
         a: externalProfile ? baselineAnswer : `${memoryAnswerOpener} At ${qLabel} the weights are ~${model.q4_k_m_gb ?? q4.weightsGb} GB; with KV cache and runtime overhead, budget ~${q4.totalGb} GB at a 4k context. ${model.is_moe ? `It is a Mixture-of-Experts model (${model.params_b}B total / ${model.active_params_b}B active), so all experts must stay in memory; memory tracks total params, not active params.` : ""}`,
       },
       externalProfile
-        ? { q: "Is Splash faster than llama.cpp on this Mac mini?", a: "Model2Metal reports faster average generation with its Splash profile than its llama.cpp baselines. That result applies to the reported settings and workload. Coding accuracy and time to a correct fix need separate tests." }
+        ? { q: "Is Splash faster than llama.cpp on this Mac mini?", a: "Model2Metal reports faster average generation with its Splash profile than with its stock llama.cpp baseline. That result applies to the reported settings and workload. Coding accuracy and time to a correct fix need separate tests." }
         : { q: `What is the best tool to run ${model.name} on ${platformLabel(platform)}?`, a: toolAnswerText },
     ]
   : [
@@ -289,7 +289,7 @@ const jsonLd: JsonLd[] = [
     Astro.site!.href,
   ),
   techArticleLd({
-    headline: `Can I run ${model.name} on ${device.name}?`,
+    headline: titleBase,
     description,
     url: path,
     origin: Astro.site!.href,
@@ -313,7 +313,7 @@ if (fits && commands.length > 0) {
 }
 ---
 
-<Base title={title} description={description} path={path} jsonLd={jsonLd} ogImage={`/og/model/${model.id}.png`} ogTitle={`Can I run ${model.name} on ${device.name}?`} ogType="article" articleModified={meta.updated} ogImageAlt={`Can ${device.name} run ${model.name}? Memory compatibility card.`}>
+<Base title={title} description={description} path={path} jsonLd={jsonLd} ogImage={`/og/model/${model.id}.png`} ogTitle={titleBase} ogType="article" articleModified={meta.updated} ogImageAlt={`Can ${device.name} run ${model.name}? Memory compatibility card.`}>
   <article class="mx-auto max-w-3xl px-4 py-8">
     <Breadcrumbs
       items={[
