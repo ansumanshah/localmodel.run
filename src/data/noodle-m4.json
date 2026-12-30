@@ -42,5 +42,27 @@
       "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q4_K_M.gguf",
       "https://github.com/ggml-org/llama.cpp/releases/tag/b13494"
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "model": "lfm3-1.7b",
+    "engine": "mlx-serve",
+    "version": "26.12.6",
+    "macos": "27.3.1",
+    "quant": "Q4_K_M",
+    "cache": "f16",
+    "context": 4096,
+    "weightBytes": 1099627808,
+    "decodeTps": 61.53,
+    "peakFootprintMB": 567.0,
+    "swapGrowthMiB": 0,
+    "firstPass": 0,
+    "solved": 0,
+    "total": 6,
+    "seconds": 18.497,
+    "sources": [
+      "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/blob/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q4_K_M.gguf",
+      "https://github.com/ddalcu/mlx-serve/releases/tag/v26.12.6"
+    ]
   }
 ]
