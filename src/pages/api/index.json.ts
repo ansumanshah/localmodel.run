@@ -3,6 +3,7 @@ import type { APIRoute } from "astro";
 import { allModels, browserModels, devices, meta } from "@/lib/data";
 import { json } from "@/lib/api";
 import { hostedModels } from "@/lib/hosted-models";
+import { NOODLE_M4_JSON } from "@/lib/noodle-m4";
 
 // API catalog: the discovery entry point for AI agents.
 export const GET: APIRoute = ({ site }) => {
@@ -25,6 +26,7 @@ export const GET: APIRoute = ({ site }) => {
       browser_models: `${origin}/api/browser-models.json`,
       local_vs_cloud: `${origin}/api/local-vs-cloud.json`,
       hosted_models: `${origin}/api/hosted-models.json`,
+      mac_mini_m4_benchmarks: `${origin}${NOODLE_M4_JSON}`,
       can_i_run: `${origin}/api/can-i-run/{model}.json`,
       example: `${origin}/api/can-i-run/llama-3.1-8b.json`,
       openapi: `${origin}/api/openapi.json`,
@@ -36,7 +38,7 @@ export const GET: APIRoute = ({ site }) => {
       sitemap: `${origin}/sitemap-index.xml`,
     },
     methodology: `${origin}/methodology`,
-    note: "Memory figures are estimates. See methodology.",
+    note: "Compatibility memory figures are estimates. The Mac mini benchmark endpoint contains measurements from the coding smoke test.",
     license: "Data CC BY 4.0 with attribution to localmodel.run. The local-versus-cloud benchmark also requires Arena attribution; see its source and license fields.",
   });
 };
