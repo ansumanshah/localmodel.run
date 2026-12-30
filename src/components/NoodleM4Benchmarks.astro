@@ -1,0 +1,77 @@
+---
+import Sources from "@/components/Sources.astro";
+import { getModel } from "@/lib/data";
+import { NOODLE_M4_CONTEXT, NOODLE_M4_JSON, NOODLE_M4_TASKS, noodleM4Results } from "@/lib/noodle-m4";
+
+const results = noodleM4Results();
+const recent = results.toSorted((a, b) => b.date.localeCompare(a.date)).slice(0, 12);
+const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+---
+
+<section id="benchmarks" class="mt-8 scroll-mt-20" aria-labelledby="benchmark-heading">
+  <h2 id="benchmark-heading" class="text-xl font-semibold">Measured coding runs on Mac mini M4 (16 GB)</h2>
+  <p class="mt-2 text-sm text-muted-foreground">
+    Coding smoke tests run through <a href="https://getnoodle.dev/" class="underline">Noodle</a> on the base Mac mini.
+    <a href="#benchmark-method" class="underline">Test method</a> ·
+    <a href={NOODLE_M4_JSON} class="underline">Results JSON</a>
+  </p>
+
+  {recent.length === 0 ? (
+    <p class="panel mt-4 p-4 text-sm text-muted-foreground">Awaiting the first verified run.</p>
+  ) : (
+    <ul class="panel mt-4 divide-y divide-border">
+      {recent.map((row) => {
+        const name = getModel(row.model)?.name ?? row.model;
+        return (
+          <li class="p-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="min-w-0 break-words text-xl font-semibold">
+                <a href={`/model/${row.model}`} class="hover:underline">{name}</a>
+              </h3>
+              <time class="num text-sm text-muted-foreground" datetime={row.date}>{row.date}</time>
+            </div>
+            <p class="mt-1 break-words text-sm text-muted-foreground">
+              {row.engine} {row.version} · macOS {row.macos} · {row.quant} · {row.cache} KV cache ·
+              <span class="num">{number.format(row.context)}</span> tokens
+            </p>
+            <dl class="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+              <div><dt class="text-muted-foreground">First pass</dt><dd class="num font-semibold">{row.firstPass}/{row.total}</dd></div>
+              <div><dt class="text-muted-foreground">Solved</dt><dd class="num font-semibold">{row.solved}/{row.total}</dd></div>
+              <div><dt class="text-muted-foreground">Request time</dt><dd class="num font-semibold">{number.format(row.seconds)} s</dd></div>
+              <div><dt class="text-muted-foreground">Median decode</dt><dd class="num font-semibold">{number.format(row.decodeTps)} tok/s</dd></div>
+              <div><dt class="text-muted-foreground">Peak server footprint</dt><dd class="num font-semibold">{number.format(row.peakFootprintMB)} MB</dd></div>
+              <div><dt class="text-muted-foreground">System swap growth</dt><dd class="num font-semibold">{number.format(row.swapGrowthMiB)} MiB</dd></div>
+            </dl>
+            <p class="mb-2 mt-4 text-sm text-muted-foreground">Weight file size <span class="num">{number.format(row.weightBytes / 1024 ** 3)} GiB</span></p>
+            <Sources urls={row.sources} compact title={`Sources for ${name} on ${row.date}`} />
+          </li>
+        );
+      })}
+    </ul>
+  )}
+  {results.length > recent.length && (
+    <p class="mt-3 text-sm text-muted-foreground">
+      Showing the latest <span class="num">{recent.length}</span> runs. The <a href={NOODLE_M4_JSON} class="underline">results JSON</a> includes the full history.
+    </p>
+  )}
+
+  <div id="benchmark-method" class="scroll-mt-20 mt-5 space-y-2 text-sm text-muted-foreground">
+    <h3 class="text-xl font-semibold text-foreground">How we test</h3>
+    <p>
+      Base Mac mini (M4, <span class="num">16 GiB</span> unified memory), one request at a time,
+      <span class="num">{number.format(NOODLE_M4_CONTEXT)}</span>-token context and temperature <span class="num">0</span>.
+      Each run uses <span class="num">{NOODLE_M4_TASKS}</span> one-expression Python repairs covering
+      pagination, overlap, discount and tax, angle, retry and rounding.
+      The engine generates freely with up to <span class="num">128</span> tokens per answer. The harness checks a strict solution format and fixture tests.
+      A failed first attempt gets one retry with feedback. Solved counts passes across both attempts.
+    </p>
+    <p>
+      Median decode covers attempts with at least <span class="num">8</span> generated tokens.
+      We use the llama.cpp server’s generation-rate field and the mlx-serve server’s decode timing histogram.
+      Request time sums first attempts and retries after the model loads, excluding the mlx-serve warm-up.
+      Peak server footprint is macOS physical footprint in MB. It omits reclaimable memory-mapped weights, so weight-file size is given separately.
+      Swap growth is the peak system-wide increase over the start of the run.
+      The coding score measures these small repairs. The fit estimates elsewhere on this page use the calculator.
+    </p>
+  </div>
+</section>

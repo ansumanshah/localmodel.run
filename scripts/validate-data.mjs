@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { noodleM4Results } from "../src/lib/noodle-m4.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA = join(__dirname, "..", "src", "data");
@@ -27,6 +28,13 @@ const allModels = [...textModels, ...nonText];
 
 const errors = [];
 const warnings = [];
+
+let benchmarkCount = 0;
+try {
+  benchmarkCount = noodleM4Results().length;
+} catch (error) {
+  errors.push(error.message);
+}
 
 const isUrl = (s) => typeof s === "string" && /^https?:\/\//.test(s);
 const isHttps = (s) => { try { return new URL(s).protocol === "https:"; } catch { return false; } };
@@ -185,5 +193,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `OK: ${textModels.length} text + ${imageModels.length} image + ${videoModels.length} video + ${audioModels.length} audio models, ${devices.length} devices, ${browserModels.length} browser and ${hostedModels.length} hosted models valid (${warnings.length} warnings).`,
+  `OK: ${textModels.length} text + ${imageModels.length} image + ${videoModels.length} video + ${audioModels.length} audio models, ${devices.length} devices, ${browserModels.length} browser and ${hostedModels.length} hosted models, and ${benchmarkCount} Mac mini benchmark results valid (${warnings.length} warnings).`,
 );

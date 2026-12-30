@@ -22,6 +22,7 @@ import {
 } from "@/lib/data";
 import { canRun, usableGb, estimateMemory } from "@/lib/compute";
 import { faqLd, softwareAppLd, datasetLd, truncate, type FaqItem } from "@/lib/seo";
+import { NOODLE_M4_PATH } from "@/lib/noodle-m4";
 
 // Reference model for the "popular hardware" cards; fail loudly at build if removed.
 const refModel = models.find((m) => m.id === "llama-3.1-8b");
@@ -404,6 +405,9 @@ const jsonLd = [
       <p class="mt-5 text-sm text-muted-foreground">Worked memory budgets:
         {discoveryDevices.map((device, index) => <><span>{index > 0 ? " · " : " "}</span><a href={`/best-llm-for/${device.id}#choose-model`} class="text-[var(--brand-ink)] underline underline-offset-2">{device.name}</a></>)}.
         Compare a short chat with a longer context before downloading.
+      </p>
+      <p class="mt-3 text-sm">
+        <a href={`${NOODLE_M4_PATH}#benchmarks`} class="text-[var(--brand-ink)] underline underline-offset-2">Mac mini M4 coding benchmarks and method</a>
       </p>
     </div>
   </section>

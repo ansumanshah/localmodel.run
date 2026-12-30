@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { allModels, browserModels, devices, meta } from "@/lib/data";
 import { json } from "@/lib/api";
+import { NOODLE_M4_JSON } from "@/lib/noodle-m4";
 
 // OpenAPI 3.1 description of the existing read-only data API. Lets API directories
 // (APIs.guru, PublicAPIs.dev, RapidAPI) list us and lets agents/codegen consume the
@@ -21,6 +22,14 @@ export const GET: APIRoute = ({ site }) => {
     },
     servers: [{ url: origin }],
     paths: {
+      [NOODLE_M4_JSON]: {
+        get: {
+          operationId: "listMacMiniM4Benchmarks",
+          summary: "Measured coding smoke tests on the base M4 Mac mini with 16 GiB",
+          description: "Records include exact configurations and sources, coding scores, elapsed request time, median decode, peak server physical footprint, system swap growth and on-disk weight bytes.",
+          responses: { "200": { description: "An object with hardware, methodology and a results array. An empty array means that no runs have been published." } },
+        },
+      },
       "/api/local-vs-cloud.json": {
         get: {
           operationId: "getLocalVsCloudComparison",
