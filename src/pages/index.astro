@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import { jobPicks } from "@/lib/job-picks";
+import { MAC_MINI_M4 } from "@/lib/m4-mac-mini";
 import MachinePicker from "@/components/MachinePicker.astro";
 import Detector from "@/components/Detector.tsx";
 import { playgroundTaskFor } from "@/components/playground/registry";
@@ -130,9 +131,12 @@ const jsonLd = [
           <div class="wire" aria-hidden="true"></div>
           <div class="cta">
             <a href="/best-llm-for" class="cta-link">All machines →</a>
-            <a href="#fit-check" class="cta-link">Check one model →</a>
+            <a href="#fit-check" class="cta-link">Check model memory →</a>
             <a href="#local-tasks" class="cta-link cta-link--muted">Try AI in this browser →</a>
           </div>
+          <p class="mt-3 text-sm">
+            <a href={`/best-llm-for/${MAC_MINI_M4.id}`} class="text-[var(--brand-ink)] underline underline-offset-2">{MAC_MINI_M4.name} model picks</a>
+          </p>
         </div>
       </div>
 

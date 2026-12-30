@@ -1,9 +1,19 @@
 import { expect, test } from "bun:test";
 import { canRun } from "./compute";
 import { devices, hfRepo, models } from "./data";
+import { jobPicks } from "./job-picks";
 import { setupModels, supportsSetupModel } from "./setup";
+import { parseSetupHash, setupHref } from "./setup-link";
 
 const device = devices.find((row) => row.id === "apple-m4-16gb")!;
+
+test("the Mac mini M4 coding pick opens as a compatible coding setup", () => {
+  const pick = jobPicks(device).find((row) => row.job === "coding")!;
+  const href = setupHref({ deviceId: device.id, modelId: pick.model.id, contextK: 4, task: "coding" });
+  const input = parseSetupHash(href.split("#")[1]);
+  expect(input).toEqual({ deviceId: device.id, modelId: pick.model.id, contextK: 4, task: "coding" });
+  expect(setupModels(device, "coding", 4, undefined, input.modelId).map(({ model }) => model.id)).toContain(pick.model.id);
+});
 
 test("setup shortlist returns measured, comfortable text fits in recorded popularity order", () => {
   const shortlist = setupModels(device, "chat", 4);

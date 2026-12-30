@@ -20,6 +20,7 @@ import {
 } from "@/lib/data";
 import JobPicks from "@/components/JobPicks.astro";
 import { jobPicks } from "@/lib/job-picks";
+import { MAC_MINI_M4, QWEN4_M4_PROFILE } from "@/lib/m4-mac-mini";
 import { canRun, estimateMemory, usableGb, quantLabel } from "@/lib/compute";
 import {
   breadcrumbLd,
@@ -36,6 +37,9 @@ export function getStaticPaths() {
 }
 
 const { device } = Astro.props;
+const isM4 = device.id === MAC_MINI_M4.id;
+const deviceTitle = isM4 ? MAC_MINI_M4.name : device.name;
+const heading = `Best local LLMs for ${deviceTitle}`;
 const usable = usableGb(device);
 const platform = devicePlatform(device);
 const tool = getTool(platform);
@@ -63,7 +67,7 @@ const jobsByModel = new Map<string, string[]>();
 const JOB_PHRASE = { "all-round": "most things", coding: "coding", "tool-use": "tool use", smallest: "speed" } as const;
 for (const p of picks) jobsByModel.set(p.model.name, [...(jobsByModel.get(p.model.name) ?? []), JOB_PHRASE[p.job]]);
 const uses = [...jobsByModel].map(([name, jobs]) => `${name} for ${jobs.length > 1 ? `${jobs.slice(0, -1).join(", ")} and ${jobs.at(-1)}` : jobs[0]}`);
-const shortAnswer = `On ${/^(Apple|Nvidia|AMD|Intel|iP)/.test(device.name) ? "an " : ""}${device.name}, use ${uses.length > 1 ? `${uses.slice(0, -1).join(", ")} and ${uses.at(-1)}` : uses[0]}.`;
+const shortAnswer = `On ${isM4 ? "a " : /^(Apple|Nvidia|AMD|Intel|iP)/.test(device.name) ? "an " : ""}${deviceTitle}, use ${uses.length > 1 ? `${uses.slice(0, -1).join(", ")} and ${uses.at(-1)}` : uses[0]}.`;
 const picksSentence = picks.map((p) => `${p.label}: ${p.model.name}`).join(". ");
 
 const setupPick = [topPick, ...fitting].find((row) => row && supportsSetupModel(row.model) && row.result.verdict === "yes" && (row.model.default_context_k ?? 0) >= 4);
@@ -71,7 +75,9 @@ const selectionIds: Record<string, string[]> = {
   "nvidia-rtx-2060-6gb": ["qwen3.5-4b", "qwen3.5-9b"],
   "apple-m5-pro-48gb": ["qwen3.5-9b", "qwen3.8-27b"],
 };
-const selection = (selectionIds[device.id] ?? []).map((id) => {
+const codingPick = picks.find((p) => p.job === "coding");
+const m4Selection = [...new Set([codingPick?.model.id, topPick?.model.id])].filter((id) => id !== undefined);
+const selection = (isM4 ? m4Selection : selectionIds[device.id] ?? []).map((id) => {
   const model = modelsBySize.find((model) => model.id === id);
   if (!model) throw new Error(`Hardware selection model missing: ${id}`);
   return { model, short: estimateMemory(model, "q4_k_m", 4), long: estimateMemory(model, "q4_k_m", 16), result: canRun(model, device, 4) };
@@ -97,14 +103,16 @@ const nearby = devices
   .sort((a, b) => b.u - a.u);
 
 const path = `/best-llm-for/${device.id}`;
-const title = `Best local LLMs for ${device.name} · localmodel.run`;
+const title = isM4 ? heading : `${heading} · localmodel.run`;
 const description = truncate(
-  `${device.name} has ~${usable} GB usable; ${fitting.length} of ${ranked.length} tracked models fit the estimated memory budget.${picks.length ? ` ${picksSentence}.` : ""}`,
+  isM4 && codingPick
+    ? `Start with ${codingPick.model.name} for coding on ${deviceTitle}. Compare 4K and 16K memory estimates and see which models fit the ~${usable} GB budget.`
+    : `${device.name} has ~${usable} GB usable; ${fitting.length} of ${ranked.length} tracked models fit the estimated memory budget.${picks.length ? ` ${picksSentence}.` : ""}`,
 );
 
 const faqs: FaqItem[] = [
   {
-    q: `What is the best local LLM for ${device.name}?`,
+    q: `What is the best local LLM for ${deviceTitle}?`,
     a: topPick
       ? `${picks.length ? `${shortAnswer} ` : ""}${topPick.model.name} uses ~${topPick.result.estimate?.totalGb} GB at ${quantLabel(topPick.model, topPick.result.quant)} of the ~${usable} GB usable on ${device.name}.`
       : `${device.name} has limited memory; stick to 1B-4B models at Q4_K_M.`,
@@ -130,14 +138,14 @@ const jsonLd = [
     Astro.site!.href,
   ),
   techArticleLd({
-    headline: `Best local LLMs for ${device.name}`,
+    headline: heading,
     description,
     url: path,
     origin: Astro.site!.href,
     dateModified: meta.updated,
     datePublished: meta.launched,
     sources,
-    speakableSelector: [".verdict-text"],
+    speakableSelector: [".device-answer"],
   }),
   itemListLd({
     name: `Local LLMs ranked for ${device.name}`,
@@ -174,7 +182,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} description={description} path={path} jsonLd={jsonLd} ogImage={`/og/rig/${device.id}.png`} mdPath={`/best-llm-for/${device.id}.md`} ogTitle={`Best local LLMs for ${device.name}`} ogType="article" articleModified={meta.updated} ogImageAlt={`Best local LLMs for ${device.name} ranked by compatibility`}>
+<Base title={title} description={description} path={path} jsonLd={jsonLd} ogImage={`/og/rig/${device.id}.png`} mdPath={`/best-llm-for/${device.id}.md`} ogTitle={heading} ogType="article" articleModified={meta.updated} ogImageAlt={`${heading} ranked by compatibility`}>
   <div class="mx-auto max-w-3xl px-4 py-8">
     <Breadcrumbs items={[{ name: "Home", url: "/" }, { name: "Devices", url: "/best-llm-for" }, { name: device.name, url: path }]} />
 
@@ -184,18 +192,24 @@ const jsonLd = [
     </p>
     <h1 class="mt-3 flex items-center gap-3 text-balance text-3xl font-bold tracking-tight sm:text-4xl">
       <EntityIcon device={device.category} size={28} class="text-muted-foreground" />
-      <span>Best local LLMs for {device.name}</span>
+      <span>{heading}</span>
     </h1>
-    {picks.length > 0 && <p class="mt-4 text-pretty text-lg">{shortAnswer}</p>}
-    <p class:list={["text-pretty text-muted-foreground", picks.length > 0 ? "mt-3" : "mt-4 text-lg"]}>
+    {picks.length > 0 && <p class="device-answer mt-4 text-pretty text-lg">{shortAnswer}</p>}
+    <p class:list={["text-pretty text-muted-foreground", picks.length > 0 ? "mt-3" : "device-answer mt-4 text-lg"]}>
       {device.name} has <strong class="num text-foreground">~{usable} GB</strong> estimated usable for weights, cache and runtime;
       <strong class="num text-foreground">{fitting.length}</strong> of <span class="num">{ranked.length}</span> tracked models fit at the estimated <span class="num">4K</span> baseline.
-      {tool && <> Best tool: <strong class="text-foreground">{tool.beginner.name}</strong>.</>}
+      {tool && !isM4 && <> Best tool: <strong class="text-foreground">{tool.beginner.name}</strong>.</>}
     </p>
+    {isM4 && (
+      <p class="mt-3 text-sm text-muted-foreground">
+        The <a href={MAC_MINI_M4.specs} class="underline">2024 M4 Mac mini</a> has a <span class="num">10</span>-core GPU.
+        The memory estimates also apply to other M4 Macs with <span class="num">16 GB</span> of unified memory. Actual speed depends on the machine and runtime.
+      </p>
+    )}
 
     {picks.length > 0 && (
       <section class="mt-6" aria-labelledby="picks-heading">
-        <h2 id="picks-heading" class="mb-3 text-xl font-semibold">Which model should I use on {device.name}?</h2>
+        <h2 id="picks-heading" class="mb-3 text-xl font-semibold">Which model should I use on {deviceTitle}?</h2>
         <JobPicks device={device} />
         <p class="mt-3 text-sm text-muted-foreground">Each pick is the strongest model we track that fits with room to spare, going by tests run by someone other than its maker. Scores are for the original models; a compressed local copy may do a little worse. Speed and memory are estimates.{device.category === "mac" && device.memory_gb === 16 && <> Read the full <a href="/guides/best-local-llm-16gb-mac" class="underline">16GB Mac guide</a>.</>}</p>
       </section>
@@ -249,8 +263,10 @@ const jsonLd = [
 
     {selection.length > 0 && (
       <section id="choose-model" class="mt-8" aria-labelledby="selection-heading">
-        <h2 id="selection-heading" class="text-xl font-semibold">How context changes the memory</h2>
-        <p class="mt-2 text-sm text-muted-foreground">{device.memory_type === "vram"
+        <h2 id="selection-heading" class="text-xl font-semibold">{isM4 ? "Memory for coding at 4K and 16K context" : "How context changes the memory"}</h2>
+        <p class="mt-2 text-sm text-muted-foreground">{isM4
+          ? <>A longer context leaves room for more code, chat history and tool output. It also uses more of the Mac mini’s estimated <span class="num">{usable} GB</span> budget.</>
+          : device.memory_type === "vram"
           ? <>The <span class="num">{device.memory_gb} GB</span> VRAM pool leaves an estimated <span class="num">{usable} GB</span> after display and driver headroom. Start with Qwen3.5 4B; Qwen3.5 9B exceeds this GPU budget even before a longer conversation.</>
           : <>The <span class="num">{device.memory_gb} GB</span> unified pool has an estimated <span class="num">{usable} GB</span> available to the model. Qwen3.5 9B leaves more room for other apps; Qwen3.8 27B is a larger option when you can spare the memory.</>}
         </p>
@@ -267,7 +283,15 @@ const jsonLd = [
           </table>
         </div>
         <p class="mt-3 text-sm text-muted-foreground">These are calculator estimates, not measured performance or tested setups. More context raises KV-cache use. Start at <span class="num">4K</span>, check actual runtime memory, and increase only with spare headroom. See the <a href="/methodology" class="underline">memory assumptions</a>.</p>
-        <a href={setupHref({ deviceId: device.id, modelId: selection[0].model.id, contextK: 4 })} class="cta-link mt-3 inline-block">Set up {selection[0].model.name} at <span class="num">4K</span> &rarr;</a>
+        <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <a href={setupHref({ deviceId: device.id, modelId: selection[0].model.id, contextK: 4, task: isM4 && codingPick ? "coding" : undefined })} class="cta-link">Set up {selection[0].model.name} at <span class="num">4K</span> &rarr;</a>
+          {isM4 && <a href="/calculator" class="cta-link">Check another model’s memory &rarr;</a>}
+        </div>
+        {isM4 && (
+          <p class="mt-4 text-sm text-muted-foreground">
+            Looking for a larger model? <a href={QWEN4_M4_PROFILE.path} class="underline">See the reported Qwen4 35B-A3B setup</a> with low-bit weights and SSD offload on this Mac mini.
+          </p>
+        )}
       </section>
     )}
 

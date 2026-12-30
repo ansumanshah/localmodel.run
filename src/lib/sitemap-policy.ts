@@ -10,10 +10,12 @@
 // the hubs, guides, one page per well-known model (/model/<id>) and the curated
 // head-to-heads, about 330 URLs. Long-tail families (per-model /can-i-run,
 // /rig-for, /browser/<model>, same-family /compare pairs, /rig/<device>, and
-// model x device pairs) keep noindex unless Search Console shows impressions.
+// model x device pairs) keep noindex unless they have impressions or distinct
+// setup evidence for the exact hardware.
 // Never noindex a URL in IMPRESSIONS.
 
 import { RIVAL_IDS } from "./rival-ids.ts";
+import { QWEN4_M4_PROFILE } from "./m4-mac-mini.ts";
 import textModels from "../data/models.json" with { type: "json" };
 import imageModels from "../data/image-models.json" with { type: "json" };
 import videoModels from "../data/video-models.json" with { type: "json" };
@@ -93,7 +95,7 @@ const EXCLUDED_UTILITY = new Set(["/notices", "/privacy", "/play"]);
 export function isIndexable(pathname: string): boolean {
   if (EXCLUDED_UTILITY.has(pathname)) return false;
   if (pathname.startsWith("/start/result/")) return false;
-  if (IMPRESSIONS.has(pathname)) return true;
+  if (IMPRESSIONS.has(pathname) || pathname === QWEN4_M4_PROFILE.path) return true;
   if (isPairPage(pathname)) return false;
   const [, section, id] = pathname.split("/");
   if (!id) return true; // hubs, guides, tools, home

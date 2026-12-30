@@ -10,6 +10,7 @@ import {
   laptopAnswer,
 } from "@/lib/data";
 import { jobPicks } from "@/lib/job-picks";
+import { MAC_MINI_M4, QWEN4_M4_PROFILE } from "@/lib/m4-mac-mini";
 
 // Clean Markdown renderings of the key pages, for AI agents that prefer
 // markdown over HTML (agent-ready "content negotiation"). Linked via
@@ -152,6 +153,8 @@ function nonTextModelMarkdown(model: ModelRow): string {
 }
 
 export function deviceMarkdown(device: DeviceRow): string {
+  const isM4 = device.id === MAC_MINI_M4.id;
+  const deviceTitle = isM4 ? MAC_MINI_M4.name : device.name;
   const picks = jobPicks(device);
   const usable = usableGb(device);
   const ranked = [...models]
@@ -159,11 +162,16 @@ export function deviceMarkdown(device: DeviceRow): string {
     .filter((x) => x.r.verdict !== "no")
     .sort((a, b) => b.m.params_b - a.m.params_b);
   return [
-    `# Best local LLMs for ${device.name}`,
+    `# Best local LLMs for ${deviceTitle}`,
     ``,
     `Version ${BUILD_VERSION}`,
     ``,
-    `${device.name}: ${device.memory_gb} GB ${device.memory_type}, ~${usable} GB usable. Runs ${ranked.length} of ${models.length} tracked models.`,
+    `${deviceTitle}: ${device.memory_gb} GB ${device.memory_type} memory, ~${usable} GB estimated usable. At 4K context, ${ranked.length} of ${models.length} tracked models fit the estimated budget.`,
+    ...(isM4 ? [
+      ``,
+      `Mac mini hardware specs: ${MAC_MINI_M4.specs}`,
+      `For Qwen4 35B-A3B, see the [reported low-bit Splash setup](https://localmodel.run${QWEN4_M4_PROFILE.path}).`,
+    ] : []),
     ``,
     ...(picks.length
       ? [
