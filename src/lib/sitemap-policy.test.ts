@@ -2,8 +2,7 @@ import { test, expect, describe } from "bun:test";
 import { devices, models, imageModels } from "@/lib/data";
 import { inSitemap, isPairPage, isIndexable } from "@/lib/sitemap-policy";
 
-// Pins the index policy: pair pages (model x device) are noindex and unlisted,
-// every hub page stays listed.
+// Hub pages and selected pairs with distinct evidence are indexable.
 
 describe("inSitemap", () => {
   test("hub pages are listed", () => {
@@ -21,12 +20,18 @@ describe("inSitemap", () => {
     expect(inSitemap("/start/result/worked")).toBe(false);
   });
 
-  test("every pair page stays out, text and multimodal", () => {
+  test("ordinary text and multimodal pairs stay out", () => {
     for (const id of [models[0].id, imageModels[0].id]) {
       const p = `/can-i-run/${id}/${devices[0].id}`;
       expect(isPairPage(p)).toBe(true);
       expect(inSitemap(p)).toBe(false);
     }
+  });
+
+  test("the sourced Qwen4 Mac mini setup is listed for that pair only", () => {
+    expect(inSitemap("/can-i-run/qwen4-35b-a3b/apple-m4-16gb")).toBe(true);
+    expect(inSitemap("/can-i-run/qwen4-35b-a3b/apple-m4-24gb")).toBe(false);
+    expect(inSitemap("/can-i-run/spark-x2.6-4b/apple-m4-16gb")).toBe(false);
   });
 
   test("long-tail families are out, pages with impressions and live browser tools stay in", () => {

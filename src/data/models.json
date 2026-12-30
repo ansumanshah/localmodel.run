@@ -4898,6 +4898,7 @@
     "id": "spark-x2.6-4b",
     "name": "Spark-X2.6-4B",
     "family": "Spark",
+    "subtype": "coder",
     "params_b": 4.11,
     "is_moe": false,
     "active_params_b": null,
@@ -4913,7 +4914,8 @@
     "sources": [
       "https://huggingface.co/XHToken/Spark-X2.6-4B",
       "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
-      "https://huggingface.co/XHToken/Spark-X2.6-4B/blob/main/config.json"
+      "https://huggingface.co/XHToken/Spark-X2.6-4B/blob/main/config.json",
+      "https://ollama.com/SparkLLM/Spark-X2.6-4B"
     ],
     "notes": "Dense 4.11B text model for coding and agent work. Vendor GGUF files: Q4_K_M 3,543,441,312 bytes, Q8_0 4,375,021,824 bytes, BF16 8,229,921,024 bytes, converted to GiB. KV cache (0.141 GiB per 1K tokens at FP16) is worked out from the config. It reasons before answering: the vendor's GGUF card records runs that hit the output limit and returned no visible answer, so allow a generous limit or lower the reasoning effort. Context 1,048,576 tokens per config.",
     "pulls": null,

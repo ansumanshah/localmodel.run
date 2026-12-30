@@ -7,6 +7,7 @@ import Sources from "@/components/Sources.astro";
 import { canRun, estimateMemory, estTokPerSec, usableGb } from "@/lib/compute";
 import { devices, getDevice, getModel, meta, models } from "@/lib/data";
 import { jobPicks } from "@/lib/job-picks";
+import { MAC_MINI_M4, QWEN4_M4_PROFILE } from "@/lib/m4-mac-mini";
 import { breadcrumbLd, faqLd, techArticleLd, truncate, type FaqItem } from "@/lib/seo";
 
 const need = (id: string) => {
@@ -14,7 +15,7 @@ const need = (id: string) => {
   if (!m) throw new Error(`16GB Mac guide: ${id} is not in the catalog`);
   return m;
 };
-const mac = getDevice("apple-m4-16gb")!;
+const mac = getDevice(MAC_MINI_M4.id)!;
 const macs = devices
   .filter((d) => d.category === "mac" && d.memory_gb === 16)
   .sort((a, b) => a.name.localeCompare(b.name));
@@ -44,7 +45,7 @@ const mainTok = estTokPerSec(main, mac);
 const DORY = "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16";
 const path = "/guides/best-local-llm-16gb-mac";
 const heading = "Best local LLM for a 16GB Mac";
-const title = `${heading}: tested picks by job · localmodel.run`;
+const title = `${heading}: coding, chat and speed · localmodel.run`;
 const description = truncate(
   `Use ${main.name} on a 16GB Mac. Pick ${coder.name} for coding and tools, ${small.name} for speed. Memory at 4K to 64K context and speed on M2, M4, M5 and M6.`,
 );
@@ -120,6 +121,10 @@ const jsonLd = [
         These fits assume little else is open. {main.name} needs about <span class="num">{gb(main)} GB</span> free, so close your browser tabs
         and heavy apps first, or use a smaller pick.
       </p>
+      <p class="mt-3 text-sm text-muted-foreground">
+        Have the <a href={`/best-llm-for/${MAC_MINI_M4.id}`} class="underline">{MAC_MINI_M4.name}</a>?
+        See its full fit list and memory estimates for coding.
+      </p>
     </section>
 
     <section class="mt-8">
@@ -184,6 +189,9 @@ const jsonLd = [
       <ul class="panel mt-3 divide-y divide-border">
         {tooBig.map((m) => <li class="flex justify-between gap-4 px-4 py-2.5 text-sm"><a href={`/model/${m.id}`} class="font-medium hover:underline">{m.name}</a><span class="text-muted-foreground"><span class="num">~{gb(m)} GB</span> needed, <span class="num">~{usable} GB</span> free</span></li>)}
       </ul>
+      <p class="mt-3 text-muted-foreground">
+        <a href={QWEN4_M4_PROFILE.path} class="underline">Qwen4 35B-A3B has a reported low-bit Splash setup</a> on the M4 Mac mini that stores its n-gram table on the SSD.
+      </p>
       <p class="mt-3 text-muted-foreground">
         Buying a Mac for this? Going from 16 to 32 GB moves you up to <a href="/best-llm-for/apple-m5-32gb" class="underline">Qwen3.8 27B for coding and tools</a>.
         See <a href="/guides/which-llms-fit-16-24-32gb" class="underline">what fits in 16, 24 or 32 GB</a>.
